@@ -1,0 +1,8270 @@
+Begin
+
+// these  are global variables  that will hold the values of time to ensure that the loop keeps goings
+define start as an integer
+define stop as an integer
+
+// this global variable will allow the loops within the def_grid to restart generating the 6 numbers
+define passed as boolean
+
+// initialization of the variables to functions
+//since multi-dimensional arrays nor a single dimensional array cannot be used a struct will be used to create the grid
+//  this struct will hold 6 variables that will be generate hence making a row ( this is defined globally)
+	define struct section {
+		define pos1	 as an integer
+		define pos2	 as an integer
+		define pos3	 as an integer
+		define pos4	 as an integer
+		define pos5	 as an integer
+		define pos6	 as an integer
+	}
+
+//6 different structs will be defined from the struct above
+//these 6 new structs will be used as the columns of the grid. This making all 36 positions 
+
+	define sect1 as a struct
+	define sect2 as a struct
+	define sect3 as a struct
+	define sect4 as a struct
+	define sect5 as a struct
+	define sect6 as a struct
+	
+//these functions will be used to generate each row one at a time 
+	define row1 as a function
+	define row2 as a function
+	define row3 as a function
+	define row4 as a function
+	define row5 as a function
+	define row6 as a function
+
+// this function will be used to ensure that the grid generated is solvable
+	define def_grid as a function
+
+// these will be the functions to generate the random numbers for the different difficulties
+	define Rookie as a function
+	define Tuff_Gong as a function
+	define Hard_Seed as a function
+
+// the large function here will generate numbers to then compare it with the previous numbers in the row to the columns above to if there is any number that is generated that are the same it will generate a new number for the repetitive number
+
+//this will let the player choose their own level of difficulty
+	define difficulty as a function
+function main 
+	begin
+	define choice as a character
+	print "These are the instructions for the game"
+	print "The player will choose a level of difficulty"
+	print "There are 3 levels of difficulty"
+	print "1. Rookie (1 hint) 2. Tuff Gong (2 hints) 3. Hard Seed (3 hints)"
+	print "Each hint used will result in a deduction of points, from a total of 20 points"
+	print "If the player asks for another hint after the maximum hints are reached, the game will be over"
+	print "Do you want to play? yes (y) or no (n)?"
+	read choice 
+	while (choice == y)do 
+
+		call def_grid function
+		call difficulty function
+	end
+	while (choice == n)do 
+		print "Have a good day!"
+	end
+end 
+function difficulty
+	begin 
+		define name as a string 
+		// this is a double dimensional string 
+		define level as an integer
+		define diff as an integer
+		print "What is your name?"
+		read name
+		print "What level of difficulty do you want to generate?"
+		print "Choose a number from one of the following below"
+		print "1. Rookie (noob)"
+		print "2. Tuff Gong (intermediate)"
+		print "3. Hard Seed (veteran)"
+		read diff
+		if (diff == 1) do 
+			call function Rookie
+		end
+		else if ( diff == 2) do
+			call function Tuff_Gong
+		end
+		else if ( diff == 3)do 
+			call function Hard_Seed
+		end
+
+	end
+
+function Rookie
+	Begin
+		define hint as an integer
+		hint = 1
+		// the variables names "rand" will look for the position of the within the "grid" while "del" will hold the numbers  of random numbers within the location 
+		define del_1 as an integer
+		define del_2 as an integer
+		define del_3 as an integer
+		define del_4 as an integer
+		define del_5 as an integer
+		define del_6  as an integer
+		define del_7 as an integer
+		define del_8 as an integer
+		define del_9 as an integer
+		define del_10 as an integer
+
+		define rand_1 as an integer
+		define rand_11 as an integer
+		define rand_2 as an integer
+		define rand_21 as an integer
+		define rand_3 as an integer
+		define rand_31 as an integer
+		define rand_4 as an integer
+		define rand_41 as an integer
+		define rand_5 as an integer
+		define rand_51 as an integer
+		define rand_6 as an integer
+		define rand_61 as an integer
+		define rand_7 as an integer
+		define rand_71 as an integer
+		define rand_8 as an integer
+		define rand_81 as an integer
+		define rand_9 as an integer
+		define rand_91 as an integer
+		define rand_10 as an integer
+		define rand_101 as an integer
+
+		rand_1 < - generate random number 6 to 1
+		rand_11 < - generate random number 6 to 1
+		rand_2 < - generate random number 6 to 1
+		rand_21 < - generate random number 6 to 1
+		rand_2 < - generate random number 6 to 1
+		rand_21 < - generate random number 6 to 1
+		rand_3 < - generate random number 6 to 1
+		rand_31 < - generate random number 6 to 1
+		rand_4 < - generate random number 6 to 1
+		rand_41 < - generate random number 6 to 1
+		rand_5 < - generate random number 6 to 1
+		rand_51 < - generate random number 6 to 1
+		rand_6 < - generate random number 6 to 1
+		rand_61 < - generate random number 6 to 1
+		rand_7 < - generate random number 6 to 1
+		rand_71 < - generate random number 6 to 1
+		rand_8 < - generate random number 6 to 1
+		rand_81 < - generate random number 6 to 1
+		rand_9 < - generate random number 6 to 1
+		rand_91 < - generate random number 6 to 1
+		rand_10 < - generate random number 6 to 1
+		rand_101 < - generate random number 6 to 1
+
+		
+		
+		for (int i = 0; i < 6; i++)
+		{
+			for (int j = 0; j < 6; j++)
+			{
+				if (rand1 == i) and (rand rand11 == j)
+				{
+					del[] == grid[i][j];
+					grid[i][j]  = 0;
+				}
+			}
+		}
+		if (rand1 == 1)
+		 {
+			 if (rand11 == 1)
+			{
+
+			}
+		 }
+
+		if ( rand_1 equal 1)do 
+			if ( rand_11 equal 1)do 
+				del_1 equal sect1.pos1
+				sect1.pos1 equal 0  
+			end
+			if ( rand_11 equal 2) do 
+				del_1 equal sect1.pos2
+				sect1.pos2 equal 0  
+			end
+			if ( rand_11 equal 3) do 
+				del_1 equal sect1.pos3
+				sect1.pos3 equal 0
+			end
+			if ( rand_11 equal 4) do 
+				del_1 equal sect1.pos4
+				sect1.pos4 equal 0
+			end
+			if ( rand_11 equal 5) do 
+				del_1 equal sect1.pos5
+				sect1.pos5 equal 0
+			end
+			if ( rand_11 equal 6) do  
+				del_1 equal sect1.pos6
+				sect1.pos6 equal  0
+			end
+		end
+		if ( rand_1 equal 2) do 
+			if ( rand_11 equal 1) do 
+				del_1 equal sect2.pos1
+				sect2.pos1 equal 0 
+			end
+			if ( rand_11 equal 2) do 
+				del_1 equal sect2.pos2
+				sect2.pos2 equal 0 
+			end
+			if ( rand_11 equal 3) do 
+				del_1 equal sect2.pos3
+				sect2.pos3 equal  0
+			end
+			if ( rand_11 equal 4) do 
+				del_1 equal sect2.pos4
+				sect2.pos3 equal 0
+			end
+			if ( rand_11 equal 5) do 
+				del_1 equal sect2.pos5
+				sect2.pos5 equal 0
+			end
+			if ( rand_11 equal 6)do 
+				del_1 equal sect2.pos6
+				sect2.pos6 equal 0
+			end
+		end
+		if (rand_1 equal 3) do 
+			if ( rand_11 equal 1)do 
+				del_1 equal sect3.pos1
+				sect3.pos1 equal 0 
+			end
+			if ( rand_11 equal 2)do 
+				del_1 equal sect3.pos2
+				sect3.pos2 equal 0 
+			end
+			if ( rand_11 equal 3) do 
+				del_1 equal sect3.pos3
+				sect3.pos3 equal 0
+			end
+			if ( rand_11 equal 4) do 
+				del_1 equal sect3.pos4 
+				sect3.pos4  equal 0
+			end
+			if ( rand_11 equal 5)do 
+				del_1 equal sect3.pos5
+				sect3.pos5 equal 0
+			end
+			if ( rand_11 equal 6) do 
+				del_1 equal sect3.pos6 
+				sect3.pos6  equal 0
+			end
+		end	
+		if (rand_1 equal 4) do 
+			if ( rand_11 equal 1)do 
+				del_1 equal sect4.pos1
+				sect4.pos1 equal 0 
+			end
+			if ( rand_11 equal 2)do 
+				del_1 equal sect4.pos2
+				sect4.pos2 equal 0 
+			end
+			if ( rand_11 equal 3) do 
+				del_1 equal sect4.pos3
+				sect4.pos3 equal 0
+			end
+			if ( rand_11 equal 4) do 
+				del_1 equal sect4.pos4 
+				sect4.pos4  equal 0
+			end
+			if ( rand_11 equal 5)do 
+				del_1 equal sect4.pos5
+				sect4.pos5 equal 0
+			end
+			if ( rand_11 equal 6) do 
+				del_1 equal sect4.pos6 
+				sect4.pos6  equal 0
+			end
+		end
+		if (rand_1 equal 5) do 
+			if ( rand_11 equal 1)do 
+				del_1 equal sect5.pos1
+				sect5.pos1 equal 0 
+			end
+			if ( rand_11 equal 2)do 
+				del_1 equal sect5.pos2
+				sect5.pos2 equal 0 
+			end
+			if ( rand_11 equal 3) do 
+				del_1 equal sect5.pos3
+				sect5.pos3 equal 0
+			end
+			if ( rand_11 equal 4) do 
+				del_1 equal sect5.pos4 
+				sect5.pos4  equal 0
+			end
+			if ( rand_11 equal 5)do 
+				del_1 equal sect5.pos5
+				sect5.pos5 equal 0
+			end
+			if ( rand_11 equal 6) do 
+				del_1 equal sect5.pos6 
+				sect5.pos6  equal 0
+			end
+		end
+		if (rand_1 equal 6) do 
+			if ( rand_11 equal 1)do 
+				del_1 equal sect6.pos1
+				sect6.pos1 equal 0 
+			end
+			if ( rand_11 equal 2)do 
+				del_1 equal sect6.pos2
+				sect6.pos2 equal 0 
+			end
+			if ( rand_11 equal 3) do 
+				del_1 equal sect6.pos3
+				sect6.pos3 equal 0
+			end
+			if ( rand_11 equal 4) do 
+				del_1 equal sect6.pos4 
+				sect6.pos4  equal 0
+			end
+			if ( rand_11 equal 5)do 
+				del_1 equal sect6.pos5
+				sect6.pos5 equal 0
+			end
+			if ( rand_11 equal 6) do 
+				del_1 equal sect6.pos6 
+				sect6.pos6  equal 0
+			end
+		end
+
+
+		if ( rand_2 equal 1)do 
+			if ( rand_21 equal 1)do 
+				del_2 equal sect1.pos1
+				sect1.pos1 equal 0  
+			end
+			if ( rand_21 equal 2) do 
+				del_2 equal sect1.pos2
+				sect1.pos2 equal 0  
+			end
+			if ( rand_21 equal 3) do 
+				del_2 equal sect1.pos3
+				sect1.pos3 equal 0
+			end
+			if ( rand_21 equal 4) do 
+				del_2 equal sect1.pos4
+				sect1.pos4 equal 0
+			end
+			if ( rand_21 equal 5) do 
+				del_2 equal sect1.pos5
+				sect1.pos5 equal 0
+			end
+			if ( rand_21 equal 6) do  
+				del_2 equal sect1.pos6
+				sect1.pos6 equal  0
+			end
+		end
+		if ( rand_2 equal 2) do 
+			if ( rand_21 equal 1) do 
+				del_2 equal sect2.pos1
+				sect2.pos1 equal 0 
+			end
+			if ( rand_21 equal 2) do 
+				del_2 equal sect2.pos2
+				sect2.pos2 equal 0 
+			end
+			if ( rand_21 equal 3) do 
+				del_2 equal sect2.pos3
+				sect2.pos3 equal  0
+			end
+			if ( rand_21 equal 4) do 
+				del_2 equal sect2.pos4
+				sect2.pos3 equal 0
+			end
+			if ( rand_21 equal 5) do 
+				del_2 equal sect2.pos5
+				sect2.pos5 equal 0
+			end
+			if ( rand_21 equal 6)do 
+				del_2 equal sect2.pos6
+				sect2.pos6 equal 0
+			end
+		end
+		if (rand_2 equal 3) do 
+			if ( rand_21 equal 1)do 
+				del_2 equal sect3.pos1
+				sect3.pos1 equal 0 
+			end
+			if ( rand_21 equal 2)do 
+				del_2 equal sect3.pos2
+				sect3.pos2 equal 0 
+			end
+			if ( rand_21 equal 3) do 
+				del_2 equal sect3.pos3
+				sect3.pos3 equal 0
+			end
+			if ( rand_21 equal 4) do 
+				del_2 equal sect3.pos4 
+				sect3.pos4  equal 0
+			end
+			if ( rand_21 equal 5)do 
+				del_2 equal sect3.pos5
+				sect3.pos5 equal 0
+			end
+			if ( rand_21 equal 6) do 
+				del_2 equal sect3.pos6 
+				sect3.pos6  equal 0
+			end
+		end	
+		if (rand_2 equal 4) do 
+			if ( rand_21 equal 1)do 
+				del_2 equal sect4.pos1
+				sect4.pos1 equal 0 
+			end
+			if ( rand_21 equal 2)do 
+				del_2 equal sect4.pos2
+				sect4.pos2 equal 0 
+			end
+			if ( rand_21 equal 3) do 
+				del_2 equal sect4.pos3
+				sect4.pos3 equal 0
+			end
+			if ( rand_21 equal 4) do 
+				del_2 equal sect4.pos4 
+				sect4.pos4  equal 0
+			end
+			if ( rand_21 equal 5)do 
+				del_2 equal sect4.pos5
+				sect4.pos5 equal 0
+			end
+			if ( rand_21 equal 6) do 
+				del_2 equal sect4.pos6 
+				sect4.pos6  equal 0
+			end
+		end
+		if (rand_2 equal 5) do 
+			if ( rand_21 equal 1)do 
+				del_2 equal sect5.pos1
+				sect5.pos1 equal 0 
+			end
+			if ( rand_21 equal 2)do 
+				del_2 equal sect5.pos2
+				sect5.pos2 equal 0 
+			end
+			if ( rand_21 equal 3) do 
+				del_2 equal sect5.pos3
+				sect5.pos3 equal 0
+			end
+			if ( rand_21 equal 4) do 
+				del_2 equal sect5.pos4 
+				sect5.pos4  equal 0
+			end
+			if ( rand_21 equal 5)do 
+				del_2 equal sect5.pos5
+				sect5.pos5 equal 0
+			end
+			if ( rand_21 equal 6) do 
+				del_2 equal sect5.pos6 
+				sect5.pos6  equal 0
+			end
+		end
+		if (rand_2 equal 6) do 
+			if ( rand_21 equal 1)do 
+				del_2 equal sect6.pos1
+				sect6.pos1 equal 0 
+			end
+			if ( rand_21 equal 2)do 
+				del_2 equal sect6.pos2
+				sect6.pos2 equal 0 
+			end
+			if ( rand_21 equal 3) do 
+				del_2 equal sect6.pos3
+				sect6.pos3 equal 0
+			end
+			if ( rand_21 equal 4) do 
+				del_2 equal sect6.pos4 
+				sect6.pos4  equal 0
+			end
+			if ( rand_21 equal 5)do 
+				del_2 equal sect6.pos5
+				sect6.pos5 equal 0
+			end
+			if ( rand_21 equal 6) do 
+				del_2 equal sect6.pos6 
+				sect6.pos6  equal 0
+			end
+		end
+
+
+		if ( rand_3 equal 1)do 
+			if ( rand_31 equal 1)do 
+				del_3 equal sect1.pos1
+				sect1.pos1 equal 0  
+			end
+			if ( rand_31 equal 2) do 
+				del_3 equal sect1.pos2
+				sect1.pos2 equal 0  
+			end
+			if ( rand_31 equal 3) do 
+				del_3 equal sect1.pos3
+				sect1.pos3 equal 0
+			end
+			if ( rand_31 equal 4) do 
+				del_3 equal sect1.pos4
+				sect1.pos4 equal 0
+			end
+			if ( rand_31 equal 5) do 
+				del_3 equal sect1.pos5
+				sect1.pos5 equal 0
+			end
+			if ( rand_31 equal 6) do  
+				del_3 equal sect1.pos6
+				sect1.pos6 equal  0
+			end
+		end
+		if ( rand_3 equal 2) do 
+			if ( rand_31 equal 1) do 
+				del_3 equal sect2.pos1
+				sect2.pos1 equal 0 
+			end
+			if ( rand_31 equal 2) do 
+				del_3 equal sect2.pos2
+				sect2.pos2 equal 0 
+			end
+			if ( rand_31 equal 3) do 
+				del_ equal sect2.pos3
+				sect2.pos3 equal  0
+			end
+			if ( rand_31 equal 4) do 
+				del_3 equal sect2.pos4
+				sect2.pos3 equal 0
+			end
+			if ( rand_31 equal 5) do 
+				del_3 equal sect2.pos5
+				sect2.pos5 equal 0
+			end
+			if ( rand_31 equal 6)do 
+				del_3 equal sect2.pos6
+				sect2.pos6 equal 0
+			end
+		end
+		if (rand_3 equal 3) do 
+			if ( rand_31 equal 1)do 
+				del_3 equal sect3.pos1
+				sect3.pos1 equal 0 
+			end
+			if ( rand_31 equal 2)do 
+				del_3 equal sect3.pos2
+				sect3.pos2 equal 0 
+			end
+			if ( rand_31 equal 3) do 
+				del_3 equal sect3.pos3
+				sect3.pos3 equal 0
+			end
+			if ( rand_31 equal 4) do 
+				del_3 equal sect3.pos4 
+				sect3.pos4  equal 0
+			end
+			if ( rand_31 equal 5)do 
+				del_3 equal sect3.pos5
+				sect3.pos5 equal 0
+			end
+			if ( rand_31 equal 6) do 
+				del_3 equal sect3.pos6 
+				sect3.pos6  equal 0
+			end
+		end	
+		if (rand_3 equal 4) do 
+			if ( rand_31 equal 1)do 
+				del_3 equal sect4.pos1
+				sect4.pos1 equal 0 
+			end
+			if ( rand_31 equal 2)do 
+				del_3 equal sect4.pos2
+				sect4.pos2 equal 0 
+			end
+			if ( rand_31 equal 3) do 
+				del_3 equal sect4.pos3
+				sect4.pos3 equal 0
+			end
+			if ( rand_31 equal 4) do 
+				del_3 equal sect4.pos4 
+				sect4.pos4  equal 0
+			end
+			if ( rand_31 equal 5)do 
+				del_3 equal sect4.pos5
+				sect4.pos5 equal 0
+			end
+			if ( rand_31 equal 6) do 
+				del_3 equal sect4.pos6 
+				sect4.pos6  equal 0
+			end
+		end
+		if (rand_3 equal 5) do 
+			if ( rand_31 equal 1)do 
+				del_3 equal sect5.pos1
+				sect5.pos1 equal 0 
+			end
+			if ( rand_31 equal 2)do 
+				del_3 equal sect5.pos2
+				sect5.pos2 equal 0 
+			end
+			if ( rand_31 equal 3) do 
+				del_3 equal sect5.pos3
+				sect5.pos3 equal 0
+			end
+			if ( rand_31 equal 4) do 
+				del_3 equal sect5.pos4 
+				sect5.pos4  equal 0
+			end
+			if ( rand_31 equal 5)do 
+				del_3 equal sect5.pos5
+				sect5.pos5 equal 0
+			end
+			if ( rand_31 equal 6) do 
+				del_3 equal sect5.pos6 
+				sect5.pos6  equal 0
+			end
+		end
+		if (rand_3 equal 6) do 
+			if ( rand_31 equal 1)do 
+				del_3 equal sect6.pos1
+				sect6.pos1 equal 0 
+			end
+			if ( rand_31 equal 2)do 
+				del_3 equal sect6.pos2
+				sect6.pos2 equal 0 
+			end
+			if ( rand_31 equal 3) do 
+				del_3 equal sect6.pos3
+				sect6.pos3 equal 0
+			end
+			if ( rand_31 equal 4) do 
+				del_3 equal sect6.pos4 
+				sect6.pos4  equal 0
+			end
+			if ( rand_31 equal 5)do 
+				del_3 equal sect6.pos5
+				sect6.pos5 equal 0
+			end
+			if ( rand_31 equal 6) do 
+				del_3 equal sect6.pos6 
+				sect6.pos6  equal 0
+			end
+		end
+
+
+		if ( rand_4 equal 1)do 
+
+			if ( rand_41 equal 1)do 
+				del_4 equal sect1.pos1
+				sect1.pos1 equal 0  
+			end
+			if ( rand_41 equal 2) do 
+				del_4 equal sect1.pos2
+				sect1.pos2 equal 0  
+			end
+			if ( rand_41 equal 3) do 
+				del_4 equal sect1.pos3
+				sect1.pos3 equal 0
+			end
+			if ( rand_41 equal 4) do 
+				del_4 equal sect1.pos4
+				sect1.pos4 equal 0
+			end
+			if ( rand_41 equal 5) do 
+				del_4 equal sect1.pos5
+				sect1.pos5 equal 0
+			end
+			if ( rand_41 equal 6) do  
+				del_4 equal sect1.pos6
+				sect1.pos6 equal  0
+			end
+		
+		end
+		if ( rand_4 equal 2) do 
+			if ( rand_41 equal 1) do 
+				del_4 equal sect2.pos1
+				sect2.pos1 equal 0 
+			end
+			if ( rand_41 equal 2) do 
+				del_4 equal sect2.pos2
+				sect2.pos2 equal 0 
+			end
+			if ( rand_41 equal 3) do 
+				del_4 equal sect2.pos3
+				sect2.pos3 equal  0
+			end
+			if ( rand_41 equal 4) do 
+				del_4 equal sect2.pos4
+				sect2.pos3 equal 0
+			end
+			if ( rand_41 equal 5) do 
+				del_4 equal sect2.pos5
+				sect2.pos5 equal 0
+			end
+			if ( rand_41 equal 6)do 
+				del_4 equal sect2.pos6
+				sect2.pos6 equal 0
+			end
+		end
+		if (rand_4 equal 3) do 
+			if ( rand_41 equal 1)do 
+				del_4 equal sect3.pos1
+				sect3.pos1 equal 0 
+			end
+			if ( rand_41 equal 2)do 
+				del_4 equal sect3.pos2
+				sect3.pos2 equal 0 
+			end
+			if ( rand_41 equal 3) do 
+				del_4 equal sect3.pos3
+				sect3.pos3 equal 0
+			end
+			if ( rand_41 equal 4) do 
+				del_4 equal sect3.pos4 
+				sect3.pos4  equal 0
+			end
+			if ( rand_41 equal 5)do 
+				del_4 equal sect3.pos5
+				sect3.pos5 equal 0
+			end
+			if ( rand_41 equal 6) do 
+				del_4 equal sect3.pos6 
+				sect3.pos6  equal 0
+			end
+		end	
+		if (rand_4 equal 4) do 
+			if ( rand_41 equal 1)do 
+				del_4 equal sect4.pos1
+				sect4.pos1 equal 0 
+			end
+			if ( rand_41 equal 2)do 
+				del_4 equal sect4.pos2
+				sect4.pos2 equal 0 
+			end
+			if ( rand_41 equal 3) do 
+				del_4 equal sect4.pos3
+				sect4.pos3 equal 0
+			end
+			if ( rand_41 equal 4) do 
+				del_4 equal sect4.pos4 
+				sect4.pos4  equal 0
+			end
+			if ( rand_41 equal 5)do 
+				del_4 equal sect4.pos5
+				sect4.pos5 equal 0
+			end
+			if ( rand_41 equal 6) do 
+				del_4 equal sect4.pos6 
+				sect4.pos6  equal 0
+			end
+		end
+		if (rand_4 equal 5) do 
+			if ( rand_41 equal 1)do 
+				del_4 equal sect5.pos1
+				sect5.pos1 equal 0 
+			end
+			if ( rand_41 equal 2)do 
+				del_4 equal sect5.pos2
+				sect5.pos2 equal 0 
+			end
+			if ( rand_41 equal 3) do 
+				del_4 equal sect5.pos3
+				sect5.pos3 equal 0
+			end
+			if ( rand_41 equal 4) do 
+				del_4 equal sect5.pos4 
+				sect5.pos4  equal 0
+			end
+			if ( rand_41 equal 5)do 
+				del_4 equal sect5.pos5
+				sect5.pos5 equal 0
+			end
+			if ( rand_41 equal 6) do 
+				del_4 equal sect5.pos6 
+				sect5.pos6  equal 0
+			end
+		end
+		if (rand_4 equal 6) do 
+			if ( rand_41 equal 1)do 
+				del_4 equal sect6.pos1
+				sect6.pos1 equal 0 
+			end
+			if ( rand_41 equal 2)do 
+				del_4 equal sect6.pos2
+				sect6.pos2 equal 0 
+			end
+			if ( rand_41 equal 3) do 
+				del_4 equal sect6.pos3
+				sect6.pos3 equal 0
+			end
+			if ( rand_41 equal 4) do 
+				del_4 equal sect6.pos4 
+				sect6.pos4  equal 0
+			end
+			if ( rand_41 equal 5)do 
+				del_4 equal sect6.pos5
+				sect6.pos5 equal 0
+			end
+			if ( rand_41 equal 6) do 
+				del_4 equal sect6.pos6 
+				sect6.pos6  equal 0
+			end
+		end
+
+
+		if ( rand_5 equal 1)do 
+			if ( rand_51 equal 1)do 
+				del_5 equal sect1.pos1
+				sect1.pos1 equal 0  
+			end
+			if ( rand_51 equal 2) do 
+				del_5 equal sect1.pos2
+				sect1.pos2 equal 0  
+			end
+			if ( rand_51 equal 3) do 
+				del_5 equal sect1.pos3
+				sect1.pos3 equal 0
+			end
+			if ( rand_51 equal 4) do 
+				del_5 equal sect1.pos4
+				sect1.pos4 equal 0
+			end
+			if ( rand_51 equal 5) do 
+				del_5 equal sect1.pos5
+				sect1.pos5 equal 0
+			end
+			if ( rand_51 equal 6) do  
+				del_5 equal sect1.pos6
+				sect1.pos6 equal  0
+			end
+		end
+		if ( rand_5 equal 2) do 
+			if ( rand_51 equal 1) do 
+				del_5 equal sect2.pos1
+				sect2.pos1 equal 0 
+			end
+			if ( rand_51 equal 2) do 
+				del_5 equal sect2.pos2
+				sect2.pos2 equal 0 
+			end
+			if ( rand_51 equal 3) do 
+				del_5 equal sect2.pos3
+				sect2.pos3 equal  0
+			end
+			if ( rand_51 equal 4) do 
+				del_5 equal sect2.pos4
+				sect2.pos3 equal 0
+			end
+			if ( rand_51 equal 5) do 
+				del_5 equal sect2.pos5
+				sect2.pos5 equal 0
+			end
+			if ( rand_51 equal 6)do 
+				del_5 equal sect2.pos6
+				sect2.pos6 equal 0
+			end
+		end
+		if (rand_5 equal 3) do 
+			if ( rand_51 equal 1)do 
+				del_5 equal sect3.pos1
+				sect3.pos1 equal 0 
+			end
+			if ( rand_51 equal 2)do 
+				del_5 equal sect3.pos2
+				sect3.pos2 equal 0 
+			end
+			if ( rand_51 equal 3) do 
+				del_5 equal sect3.pos3
+				sect3.pos3 equal 0
+			end
+			if ( rand_51 equal 4) do 
+				del_5 equal sect3.pos4 
+				sect3.pos4  equal 0
+			end
+			if ( rand_51 equal 5)do 
+				del_5 equal sect3.pos5
+				sect3.pos5 equal 0
+			end
+			if ( rand_51 equal 6) do 
+				del_5 equal sect3.pos6 
+				sect3.pos6  equal 0
+			end
+		end	
+		if (rand_5 equal 4) do 
+			if ( rand_51 equal 1)do 
+				del_5 equal sect4.pos1
+				sect4.pos1 equal 0 
+			end
+			if ( rand_51 equal 2)do 
+				del_5 equal sect4.pos2
+				sect4.pos2 equal 0 
+			end
+			if ( rand_51 equal 3) do 
+				del_5 equal sect4.pos3
+				sect4.pos3 equal 0
+			end
+			if ( rand_51 equal 4) do 
+				del_5 equal sect4.pos4 
+				sect4.pos4  equal 0
+			end
+			if ( rand_51 equal 5)do 
+				del_5 equal sect4.pos5
+				sect4.pos5 equal 0
+			end
+			if ( rand_51 equal 6) do 
+				del_5 equal sect4.pos6 
+				sect4.pos6  equal 0
+			end
+		end
+		if (rand_5 equal 5) do 
+			if ( rand_51 equal 1)do 
+				del_5 equal sect5.pos1
+				sect5.pos1 equal 0 
+			end
+			if ( rand_51 equal 2)do 
+				del_5 equal sect5.pos2
+				sect5.pos2 equal 0 
+			end
+			if ( rand_51 equal 3) do 
+				del_5 equal sect5.pos3
+				sect5.pos3 equal 0
+			end
+			if ( rand_51 equal 4) do 
+				del_5 equal sect5.pos4 
+				sect5.pos4  equal 0
+			end
+			if ( rand_51 equal 5)do 
+				del_5 equal sect5.pos5
+				sect5.pos5 equal 0
+			end
+			if ( rand_51 equal 6) do 
+				del_5 equal sect5.pos6 
+				sect5.pos6  equal 0
+			end
+		end
+		if (rand_5 equal 6) do 
+			if ( rand_51 equal 1)do 
+				del_5 equal sect6.pos1
+				sect6.pos1 equal 0 
+			end
+			if ( rand_51 equal 2)do 
+				del_5 equal sect6.pos2
+				sect6.pos2 equal 0 
+			end
+			if ( rand_51 equal 3) do 
+				del_5 equal sect6.pos3
+				sect6.pos3 equal 0
+			end
+			if ( rand_51 equal 4) do 
+				del_5 equal sect6.pos4 
+				sect6.pos4  equal 0
+			end
+			if ( rand_51 equal 5)do 
+				del_5 equal sect6.pos5
+				sect6.pos5 equal 0
+			end
+			if ( rand_51 equal 6) do 
+				del_5 equal sect6.pos6 
+				sect6.pos6  equal 0
+			end
+		end
+
+
+		if ( rand_6 equal 1)do 
+			if ( rand_61 equal 1)do 
+				del_6 equal sect1.pos1
+				sect1.pos1 equal 0  
+			end
+			if ( rand_61 equal 2) do 
+				del_6 equal sect1.pos2
+				sect1.pos2 equal 0  
+			end
+			if ( rand_61 equal 3) do 
+				del_6 equal sect1.pos3
+				sect1.pos3 equal 0
+			end
+			if ( rand_61 equal 4) do 
+				del_6 equal sect1.pos4
+				sect1.pos4 equal 0
+			end
+			if ( rand_61 equal 5) do 
+				del_6 equal sect1.pos5
+				sect1.pos5 equal 0
+			end
+			if ( rand_61 equal 6) do  
+				del_6 equal sect1.pos6
+				sect1.pos6 equal  0
+			end
+		end
+		if ( rand_6 equal 2) do 
+			if ( rand_61 equal 1) do 
+				del_6 equal sect2.pos1
+				sect2.pos1 equal 0 
+			end
+			if ( rand_61 equal 2) do 
+				del_6 equal sect2.pos2
+				sect2.pos2 equal 0 
+			end
+			if ( rand_61 equal 3) do 
+				del_6 equal sect2.pos3
+				sect2.pos3 equal  0
+			end
+			if ( rand_61 equal 4) do 
+				del_6 equal sect2.pos4
+				sect2.pos3 equal 0
+			end
+			if ( rand_61 equal 5) do 
+				del_6 equal sect2.pos5
+				sect2.pos5 equal 0
+			end
+			if ( rand_61 equal 6)do 
+				del_6 equal sect2.pos6
+				sect2.pos6 equal 0
+			end
+		end
+		if (rand_6 equal 3) do 
+			if ( rand_61 equal 1)do 
+				del_6 equal sect3.pos1
+				sect3.pos1 equal 0 
+			end
+			if ( rand_61 equal 2)do 
+				del_6 equal sect3.pos2
+				sect3.pos2 equal 0 
+			end
+			if ( rand_61 equal 3) do 
+				del_6 equal sect3.pos3
+				sect3.pos3 equal 0
+			end
+			if ( rand_61 equal 4) do 
+				del_6 equal sect3.pos4 
+				sect3.pos4  equal 0
+			end
+			if ( rand_61 equal 5)do 
+				del_6 equal sect3.pos5
+				sect3.pos5 equal 0
+			end
+			if ( rand_61 equal 6) do 
+				del_6 equal sect3.pos6 
+				sect3.pos6  equal 0
+			end
+		end	
+		if (rand_6 equal 4) do 
+			if ( rand_61 equal 1)do 
+				del_6 equal sect4.pos1
+				sect4.pos1 equal 0 
+			end
+			if ( rand_61 equal 2)do 
+				del_6 equal sect4.pos2
+				sect4.pos2 equal 0 
+			end
+			if ( rand_61 equal 3) do 
+				del_6 equal sect4.pos3
+				sect4.pos3 equal 0
+			end
+			if ( rand_61 equal 4) do 
+				del_6 equal sect4.pos4 
+				sect4.pos4  equal 0
+			end
+			if ( rand_61 equal 5)do 
+				del_6 equal sect4.pos5
+				sect4.pos5 equal 0
+			end
+			if ( rand_61 equal 6) do 
+				del_6 equal sect4.pos6 
+				sect4.pos6  equal 0
+			end
+		end
+		if (rand_6 equal 5) do 
+			if ( rand_61 equal 1)do 
+				del_6 equal sect5.pos1
+				sect5.pos1 equal 0 
+			end
+			if ( rand_61 equal 2)do 
+				del_6 equal sect5.pos2
+				sect5.pos2 equal 0 
+			end
+			if ( rand_61 equal 3) do 
+				del_6 equal sect5.pos3
+				sect5.pos3 equal 0
+			end
+			if ( rand_61 equal 4) do 
+				del_6 equal sect5.pos4 
+				sect5.pos4  equal 0
+			end
+			if ( rand_61 equal 5)do 
+				del_6 equal sect5.pos5
+				sect5.pos5 equal 0
+			end
+		 ( rand_61 equal 6) do 
+				del_6 equal sect5.pos6 
+				sect5.pos6  equal 0
+			end
+		end
+		if (rand_6 equal 6) do 
+			if ( rand_61 equal 1)do 
+				del_6 equal sect6.pos1
+				sect6.pos1 equal 0 
+			end
+			if ( rand_61 equal 2)do 
+				del_6 equal sect6.pos2
+				sect6.pos2 equal 0 
+			end
+			if ( rand_61 equal 3) do 
+				del_6 equal sect6.pos3
+				sect6.pos3 equal 0
+			end
+			if ( rand_61 equal 4) do 
+				del_6 equal sect6.pos4 
+				sect6.pos4  equal 0
+			end
+			if ( rand_61 equal 5)do 
+				del_6 equal sect6.pos5
+				sect6.pos5 equal 0
+			end
+			if ( rand_61 equal 6) do 
+				del_6 equal sect6.pos6 
+				sect6.pos6  equal 0
+			end
+		end
+
+
+		if ( rand_7 equal 1)do 
+			if ( rand_71 equal 1)do 
+				del_7 equal sect1.pos1
+				sect1.pos1 equal 0  
+			end
+			if ( rand_71 equal 2) do 
+				del_7 equal sect1.pos2
+				sect1.pos2 equal 0  
+			end
+			if ( rand_71 equal 3) do 
+				del_7 equal sect1.pos3
+				sect1.pos3 equal 0
+			end
+			if ( rand_71 equal 4) do 
+				del_7 equal sect1.pos4
+				sect1.pos4 equal 0
+			end
+			if ( rand_71 equal 5) do 
+				del_7 equal sect1.pos5
+				sect1.pos5 equal 0
+			end
+			if ( rand_71 equal 6) do  
+				del_7 equal sect1.pos6
+				sect1.pos6 equal  0
+			end
+		end
+		if ( rand_7 equal 2) do 
+			if ( rand_71 equal 1) do 
+				del_7 equal sect2.pos1
+				sect2.pos1 equal 0 
+			end
+			if ( rand_71 equal 2) do 
+				del_7 equal sect2.pos2
+				sect2.pos2 equal 0 
+			end
+			if ( rand_71 equal 3) do 
+				del_7 equal sect2.pos3
+				sect2.pos3 equal  0
+			end
+			if ( rand_71 equal 4) do 
+				del_7 equal sect2.pos4
+				sect2.pos3 equal 0
+			end
+			if ( rand_71 equal 5) do 
+				del_7 equal sect2.pos5
+				sect2.pos5 equal 0
+			end
+			if ( rand_71 equal 6)do 
+				del_7 equal sect2.pos6
+				sect2.pos6 equal 0
+			end
+		end
+		if (rand_7 equal 3) do 
+			if ( rand_71 equal 1)do 
+				del_7 equal sect3.pos1
+				sect3.pos1 equal 0 
+			end
+			if ( rand_71 equal 2)do 
+				del_7 equal sect3.pos2
+				sect3.pos2 equal 0 
+			end
+			if ( rand_71 equal 3) do 
+				del_7 equal sect3.pos3
+				sect3.pos3 equal 0
+			end
+			if ( rand_71 equal 4) do 
+				del_7 equal sect3.pos4 
+				sect3.pos4  equal 0
+			end
+			if ( rand_71 equal 5)do 
+				del_7 equal sect3.pos5
+				sect3.pos5 equal 0
+			end
+			if ( rand_71 equal 6) do 
+				del_7 equal sect3.pos6 
+				sect3.pos6  equal 0
+			end
+		end	
+		if (rand_7 equal 4) do 
+			if ( rand_71 equal 1)do 
+				del_7 equal sect4.pos1
+				sect4.pos1 equal 0 
+			end
+			if ( rand_71 equal 2)do 
+				del_7 equal sect4.pos2
+				sect4.pos2 equal 0 
+			end
+			if ( rand_71 equal 3) do 
+				del_7 equal sect4.pos3
+				sect4.pos3 equal 0
+			end
+			if ( rand_71 equal 4) do 
+				del_7 equal sect4.pos4 
+				sect4.pos4  equal 0
+			end
+			if ( rand_71 equal 5)do 
+				del_7 equal sect4.pos5
+				sect4.pos5 equal 0
+			end
+			if ( rand_71 equal 6) do 
+				del_7 equal sect4.pos6 
+				sect4.pos6  equal 0
+			end
+		end
+		if (rand_7 equal 5) do 
+			if ( rand_71 equal 1)do 
+				del_7 equal sect5.pos1
+				sect5.pos1 equal 0 
+			end
+			if ( rand_71 equal 2)do 
+				del_7 equal sect5.pos2
+				sect5.pos2 equal 0 
+			end
+			if ( rand_71 equal 3) do 
+				del_7 equal sect5.pos3
+				sect5.pos3 equal 0
+			end
+			if ( rand_71 equal 4) do 
+				del_7 equal sect5.pos4 
+				sect5.pos4  equal 0
+			end
+			if ( rand_71 equal 5)do 
+				del_7 equal sect5.pos5
+				sect5.pos5 equal 0
+			end
+		 ( rand_71 equal 6) do 
+				del_7 equal sect5.pos6 
+				sect5.pos6  equal 0
+			end
+		end
+		if (rand_7 equal 6) do 
+			if ( rand_71 equal 1)do 
+				del_7 equal sect6.pos1
+				sect6.pos1 equal 0 
+			end
+			if ( rand_71 equal 2)do 
+				del_7 equal sect6.pos2
+				sect6.pos2 equal 0 
+			end
+			if ( rand_71 equal 3) do 
+				del_7 equal sect6.pos3
+				sect6.pos3 equal 0
+			end
+			if ( rand_71 equal 4) do 
+				del_7 equal sect6.pos4 
+				sect6.pos4  equal 0
+			end
+			if ( rand_71 equal 5)do 
+				del_7 equal sect6.pos5
+				sect6.pos5 equal 0
+			end
+			if ( rand_71 equal 6) do 
+				del_7 equal sect6.pos6 
+				sect6.pos6  equal 0
+			end
+		end
+
+
+		if ( rand_8 equal 1)do 
+			if ( rand_81 equal 1)do 
+				del_8 equal sect1.pos1
+				sect1.pos1 equal 0  
+			end
+			if ( rand_81 equal 2) do 
+				del_8 equal sect1.pos2
+				sect1.pos2 equal 0  
+			end
+			if ( rand_81 equal 3) do 
+				del_8 equal sect1.pos3
+				sect1.pos3 equal 0
+			end
+			if ( rand_81 equal 4) do 
+				del_8 equal sect1.pos4
+				sect1.pos4 equal 0
+			end
+			if ( rand_81 equal 5) do 
+				del_8 equal sect1.pos5
+				sect1.pos5 equal 0
+			end
+			if ( rand_81 equal 6) do  
+				del_8 equal sect1.pos6
+				sect1.pos6 equal  0
+			end
+		end
+		if ( rand_8 equal 2) do 
+			if ( rand_81 equal 1) do 
+				del_8 equal sect2.pos1
+				sect2.pos1 equal 0 
+			end
+			if ( rand_81 equal 2) do 
+				del_8 equal sect2.pos2
+				sect2.pos2 equal 0 
+			end
+			if ( rand_81 equal 3) do 
+				del_8 equal sect2.pos3
+				sect2.pos3 equal  0
+			end
+			if ( rand_81 equal 4) do 
+				del_8 equal sect2.pos4
+				sect2.pos3 equal 0
+			end
+			if ( rand_81 equal 5) do 
+				del_8 equal sect2.pos5
+				sect2.pos5 equal 0
+			end
+			if ( rand_81 equal 6)do 
+				del_8 equal sect2.pos6
+				sect2.pos6 equal 0
+			end
+		end
+		if (rand_8 equal 3) do 
+			if ( rand_81 equal 1)do 
+				del_8 equal sect3.pos1
+				sect3.pos1 equal 0 
+			end
+			if ( rand_81 equal 2)do 
+				del_8 equal sect3.pos2
+				sect3.pos2 equal 0 
+			end
+			if ( rand_81 equal 3) do 
+				del_8 equal sect3.pos3
+				sect3.pos3 equal 0
+			end
+			if ( rand_81 equal 4) do 
+				del_8 equal sect3.pos4 
+				sect3.pos4  equal 0
+			end
+			if ( rand_81 equal 5)do 
+				del_8 equal sect3.pos5
+				sect3.pos5 equal 0
+			end
+			if ( rand_81 equal 6) do 
+				del_8 equal sect3.pos6 
+				sect3.pos6  equal 0
+			end
+		end	
+		if (rand_8 equal 4) do 
+			if ( rand_81 equal 1)do 
+				del_8 equal sect4.pos1
+				sect4.pos1 equal 0 
+			end
+			if ( rand_81 equal 2)do 
+				del_8 equal sect4.pos2
+				sect4.pos2 equal 0 
+			end
+			if ( rand_81 equal 3) do 
+				del_8 equal sect4.pos3
+				sect4.pos3 equal 0
+			end
+			if ( rand_81 equal 4) do 
+				del_8 equal sect4.pos4 
+				sect4.pos4  equal 0
+			end
+			if ( rand_81 equal 5)do 
+				del_8 equal sect4.pos5
+				sect4.pos5 equal 0
+			end
+			if ( rand_81 equal 6) do 
+				del_8 equal sect4.pos6 
+				sect4.pos6  equal 0
+			end
+		end
+		if (rand_8 equal 5) do 
+			if ( rand_81 equal 1)do 
+				del_8 equal sect5.pos1
+				sect5.pos1 equal 0 
+			end
+			if ( rand_81 equal 2)do 
+				del_8 equal sect5.pos2
+				sect5.pos2 equal 0 
+			end
+			if ( rand_81 equal 3) do 
+				del_8 equal sect5.pos3
+				sect5.pos3 equal 0
+			end
+			if ( rand_81 equal 4) do 
+				del_8 equal sect5.pos4 
+				sect5.pos4  equal 0
+			end
+			if ( rand_81 equal 5)do 
+				del_8 equal sect5.pos5
+				sect5.pos5 equal 0
+			end
+		 ( rand_81 equal 6) do 
+				del_8 equal sect5.pos6 
+				sect5.pos6  equal 0
+			end
+		end
+		if (rand_8 equal 6) do 
+			if ( rand_81 equal 1)do 
+				del_8 equal sect6.pos1
+				sect6.pos1 equal 0 
+			end
+			if ( rand_81 equal 2)do 
+				del_8 equal sect6.pos2
+				sect6.pos2 equal 0 
+			end
+			if ( rand_81 equal 3) do 
+				del_8 equal sect6.pos3
+				sect6.pos3 equal 0
+			end
+			if ( rand_81 equal 4) do 
+				del_8 equal sect6.pos4 
+				sect6.pos4  equal 0
+			end
+			if ( rand_81 equal 5)do 
+				del_8 equal sect6.pos5
+				sect6.pos5 equal 0
+			end
+			if ( rand_81 equal 6) do 
+				del_8 equal sect6.pos6 
+				sect6.pos6  equal 0
+			end
+		end
+
+
+		if ( rand_9 equal 1)do 
+			if ( rand_91 equal 1)do 
+				del_ equal sect1.pos1
+				sect1.pos1 equal 0  
+			end
+			if ( rand_91 equal 2) do 
+				del_ equal sect1.pos2
+				sect1.pos2 equal 0  
+			end
+			if ( rand_91 equal 3) do 
+				del_ equal sect1.pos3
+				sect1.pos3 equal 0
+			end
+			if ( rand_91 equal 4) do 
+				del_ equal sect1.pos4
+				sect1.pos4 equal 0
+			end
+			if ( rand_91 equal 5) do 
+				del_ equal sect1.pos5
+				sect1.pos5 equal 0
+			end
+			if ( rand_91 equal 6) do  
+				del_ equal sect1.pos6
+				sect1.pos6 equal  0
+			end
+		end
+		if ( rand_9 equal 2) do 
+			if ( rand_91 equal 1) do 
+				del_ equal sect2.pos1
+				sect2.pos1 equal 0 
+			end
+			if ( rand_91 equal 2) do 
+				del_ equal sect2.pos2
+				sect2.pos2 equal 0 
+			end
+			if ( rand_91 equal 3) do 
+				del_ equal sect2.pos3
+				sect2.pos3 equal  0
+			end
+			if ( rand_91 equal 4) do 
+				del_ equal sect2.pos4
+				sect2.pos3 equal 0
+			end
+			if ( rand_91 equal 5) do 
+				del_ equal sect2.pos5
+				sect2.pos5 equal 0
+			end
+			if ( rand_91 equal 6)do 
+				del_ equal sect2.pos6
+				sect2.pos6 equal 0
+			end
+		end
+		if (rand_9 equal 3) do 
+			if ( rand_91 equal 1)do 
+				del_ equal sect3.pos1
+				sect3.pos1 equal 0 
+			end
+			if ( rand_91 equal 2)do 
+				del_ equal sect3.pos2
+				sect3.pos2 equal 0 
+			end
+			if ( rand_91 equal 3) do 
+				del_ equal sect3.pos3
+				sect3.pos3 equal 0
+			end
+			if ( rand_91 equal 4) do 
+				del_ equal sect3.pos4 
+				sect3.pos4  equal 0
+			end
+			if ( rand_91 equal 5)do 
+				del_ equal sect3.pos5
+				sect3.pos5 equal 0
+			end
+			if ( rand_91 equal 6) do 
+				del_ equal sect3.pos6 
+				sect3.pos6  equal 0
+			end
+		end	
+		if (rand_9 equal 4) do 
+			if ( rand_91 equal 1)do 
+				del_ equal sect4.pos1
+				sect4.pos1 equal 0 
+			end
+			if ( rand_91 equal 2)do 
+				del_ equal sect4.pos2
+				sect4.pos2 equal 0 
+			end
+			if ( rand_91 equal 3) do 
+				del_ equal sect4.pos3
+				sect4.pos3 equal 0
+			end
+			if ( rand_91 equal 4) do 
+				del_ equal sect4.pos4 
+				sect4.pos4  equal 0
+			end
+			if ( rand_91 equal 5)do 
+				del_ equal sect4.pos5
+				sect4.pos5 equal 0
+			end
+			if ( rand_91 equal 6) do 
+				del_ equal sect4.pos6 
+				sect4.pos6  equal 0
+			end
+		end
+		if (rand_9 equal 5) do 
+			if ( rand_91 equal 1)do 
+				del_ equal sect5.pos1
+				sect5.pos1 equal 0 
+			end
+			if ( rand_91 equal 2)do 
+				del_ equal sect5.pos2
+				sect5.pos2 equal 0 
+			end
+			if ( rand_91 equal 3) do 
+				del_ equal sect5.pos3
+				sect5.pos3 equal 0
+			end
+			if ( rand_91 equal 4) do 
+				del_ equal sect5.pos4 
+				sect5.pos4  equal 0
+			end
+			if ( rand_91 equal 5)do 
+				del_ equal sect5.pos5
+				sect5.pos5 equal 0
+			end
+		 ( rand_91 equal 6) do 
+				del_ equal sect5.pos6 
+				sect5.pos6  equal 0
+			end
+		end
+		if (rand_9 equal 6) do 
+			if ( rand_91 equal 1)do 
+				del_ equal sect6.pos1
+				sect6.pos1 equal 0 
+			end
+			if ( rand_91 equal 2)do 
+				del_ equal sect6.pos2
+				sect6.pos2 equal 0 
+			end
+			if ( rand_91 equal 3) do 
+				del_ equal sect6.pos3
+				sect6.pos3 equal 0
+			end
+			if ( rand_91 equal 4) do 
+				del_ equal sect6.pos4 
+				sect6.pos4  equal 0
+			end
+			if ( rand_91 equal 5)do 
+				del_ equal sect6.pos5
+				sect6.pos5 equal 0
+			end
+			if ( rand_91 equal 6) do 
+				del_ equal sect6.pos6 
+				sect6.pos6  equal 0
+			end
+		end
+
+
+		if ( rand_10 equal 1)do 
+			if ( rand_101 equal 1)do 
+				del_ equal sect1.pos1
+				sect1.pos1 equal 0  
+			end
+			if ( rand_101 equal 2) do 
+				del_ equal sect1.pos2
+				sect1.pos2 equal 0  
+			end
+			if ( rand_101 equal 3) do 
+				del_ equal sect1.pos3
+				sect1.pos3 equal 0
+			end
+			if ( rand_101 equal 4) do 
+				del_ equal sect1.pos4
+				sect1.pos4 equal 0
+			end
+			if ( rand_101 equal 5) do 
+				del_ equal sect1.pos5
+				sect1.pos5 equal 0
+			end
+			if ( rand_101 equal 6) do  
+				del_ equal sect1.pos6
+				sect1.pos6 equal  0
+			end
+		end		
+		if ( rand_10 equal 2) do 
+			if ( rand_101 equal 1) do 
+				del_ equal sect2.pos1
+				sect2.pos1 equal 0 
+			end
+			if ( rand_101 equal 2) do 
+				del_ equal sect2.pos2
+				sect2.pos2 equal 0 
+			end
+			if ( rand_101 equal 3) do 
+				del_ equal sect2.pos3
+				sect2.pos3 equal  0
+			end
+			if ( rand_101 equal 4) do 
+				del_ equal sect2.pos4
+				sect2.pos3 equal 0
+			end
+			if ( rand_101 equal 5) do 
+				del_ equal sect2.pos5
+				sect2.pos5 equal 0
+			end
+			if ( rand_101 equal 6)do 
+				del_ equal sect2.pos6
+				sect2.pos6 equal 0
+			end
+		end
+		if (rand_10 equal 3) do 
+			if ( rand_101 equal 1)do 
+				del_ equal sect3.pos1
+				sect3.pos1 equal 0 
+			end
+			if ( rand_101 equal 2)do 
+				del_ equal sect3.pos2
+				sect3.pos2 equal 0 
+			end
+			if ( rand_101 equal 3) do 
+				del_ equal sect3.pos3
+				sect3.pos3 equal 0
+			end
+			if ( rand_101 equal 4) do 
+				del_ equal sect3.pos4 
+				sect3.pos4  equal 0
+			end
+			if ( rand_101 equal 5)do 
+				del_ equal sect3.pos5
+				sect3.pos5 equal 0
+			end
+			if ( rand_101 equal 6) do 
+				del_ equal sect3.pos6 
+				sect3.pos6  equal 0
+			end
+		end	
+		if (rand_10 equal 4) do 
+			if ( rand_101 equal 1)do 
+				del_ equal sect4.pos1
+				sect4.pos1 equal 0 
+			end
+			if ( rand_101 equal 2)do 
+				del_ equal sect4.pos2
+				sect4.pos2 equal 0 
+			end
+			if ( rand_101 equal 3) do 
+				del_ equal sect4.pos3
+				sect4.pos3 equal 0
+			end
+			if ( rand_101 equal 4) do 
+				del_ equal sect4.pos4 
+				sect4.pos4  equal 0
+			end
+			if ( rand_101 equal 5)do 
+				del_ equal sect4.pos5
+				sect4.pos5 equal 0
+			end
+			if ( rand_101 equal 6) do 
+				del_ equal sect4.pos6 
+				sect4.pos6  equal 0
+			end
+		end
+		if (rand_10 equal 5) do 
+			if ( rand_101 equal 1)do 
+				del_ equal sect5.pos1
+				sect5.pos1 equal 0 
+			end
+			if ( rand_101 equal 2)do 
+				del_ equal sect5.pos2
+				sect5.pos2 equal 0 
+			end
+			if ( rand_101 equal 3) do 
+				del_ equal sect5.pos3
+				sect5.pos3 equal 0
+			end
+			if ( rand_101 equal 4) do 
+				del_ equal sect5.pos4 
+				sect5.pos4  equal 0
+			end
+			if ( rand_101 equal 5)do 
+				del_ equal sect5.pos5
+				sect5.pos5 equal 0
+			end
+		 ( rand_101 equal 6) do 
+				del_ equal sect5.pos6 
+				sect5.pos6  equal 0
+			end
+		end
+		if (rand_10 equal 6) do 
+			if ( rand_101 equal 1)do 
+				del_ equal sect6.pos1
+				sect6.pos1 equal 0 
+			end
+			if ( rand_101 equal 2)do 
+				del_ equal sect6.pos2
+				sect6.pos2 equal 0 
+			end
+			if ( rand_101 equal 3) do 
+				del_ equal sect6.pos3
+				sect6.pos3 equal 0
+			end
+			if ( rand_101 equal 4) do 
+				del_ equal sect6.pos4 
+				sect6.pos4  equal 0
+			end
+			if ( rand_101 equal 5)do 
+				del_ equal sect6.pos5
+				sect6.pos5 equal 0
+			end
+			if ( rand_101 equal 6) do 
+				del_ equal sect6.pos6 
+				sect6.pos6  equal 0
+			end
+		end
+
+		print sect1.pos1, sect1.pos2, sect1.pos3, sect1.pos4, sect1.pos5, sect1.pos6
+		print sect2.pos1, sect2.pos2, sect2.pos3, sect2.pos4, sect2.pos5, sect2.pos6
+		print sect3.pos1, sect3.pos2, sect3.pos3, sect3.pos4, sect3.pos5, sect3.pos6
+		print sect4.pos1, sect4.pos2, sect4.pos3, sect4.pos4, sect4.pos5, sect4.pos6
+		print sect5.pos1, sect5.pos2, sect5.pos3, sect5.pos4, sect5.pos5, sect5.pos6
+		print sect6.pos1, sect6.pos2, sect6.pos3, sect6.pos4, sect6.pos5, sect6.pos6
+		while ( completed == false) and (hint > 0) do
+			print "Do you want to continue? yes (y) or no (n)"
+			read continue
+			if ( continue == 'n') do 
+				print "Good Game!"
+			end
+			else if ( continue == 'y') do
+				print "Do you want a hint?"
+				read hints 
+				if ( hints== 'y')do 
+					hint = hint - 1
+					if (hint > 0) do 
+						score= score - (1 * pow(2,hints))
+						if (del_1 != 0) or (del_2 != 0) or (del_3 != 0) or (del_4 !=0 ) or (del_5 != 0) or (del_6 !=0) or (del_7 != 0) or (del_8 != 0) or (del_9 != 0) or (del_10 != 0) do 
+							i = generate random number 10 to 1
+							sect(n).pos(n) = del_(i) 
+							del_(i) = 0 
+							// where n is the correct location of the random number that was generated
+							print sect1.pos1, sect1.pos2, sect1.pos3, sect1.pos4, sect1.pos5, sect1.pos6
+							print sect2.pos1, sect2.pos2, sect2.pos3, sect2.pos4, sect2.pos5, sect2.pos6
+							print sect3.pos1, sect3.pos2, sect3.pos3, sect3.pos4, sect3.pos5, sect3.pos6
+							print sect4.pos1, sect4.pos2, sect4.pos3, sect4.pos4, sect4.pos5, sect4.pos6
+							print sect5.pos1, sect5.pos2, sect5.pos3, sect5.pos4, sect5.pos5, sect5.pos6
+							print sect6.pos1, sect6.pos2, sect6.pos3, sect6.pos4, sect6.pos5, sect6.pos6
+								
+						end
+					end
+					else if (hint <= 0 ) do 
+						print "Game over!"
+						completed == true
+					end
+				end
+				if (hints == 'n')do 
+					print "Enter a number"
+					read num
+					if ( (del_1 == num) or (del_2 == num) or (del_3 == num) or (del_4 == num) or ( del_5 == num) or (del_6 == num) or (del_7 == num) or (del_8 == num) or del_9 == num) do 
+						print "Good job"
+						sect(i).pos(j) = num
+						// where i and j are the location of the correct number
+						print sect1.pos1, sect1.pos2, sect1.pos3, sect1.pos4, sect1.pos5, sect1.pos6
+						print sect2.pos1, sect2.pos2, sect2.pos3, sect2.pos4, sect2.pos5, sect2.pos6
+						print sect3.pos1, sect3.pos2, sect3.pos3, sect3.pos4, sect3.pos5, sect3.pos6
+						print sect4.pos1, sect4.pos2, sect4.pos3, sect4.pos4, sect4.pos5, sect4.pos6
+						print sect5.pos1, sect5.pos2, sect5.pos3, sect5.pos4, sect5.pos5, sect5.pos6
+							print sect6.pos1, sect6.pos2, sect6.pos3, sect6.pos4, sect6.pos5, sect6.pos6
+					end
+				end
+
+			end
+			if (del_1 = ) and (del_2 = ) and (del_3 = ) and (del_4 = ) and (del_5 = ) and (del_6 = ) and (del_7 = ) and (del_8 = ) and (del_9 = ) and (del_10 =) do 
+				completed == true
+			end
+			if (completed == true) do 
+				print "Congratulations"
+				print "Your Score is: ", score
+				print "Do you want to play again? yes (y) or no (n)"
+				read comp
+				if (comp == "y") do 
+					continue== false
+				end
+				else if (comp == "n") do 
+					continue== true
+				end
+			end
+		end
+		print "Thank you for playing!"
+end
+function Tuff_Gong
+	Begin
+		define hint as integer
+		hint = 2
+		// the variables names "rand" will look for the position of the within the "grid" while "del" will hold the numbers  of random numbers within the location 
+		define del_1 as an integer
+		define del_2 as an integer
+		define del_3 as an integer
+		define del_4 as an integer
+		define del_5 as an integer
+		define del_6  as an integer
+		define del_7 as an integer
+		define del_8 as an integer
+		define del_9 as an integer
+		define del_10 as an integer
+		define del_11 as an integer
+		define del_12 as an integer
+		define del_13 as an integer
+		define del_14 as an integer
+		define del_15 as an integer
+		define rand_1 as an integer
+		define rand_11 as an integer
+		define rand_2 as an integer
+		define rand_21 as an integer
+		define rand_3 as an integer
+		define rand_31 as an integer
+		define rand_4 as an integer
+		define rand_41 as an integer
+		define rand_5 as an integer
+		define rand_51 as an integer
+		define rand_6 as an integer
+		define rand_61 as an integer
+		define rand_7 as an integer
+		define rand_71 as an integer
+		define rand_8 as an integer
+		define rand_81 as an integer
+		define rand_9 as an integer
+		define rand_91 as an integer
+		define rand_10 as an integer
+		define rand_101 as an integer
+		define rand_111 as an integer
+		define rand_11_1 as an integer
+		define rand_121 as an integer
+		define rand_12_1 as an integer
+		define rand_131 as an integer
+		define rand_13_1 as an integer
+		define rand_141 as an integer
+		define rand_14_1 as an integer
+		define rand_151 as an integer
+		define rand_15_1 as an integer
+		rand_1 < - generate random number 6 to 1
+		rand_11 < - generate random number 6 to 1
+		rand_2 < - generate random number 6 to 1
+		rand_21 < - generate random number 6 to 1
+		rand_2 < - generate random number 6 to 1
+		rand_21 < - generate random number 6 to 1
+		rand_3 < - generate random number 6 to 1
+		rand_31 < - generate random number 6 to 1
+		rand_4 < - generate random number 6 to 1
+		rand_41 < - generate random number 6 to 1
+		rand_5 < - generate random number 6 to 1
+		rand_51 < - generate random number 6 to 1
+		rand_6 < - generate random number 6 to 1
+		rand_61 < - generate random number 6 to 1
+		rand_7 < - generate random number 6 to 1
+		rand_71 < - generate random number 6 to 1
+		rand_8 < - generate random number 6 to 1
+		rand_81 < - generate random number 6 to 1
+		rand_9 < - generate random number 6 to 1
+		rand_91 < - generate random number 6 to 1
+		rand_10 < - generate random number 6 to 1
+		rand_101 < - generate random number 6 to 1
+		rand_111 < - generate random number 6 to 1
+		rand_11_1 < - generate random number 6 to 1
+		rand_121 < - generate random number 6 to 1
+		rand_12_1 < - generate random number 6 to 1
+		rand_131 < - generate random number 6 to 1
+		rand_13_1 < - generate random number 6 to 1
+		rand_141 < - generate random number 6 to 1
+		rand_14_1 < - generate random number 6 to 1
+		rand_151 < - generate random number 6 to 1
+		rand_15_1 < - generate random number 6 to 1
+
+		if ( rand_1 equal 1)do 
+			if ( rand_11 equal 1)do 
+				del_1 equal sect1.pos1
+				sect1.pos1 equal 0  
+			end
+			if ( rand_11 equal 2) do 
+				del_1 equal sect1.pos2
+				sect1.pos2 equal 0  
+			end
+			if ( rand_11 equal 3) do 
+				del_1 equal sect1.pos3
+				sect1.pos3 equal 0
+			end
+			if ( rand_11 equal 4) do 
+				del_1 equal sect1.pos4
+				sect1.pos4 equal 0
+			end
+			if ( rand_11 equal 5) do 
+				del_1 equal sect1.pos5
+				sect1.pos5 equal 0
+			end
+			if ( rand_11 equal 6) do  
+				del_1 equal sect1.pos6
+				sect1.pos6 equal  0
+			end
+		end
+		if ( rand_1 equal 2) do 
+			if ( rand_11 equal 1) do 
+				del_1 equal sect2.pos1
+				sect2.pos1 equal 0 
+			end
+			if ( rand_11 equal 2) do 
+				del_1 equal sect2.pos2
+				sect2.pos2 equal 0 
+			end
+			if ( rand_11 equal 3) do 
+				del_1 equal sect2.pos3
+				sect2.pos3 equal  0
+			end
+			if ( rand_11 equal 4) do 
+				del_1 equal sect2.pos4
+				sect2.pos3 equal 0
+			end
+			if ( rand_11 equal 5) do 
+				del_1 equal sect2.pos5
+				sect2.pos5 equal 0
+			end
+			if ( rand_11 equal 6)do 
+				del_1 equal sect2.pos6
+				sect2.pos6 equal 0
+			end
+		end
+		if (rand_1 equal 3) do 
+			if ( rand_11 equal 1)do 
+				del_1 equal sect3.pos1
+				sect3.pos1 equal 0 
+			end
+			if ( rand_11 equal 2)do 
+				del_1 equal sect3.pos2
+				sect3.pos2 equal 0 
+			end
+			if ( rand_11 equal 3) do 
+				del_1 equal sect3.pos3
+				sect3.pos3 equal 0
+			end
+			if ( rand_11 equal 4) do 
+				del_1 equal sect3.pos4 
+				sect3.pos4  equal 0
+			end
+			if ( rand_11 equal 5)do 
+				del_1 equal sect3.pos5
+				sect3.pos5 equal 0
+			end
+			if ( rand_11 equal 6) do 
+				del_1 equal sect3.pos6 
+				sect3.pos6  equal 0
+			end
+		end	
+		if (rand_1 equal 4) do 
+			if ( rand_11 equal 1)do 
+				del_1 equal sect4.pos1
+				sect4.pos1 equal 0 
+			end
+			if ( rand_11 equal 2)do 
+				del_1 equal sect4.pos2
+				sect4.pos2 equal 0 
+			end
+			if ( rand_11 equal 3) do 
+				del_1 equal sect4.pos3
+				sect4.pos3 equal 0
+			end
+			if ( rand_11 equal 4) do 
+				del_1 equal sect4.pos4 
+				sect4.pos4  equal 0
+			end
+			if ( rand_11 equal 5)do 
+				del_1 equal sect4.pos5
+				sect4.pos5 equal 0
+			end
+			if ( rand_11 equal 6) do 
+				del_1 equal sect4.pos6 
+				sect4.pos6  equal 0
+			end
+		end
+		if (rand_1 equal 5) do 
+			if ( rand_11 equal 1)do 
+				del_1 equal sect5.pos1
+				sect5.pos1 equal 0 
+			end
+			if ( rand_11 equal 2)do 
+				del_1 equal sect5.pos2
+				sect5.pos2 equal 0 
+			end
+			if ( rand_11 equal 3) do 
+				del_1 equal sect5.pos3
+				sect5.pos3 equal 0
+			end
+			if ( rand_11 equal 4) do 
+				del_1 equal sect5.pos4 
+				sect5.pos4  equal 0
+			end
+			if ( rand_11 equal 5)do 
+				del_1 equal sect5.pos5
+				sect5.pos5 equal 0
+			end
+			if ( rand_11 equal 6) do 
+				del_1 equal sect5.pos6 
+				sect5.pos6  equal 0
+			end
+		end
+		if (rand_1 equal 6) do 
+			if ( rand_11 equal 1)do 
+				del_1 equal sect6.pos1
+				sect6.pos1 equal 0 
+			end
+			if ( rand_11 equal 2)do 
+				del_1 equal sect6.pos2
+				sect6.pos2 equal 0 
+			end
+			if ( rand_11 equal 3) do 
+				del_1 equal sect6.pos3
+				sect6.pos3 equal 0
+			end
+			if ( rand_11 equal 4) do 
+				del_1 equal sect6.pos4 
+				sect6.pos4  equal 0
+			end
+			if ( rand_11 equal 5)do 
+				del_1 equal sect6.pos5
+				sect6.pos5 equal 0
+			end
+			if ( rand_11 equal 6) do 
+				del_1 equal sect6.pos6 
+				sect6.pos6  equal 0
+			end
+		end
+
+		if ( rand_2 equal 1)do 
+			if ( rand_21 equal 1)do 
+				del_2 equal sect1.pos1
+				sect1.pos1 equal 0  
+			end
+			if ( rand_21 equal 2) do 
+				del_2 equal sect1.pos2
+				sect1.pos2 equal 0  
+			end
+			if ( rand_21 equal 3) do 
+				del_2 equal sect1.pos3
+				sect1.pos3 equal 0
+			end
+			if ( rand_21 equal 4) do 
+				del_2 equal sect1.pos4
+				sect1.pos4 equal 0
+			end
+			if ( rand_21 equal 5) do 
+				del_2 equal sect1.pos5
+				sect1.pos5 equal 0
+			end
+			if ( rand_21 equal 6) do  
+				del_2 equal sect1.pos6
+				sect1.pos6 equal  0
+			end
+		end
+		if ( rand_2 equal 2) do 
+			if ( rand_21 equal 1) do 
+				del_2 equal sect2.pos1
+				sect2.pos1 equal 0 
+			end
+			if ( rand_21 equal 2) do 
+				del_2 equal sect2.pos2
+				sect2.pos2 equal 0 
+			end
+			if ( rand_21 equal 3) do 
+				del_2 equal sect2.pos3
+				sect2.pos3 equal  0
+			end
+			if ( rand_21 equal 4) do 
+				del_2 equal sect2.pos4
+				sect2.pos3 equal 0
+			end
+			if ( rand_21 equal 5) do 
+				del_2 equal sect2.pos5
+				sect2.pos5 equal 0
+			end
+			if ( rand_21 equal 6)do 
+				del_2 equal sect2.pos6
+				sect2.pos6 equal 0
+			end
+		end
+		if (rand_2 equal 3) do 
+			if ( rand_21 equal 1)do 
+				del_2 equal sect3.pos1
+				sect3.pos1 equal 0 
+			end
+			if ( rand_21 equal 2)do 
+				del_2 equal sect3.pos2
+				sect3.pos2 equal 0 
+			end
+			if ( rand_21 equal 3) do 
+				del_2 equal sect3.pos3
+				sect3.pos3 equal 0
+			end
+			if ( rand_21 equal 4) do 
+				del_2 equal sect3.pos4 
+				sect3.pos4  equal 0
+			end
+			if ( rand_21 equal 5)do 
+				del_2 equal sect3.pos5
+				sect3.pos5 equal 0
+			end
+			if ( rand_21 equal 6) do 
+				del_2 equal sect3.pos6 
+				sect3.pos6  equal 0
+			end
+		end	
+		if (rand_2 equal 4) do 
+			if ( rand_21 equal 1)do 
+				del_2 equal sect4.pos1
+				sect4.pos1 equal 0 
+			end
+			if ( rand_21 equal 2)do 
+				del_2 equal sect4.pos2
+				sect4.pos2 equal 0 
+			end
+			if ( rand_21 equal 3) do 
+				del_2 equal sect4.pos3
+				sect4.pos3 equal 0
+			end
+			if ( rand_21 equal 4) do 
+				del_2 equal sect4.pos4 
+				sect4.pos4  equal 0
+			end
+			if ( rand_21 equal 5)do 
+				del_2 equal sect4.pos5
+				sect4.pos5 equal 0
+			end
+			if ( rand_21 equal 6) do 
+				del_2 equal sect4.pos6 
+				sect4.pos6  equal 0
+			end
+		end
+		if (rand_2 equal 5) do 
+			if ( rand_21 equal 1)do 
+				del_2 equal sect5.pos1
+				sect5.pos1 equal 0 
+			end
+			if ( rand_21 equal 2)do 
+				del_2 equal sect5.pos2
+				sect5.pos2 equal 0 
+			end
+			if ( rand_21 equal 3) do 
+				del_2 equal sect5.pos3
+				sect5.pos3 equal 0
+			end
+			if ( rand_21 equal 4) do 
+				del_2 equal sect5.pos4 
+				sect5.pos4  equal 0
+			end
+			if ( rand_21 equal 5)do 
+				del_2 equal sect5.pos5
+				sect5.pos5 equal 0
+			end
+			if ( rand_21 equal 6) do 
+				del_2 equal sect5.pos6 
+				sect5.pos6  equal 0
+			end
+		end
+		if (rand_2 equal 6) do 
+			if ( rand_21 equal 1)do 
+				del_2 equal sect6.pos1
+				sect6.pos1 equal 0 
+			end
+			if ( rand_21 equal 2)do 
+				del_2 equal sect6.pos2
+				sect6.pos2 equal 0 
+			end
+			if ( rand_21 equal 3) do 
+				del_2 equal sect6.pos3
+				sect6.pos3 equal 0
+			end
+			if ( rand_21 equal 4) do 
+				del_2 equal sect6.pos4 
+				sect6.pos4  equal 0
+			end
+			if ( rand_21 equal 5)do 
+				del_2 equal sect6.pos5
+				sect6.pos5 equal 0
+			end
+			if ( rand_21 equal 6) do 
+				del_2 equal sect6.pos6 
+				sect6.pos6  equal 0
+			end
+		end
+
+		if ( rand_3 equal 1)do 
+			if ( rand_31 equal 1)do 
+				del_3 equal sect1.pos1
+				sect1.pos1 equal 0  
+			end
+			if ( rand_31 equal 2) do 
+				del_3 equal sect1.pos2
+				sect1.pos2 equal 0  
+			end
+			if ( rand_31 equal 3) do 
+				del_3 equal sect1.pos3
+				sect1.pos3 equal 0
+			end
+			if ( rand_31 equal 4) do 
+				del_3 equal sect1.pos4
+				sect1.pos4 equal 0
+			end
+			if ( rand_31 equal 5) do 
+				del_3 equal sect1.pos5
+				sect1.pos5 equal 0
+			end
+			if ( rand_31 equal 6) do  
+				del_3 equal sect1.pos6
+				sect1.pos6 equal  0
+			end
+		end
+		if ( rand_3 equal 2) do 
+			if ( rand_31 equal 1) do 
+				del_3 equal sect2.pos1
+				sect2.pos1 equal 0 
+			end
+			if ( rand_31 equal 2) do 
+				del_3 equal sect2.pos2
+				sect2.pos2 equal 0 
+			end
+			if ( rand_31 equal 3) do 
+				del_ equal sect2.pos3
+				sect2.pos3 equal  0
+			end
+			if ( rand_31 equal 4) do 
+				del_3 equal sect2.pos4
+				sect2.pos3 equal 0
+			end
+			if ( rand_31 equal 5) do 
+				del_3 equal sect2.pos5
+				sect2.pos5 equal 0
+			end
+			if ( rand_31 equal 6)do 
+				del_3 equal sect2.pos6
+				sect2.pos6 equal 0
+			end
+		end
+		if (rand_3 equal 3) do 
+			if ( rand_31 equal 1)do 
+				del_3 equal sect3.pos1
+				sect3.pos1 equal 0 
+			end
+			if ( rand_31 equal 2)do 
+				del_3 equal sect3.pos2
+				sect3.pos2 equal 0 
+			end
+			if ( rand_31 equal 3) do 
+				del_3 equal sect3.pos3
+				sect3.pos3 equal 0
+			end
+			if ( rand_31 equal 4) do 
+				del_3 equal sect3.pos4 
+				sect3.pos4  equal 0
+			end
+			if ( rand_31 equal 5)do 
+				del_3 equal sect3.pos5
+				sect3.pos5 equal 0
+			end
+			if ( rand_31 equal 6) do 
+				del_3 equal sect3.pos6 
+				sect3.pos6  equal 0
+			end
+		end	
+		if (rand_3 equal 4) do 
+			if ( rand_31 equal 1)do 
+				del_3 equal sect4.pos1
+				sect4.pos1 equal 0 
+			end
+			if ( rand_31 equal 2)do 
+				del_3 equal sect4.pos2
+				sect4.pos2 equal 0 
+			end
+			if ( rand_31 equal 3) do 
+				del_3 equal sect4.pos3
+				sect4.pos3 equal 0
+			end
+			if ( rand_31 equal 4) do 
+				del_3 equal sect4.pos4 
+				sect4.pos4  equal 0
+			end
+			if ( rand_31 equal 5)do 
+				del_3 equal sect4.pos5
+				sect4.pos5 equal 0
+			end
+			if ( rand_31 equal 6) do 
+				del_3 equal sect4.pos6 
+				sect4.pos6  equal 0
+			end
+		end
+		if (rand_3 equal 5) do 
+			if ( rand_31 equal 1)do 
+				del_3 equal sect5.pos1
+				sect5.pos1 equal 0 
+			end
+			if ( rand_31 equal 2)do 
+				del_3 equal sect5.pos2
+				sect5.pos2 equal 0 
+			end
+			if ( rand_31 equal 3) do 
+				del_3 equal sect5.pos3
+				sect5.pos3 equal 0
+			end
+			if ( rand_31 equal 4) do 
+				del_3 equal sect5.pos4 
+				sect5.pos4  equal 0
+			end
+			if ( rand_31 equal 5)do 
+				del_3 equal sect5.pos5
+				sect5.pos5 equal 0
+			end
+			if ( rand_31 equal 6) do 
+				del_3 equal sect5.pos6 
+				sect5.pos6  equal 0
+			end
+		end
+		if (rand_3 equal 6) do 
+			if ( rand_31 equal 1)do 
+				del_3 equal sect6.pos1
+				sect6.pos1 equal 0 
+			end
+			if ( rand_31 equal 2)do 
+				del_3 equal sect6.pos2
+				sect6.pos2 equal 0 
+			end
+			if ( rand_31 equal 3) do 
+				del_3 equal sect6.pos3
+				sect6.pos3 equal 0
+			end
+			if ( rand_31 equal 4) do 
+				del_3 equal sect6.pos4 
+				sect6.pos4  equal 0
+			end
+			if ( rand_31 equal 5)do 
+				del_3 equal sect6.pos5
+				sect6.pos5 equal 0
+			end
+			if ( rand_31 equal 6) do 
+				del_3 equal sect6.pos6 
+				sect6.pos6  equal 0
+			end
+		end
+
+		if ( rand_4 equal 1)do 
+
+			if ( rand_41 equal 1)do 
+				del_4 equal sect1.pos1
+				sect1.pos1 equal 0  
+			end
+			if ( rand_41 equal 2) do 
+				del_4 equal sect1.pos2
+				sect1.pos2 equal 0  
+			end
+			if ( rand_41 equal 3) do 
+				del_4 equal sect1.pos3
+				sect1.pos3 equal 0
+			end
+			if ( rand_41 equal 4) do 
+				del_4 equal sect1.pos4
+				sect1.pos4 equal 0
+			end
+			if ( rand_41 equal 5) do 
+				del_4 equal sect1.pos5
+				sect1.pos5 equal 0
+			end
+			if ( rand_41 equal 6) do  
+				del_4 equal sect1.pos6
+				sect1.pos6 equal  0
+			end
+		
+		end
+		if ( rand_4 equal 2) do 
+			if ( rand_41 equal 1) do 
+				del_4 equal sect2.pos1
+				sect2.pos1 equal 0 
+			end
+			if ( rand_41 equal 2) do 
+				del_4 equal sect2.pos2
+				sect2.pos2 equal 0 
+			end
+			if ( rand_41 equal 3) do 
+				del_4 equal sect2.pos3
+				sect2.pos3 equal  0
+			end
+			if ( rand_41 equal 4) do 
+				del_4 equal sect2.pos4
+				sect2.pos3 equal 0
+			end
+			if ( rand_41 equal 5) do 
+				del_4 equal sect2.pos5
+				sect2.pos5 equal 0
+			end
+			if ( rand_41 equal 6)do 
+				del_4 equal sect2.pos6
+				sect2.pos6 equal 0
+			end
+		end
+		if (rand_4 equal 3) do 
+			if ( rand_41 equal 1)do 
+				del_4 equal sect3.pos1
+				sect3.pos1 equal 0 
+			end
+			if ( rand_41 equal 2)do 
+				del_4 equal sect3.pos2
+				sect3.pos2 equal 0 
+			end
+			if ( rand_41 equal 3) do 
+				del_4 equal sect3.pos3
+				sect3.pos3 equal 0
+			end
+			if ( rand_41 equal 4) do 
+				del_4 equal sect3.pos4 
+				sect3.pos4  equal 0
+			end
+			if ( rand_41 equal 5)do 
+				del_4 equal sect3.pos5
+				sect3.pos5 equal 0
+			end
+			if ( rand_41 equal 6) do 
+				del_4 equal sect3.pos6 
+				sect3.pos6  equal 0
+			end
+		end	
+		if (rand_4 equal 4) do 
+			if ( rand_41 equal 1)do 
+				del_4 equal sect4.pos1
+				sect4.pos1 equal 0 
+			end
+			if ( rand_41 equal 2)do 
+				del_4 equal sect4.pos2
+				sect4.pos2 equal 0 
+			end
+			if ( rand_41 equal 3) do 
+				del_4 equal sect4.pos3
+				sect4.pos3 equal 0
+			end
+			if ( rand_41 equal 4) do 
+				del_4 equal sect4.pos4 
+				sect4.pos4  equal 0
+			end
+			if ( rand_41 equal 5)do 
+				del_4 equal sect4.pos5
+				sect4.pos5 equal 0
+			end
+			if ( rand_41 equal 6) do 
+				del_4 equal sect4.pos6 
+				sect4.pos6  equal 0
+			end
+		end
+		if (rand_4 equal 5) do 
+			if ( rand_41 equal 1)do 
+				del_4 equal sect5.pos1
+				sect5.pos1 equal 0 
+			end
+			if ( rand_41 equal 2)do 
+				del_4 equal sect5.pos2
+				sect5.pos2 equal 0 
+			end
+			if ( rand_41 equal 3) do 
+				del_4 equal sect5.pos3
+				sect5.pos3 equal 0
+			end
+			if ( rand_41 equal 4) do 
+				del_4 equal sect5.pos4 
+				sect5.pos4  equal 0
+			end
+			if ( rand_41 equal 5)do 
+				del_4 equal sect5.pos5
+				sect5.pos5 equal 0
+			end
+			if ( rand_41 equal 6) do 
+				del_4 equal sect5.pos6 
+				sect5.pos6  equal 0
+			end
+		end
+		if (rand_4 equal 6) do 
+			if ( rand_41 equal 1)do 
+				del_4 equal sect6.pos1
+				sect6.pos1 equal 0 
+			end
+			if ( rand_41 equal 2)do 
+				del_4 equal sect6.pos2
+				sect6.pos2 equal 0 
+			end
+			if ( rand_41 equal 3) do 
+				del_4 equal sect6.pos3
+				sect6.pos3 equal 0
+			end
+			if ( rand_41 equal 4) do 
+				del_4 equal sect6.pos4 
+				sect6.pos4  equal 0
+			end
+			if ( rand_41 equal 5)do 
+				del_4 equal sect6.pos5
+				sect6.pos5 equal 0
+			end
+			if ( rand_41 equal 6) do 
+				del_4 equal sect6.pos6 
+				sect6.pos6  equal 0
+			end
+		end
+
+		if ( rand_5 equal 1)do 
+			if ( rand_51 equal 1)do 
+				del_5 equal sect1.pos1
+				sect1.pos1 equal 0  
+			end
+			if ( rand_51 equal 2) do 
+				del_5 equal sect1.pos2
+				sect1.pos2 equal 0  
+			end
+			if ( rand_51 equal 3) do 
+				del_5 equal sect1.pos3
+				sect1.pos3 equal 0
+			end
+			if ( rand_51 equal 4) do 
+				del_5 equal sect1.pos4
+				sect1.pos4 equal 0
+			end
+			if ( rand_51 equal 5) do 
+				del_5 equal sect1.pos5
+				sect1.pos5 equal 0
+			end
+			if ( rand_51 equal 6) do  
+				del_5 equal sect1.pos6
+				sect1.pos6 equal  
+			end
+		end0
+		if ( rand_5 equal 2) do 
+			if ( rand_51 equal 1) do 
+				del_5 equal sect2.pos1
+				sect2.pos1 equal 0 
+			end
+			if ( rand_51 equal 2) do 
+				del_5 equal sect2.pos2
+				sect2.pos2 equal 0 
+			end
+			if ( rand_51 equal 3) do 
+				del_5 equal sect2.pos3
+				sect2.pos3 equal  0
+			end
+			if ( rand_51 equal 4) do 
+				del_5 equal sect2.pos4
+				sect2.pos3 equal 0
+			end
+			if ( rand_51 equal 5) do 
+				del_5 equal sect2.pos5
+				sect2.pos5 equal 0
+			end
+			if ( rand_51 equal 6)do 
+				del_5 equal sect2.pos6
+				sect2.pos6 equal 0
+			end
+		end
+		if (rand_5 equal 3) do 
+			if ( rand_51 equal 1)do 
+				del_5 equal sect3.pos1
+				sect3.pos1 equal 0 
+			end
+			if ( rand_51 equal 2)do 
+				del_5 equal sect3.pos2
+				sect3.pos2 equal 0 
+			end
+			if ( rand_51 equal 3) do 
+				del_5 equal sect3.pos3
+				sect3.pos3 equal 0
+			end
+			if ( rand_51 equal 4) do 
+				del_5 equal sect3.pos4 
+				sect3.pos4  equal 0
+			end
+			if ( rand_51 equal 5)do 
+				del_5 equal sect3.pos5
+				sect3.pos5 equal 0
+			end
+			if ( rand_51 equal 6) do 
+				del_5 equal sect3.pos6 
+				sect3.pos6  equal 0
+			end
+		end	
+		if (rand_5 equal 4) do 
+			if ( rand_51 equal 1)do 
+				del_5 equal sect4.pos1
+				sect4.pos1 equal 0 
+			end
+			if ( rand_51 equal 2)do 
+				del_5 equal sect4.pos2
+				sect4.pos2 equal 0 
+			end
+			if ( rand_51 equal 3) do 
+				del_5 equal sect4.pos3
+				sect4.pos3 equal 0
+			end
+			if ( rand_51 equal 4) do 
+				del_5 equal sect4.pos4 
+				sect4.pos4  equal 0
+			end
+			if ( rand_51 equal 5)do 
+				del_5 equal sect4.pos5
+				sect4.pos5 equal 0
+			end
+			if ( rand_51 equal 6) do 
+				del_5 equal sect4.pos6 
+				sect4.pos6  equal 0
+			end
+		end
+		if (rand_5 equal 5) do 
+			if ( rand_51 equal 1)do 
+				del_5 equal sect5.pos1
+				sect5.pos1 equal 0 
+			end
+			if ( rand_51 equal 2)do 
+				del_5 equal sect5.pos2
+				sect5.pos2 equal 0 
+			end
+			if ( rand_51 equal 3) do 
+				del_5 equal sect5.pos3
+				sect5.pos3 equal 0
+			end
+			if ( rand_51 equal 4) do 
+				del_5 equal sect5.pos4 
+				sect5.pos4  equal 0
+			end
+			if ( rand_51 equal 5)do 
+				del_5 equal sect5.pos5
+				sect5.pos5 equal 0
+			end
+			if ( rand_51 equal 6) do 
+				del_5 equal sect5.pos6 
+				sect5.pos6  equal 0
+			end
+		end
+		if (rand_5 equal 6) do 
+			if ( rand_51 equal 1)do 
+				del_5 equal sect6.pos1
+				sect6.pos1 equal 0 
+			end
+			if ( rand_51 equal 2)do 
+				del_5 equal sect6.pos2
+				sect6.pos2 equal 0 
+			end
+			if ( rand_51 equal 3) do 
+				del_5 equal sect6.pos3
+				sect6.pos3 equal 0
+			end
+			if ( rand_51 equal 4) do 
+				del_5 equal sect6.pos4 
+				sect6.pos4  equal 0
+			end
+			if ( rand_51 equal 5)do 
+				del_5 equal sect6.pos5
+				sect6.pos5 equal 0
+			end
+			if ( rand_51 equal 6) do 
+				del_5 equal sect6.pos6 
+				sect6.pos6  equal 0
+			end
+		end
+
+		if ( rand_6 equal 1)do 
+			if ( rand_61 equal 1)do 
+				del_6 equal sect1.pos1
+				sect1.pos1 equal 0  
+			end
+			if ( rand_61 equal 2) do 
+				del_6 equal sect1.pos2
+				sect1.pos2 equal 0  
+			end
+			if ( rand_61 equal 3) do 
+				del_6 equal sect1.pos3
+				sect1.pos3 equal 0
+			end
+			if ( rand_61 equal 4) do 
+				del_6 equal sect1.pos4
+				sect1.pos4 equal 0
+			end
+			if ( rand_61 equal 5) do 
+				del_6 equal sect1.pos5
+				sect1.pos5 equal 0
+			end
+			if ( rand_61 equal 6) do  
+				del_6 equal sect1.pos6
+				sect1.pos6 equal  0
+			end
+		end
+		if ( rand_6 equal 2) do 
+			if ( rand_61 equal 1) do 
+				del_6 equal sect2.pos1
+				sect2.pos1 equal 0 
+			end
+			if ( rand_61 equal 2) do 
+				del_6 equal sect2.pos2
+				sect2.pos2 equal 0 
+			end
+			if ( rand_61 equal 3) do 
+				del_6 equal sect2.pos3
+				sect2.pos3 equal  0
+			end
+			if ( rand_61 equal 4) do 
+				del_6 equal sect2.pos4
+				sect2.pos3 equal 0
+			end
+			if ( rand_61 equal 5) do 
+				del_6 equal sect2.pos5
+				sect2.pos5 equal 0
+			end
+			if ( rand_61 equal 6)do 
+				del_6 equal sect2.pos6
+				sect2.pos6 equal 0
+			end
+		end
+		if (rand_6 equal 3) do 
+			if ( rand_61 equal 1)do 
+				del_6 equal sect3.pos1
+				sect3.pos1 equal 0 
+			end
+			if ( rand_61 equal 2)do 
+				del_6 equal sect3.pos2
+				sect3.pos2 equal 0 
+			end
+			if ( rand_61 equal 3) do 
+				del_6 equal sect3.pos3
+				sect3.pos3 equal 0
+			end
+			if ( rand_61 equal 4) do 
+				del_6 equal sect3.pos4 
+				sect3.pos4  equal 0
+			end
+			if ( rand_61 equal 5)do 
+				del_6 equal sect3.pos5
+				sect3.pos5 equal 0
+			end
+			if ( rand_61 equal 6) do 
+				del_6 equal sect3.pos6 
+				sect3.pos6  equal 0
+			end
+		end	
+		if (rand_6 equal 4) do 
+			if ( rand_61 equal 1)do 
+				del_6 equal sect4.pos1
+				sect4.pos1 equal 0 
+			end
+			if ( rand_61 equal 2)do 
+				del_6 equal sect4.pos2
+				sect4.pos2 equal 0 
+			end
+			if ( rand_61 equal 3) do 
+				del_6 equal sect4.pos3
+				sect4.pos3 equal 0
+			end
+			if ( rand_61 equal 4) do 
+				del_6 equal sect4.pos4 
+				sect4.pos4  equal 0
+			end
+			if ( rand_61 equal 5)do 
+				del_6 equal sect4.pos5
+				sect4.pos5 equal 0
+			end
+			if ( rand_61 equal 6) do 
+				del_6 equal sect4.pos6 
+				sect4.pos6  equal 0
+			end
+		end
+		if (rand_6 equal 5) do 
+			if ( rand_61 equal 1)do 
+				del_6 equal sect5.pos1
+				sect5.pos1 equal 0 
+			end
+			if ( rand_61 equal 2)do 
+				del_6 equal sect5.pos2
+				sect5.pos2 equal 0 
+			end
+			if ( rand_61 equal 3) do 
+				del_6 equal sect5.pos3
+				sect5.pos3 equal 0
+			end
+			if ( rand_61 equal 4) do 
+				del_6 equal sect5.pos4 
+				sect5.pos4  equal 0
+			end
+			if ( rand_61 equal 5)do 
+				del_6 equal sect5.pos5
+				sect5.pos5 equal 0
+			end
+		 ( rand_61 equal 6) do 
+				del_6 equal sect5.pos6 
+				sect5.pos6  equal 0
+			end
+		end
+		if (rand_6 equal 6) do 
+			if ( rand_61 equal 1)do 
+				del_6 equal sect6.pos1
+				sect6.pos1 equal 0 
+			end
+			if ( rand_61 equal 2)do 
+				del_6 equal sect6.pos2
+				sect6.pos2 equal 0 
+			end
+			if ( rand_61 equal 3) do 
+				del_6 equal sect6.pos3
+				sect6.pos3 equal 0
+			end
+			if ( rand_61 equal 4) do 
+				del_6 equal sect6.pos4 
+				sect6.pos4  equal 0
+			end
+			if ( rand_61 equal 5)do 
+				del_6 equal sect6.pos5
+				sect6.pos5 equal 0
+			end
+			if ( rand_61 equal 6) do 
+				del_6 equal sect6.pos6 
+				sect6.pos6  equal 0
+			end
+		end
+
+		if ( rand_7 equal 1)do 
+			if ( rand_71 equal 1)do 
+				del_7 equal sect1.pos1
+				sect1.pos1 equal 0  
+			end
+			if ( rand_71 equal 2) do 
+				del_7 equal sect1.pos2
+				sect1.pos2 equal 0  
+			end
+			if ( rand_71 equal 3) do 
+				del_7 equal sect1.pos3
+				sect1.pos3 equal 0
+			end
+			if ( rand_71 equal 4) do 
+				del_7 equal sect1.pos4
+				sect1.pos4 equal 0
+			end
+			if ( rand_71 equal 5) do 
+				del_7 equal sect1.pos5
+				sect1.pos5 equal 0
+			end
+			if ( rand_71 equal 6) do  
+				del_7 equal sect1.pos6
+				sect1.pos6 equal  0
+			end
+		end
+		if ( rand_7 equal 2) do 
+			if ( rand_71 equal 1) do 
+				del_7 equal sect2.pos1
+				sect2.pos1 equal 0 
+			end
+			if ( rand_71 equal 2) do 
+				del_7 equal sect2.pos2
+				sect2.pos2 equal 0 
+			end
+			if ( rand_71 equal 3) do 
+				del_7 equal sect2.pos3
+				sect2.pos3 equal  0
+			end
+			if ( rand_71 equal 4) do 
+				del_7 equal sect2.pos4
+				sect2.pos3 equal 0
+			end
+			if ( rand_71 equal 5) do 
+				del_7 equal sect2.pos5
+				sect2.pos5 equal 0
+			end
+			if ( rand_71 equal 6)do 
+				del_7 equal sect2.pos6
+				sect2.pos6 equal 0
+			end
+		end
+		if (rand_7 equal 3) do 
+			if ( rand_71 equal 1)do 
+				del_7 equal sect3.pos1
+				sect3.pos1 equal 0 
+			end
+			if ( rand_71 equal 2)do 
+				del_7 equal sect3.pos2
+				sect3.pos2 equal 0 
+			end
+			if ( rand_71 equal 3) do 
+				del_7 equal sect3.pos3
+				sect3.pos3 equal 0
+			end
+			if ( rand_71 equal 4) do 
+				del_7 equal sect3.pos4 
+				sect3.pos4  equal 0
+			end
+			if ( rand_71 equal 5)do 
+				del_7 equal sect3.pos5
+				sect3.pos5 equal 0
+			end
+			if ( rand_71 equal 6) do 
+				del_7 equal sect3.pos6 
+				sect3.pos6  equal 0
+			end
+		end	
+		if (rand_7 equal 4) do 
+			if ( rand_71 equal 1)do 
+				del_7 equal sect4.pos1
+				sect4.pos1 equal 0 
+			end
+			if ( rand_71 equal 2)do 
+				del_7 equal sect4.pos2
+				sect4.pos2 equal 0 
+			end
+			if ( rand_71 equal 3) do 
+				del_7 equal sect4.pos3
+				sect4.pos3 equal 0
+			end
+			if ( rand_71 equal 4) do 
+				del_7 equal sect4.pos4 
+				sect4.pos4  equal 0
+			end
+			if ( rand_71 equal 5)do 
+				del_7 equal sect4.pos5
+				sect4.pos5 equal 0
+			end
+			if ( rand_71 equal 6) do 
+				del_7 equal sect4.pos6 
+				sect4.pos6  equal 0
+			end
+		end
+		if (rand_7 equal 5) do 
+			if ( rand_71 equal 1)do 
+				del_7 equal sect5.pos1
+				sect5.pos1 equal 0 
+			end
+			if ( rand_71 equal 2)do 
+				del_7 equal sect5.pos2
+				sect5.pos2 equal 0 
+			end
+			if ( rand_71 equal 3) do 
+				del_7 equal sect5.pos3
+				sect5.pos3 equal 0
+			end
+			if ( rand_71 equal 4) do 
+				del_7 equal sect5.pos4 
+				sect5.pos4  equal 0
+			end
+			if ( rand_71 equal 5)do 
+				del_7 equal sect5.pos5
+				sect5.pos5 equal 0
+			end
+		 ( rand_71 equal 6) do 
+				del_7 equal sect5.pos6 
+				sect5.pos6  equal 0
+			end
+		end
+		if (rand_7 equal 6) do 
+			if ( rand_71 equal 1)do 
+				del_7 equal sect6.pos1
+				sect6.pos1 equal 0 
+			end
+			if ( rand_71 equal 2)do 
+				del_7 equal sect6.pos2
+				sect6.pos2 equal 0 
+			end
+			if ( rand_71 equal 3) do 
+				del_7 equal sect6.pos3
+				sect6.pos3 equal 0
+			end
+			if ( rand_71 equal 4) do 
+				del_7 equal sect6.pos4 
+				sect6.pos4  equal 0
+			end
+			if ( rand_71 equal 5)do 
+				del_7 equal sect6.pos5
+				sect6.pos5 equal 0
+			end
+			if ( rand_71 equal 6) do 
+				del_7 equal sect6.pos6 
+				sect6.pos6  equal 0
+			end
+		end
+
+		if ( rand_8 equal 1)do 
+			if ( rand_81 equal 1)do 
+				del_8 equal sect1.pos1
+				sect1.pos1 equal 0  
+			end
+			if ( rand_81 equal 2) do 
+				del_8 equal sect1.pos2
+				sect1.pos2 equal 0  
+			end
+			if ( rand_81 equal 3) do 
+				del_8 equal sect1.pos3
+				sect1.pos3 equal 0
+			end
+			if ( rand_81 equal 4) do 
+				del_8 equal sect1.pos4
+				sect1.pos4 equal 0
+			end
+			if ( rand_81 equal 5) do 
+				del_8 equal sect1.pos5
+				sect1.pos5 equal 0
+			end
+			if ( rand_81 equal 6) do  
+				del_8 equal sect1.pos6
+				sect1.pos6 equal  0
+			end
+		end
+		if ( rand_8 equal 2) do 
+			if ( rand_81 equal 1) do 
+				del_8 equal sect2.pos1
+				sect2.pos1 equal 0 
+			end
+			if ( rand_81 equal 2) do 
+				del_8 equal sect2.pos2
+				sect2.pos2 equal 0 
+			end
+			if ( rand_81 equal 3) do 
+				del_8 equal sect2.pos3
+				sect2.pos3 equal  0
+			end
+			if ( rand_81 equal 4) do 
+				del_8 equal sect2.pos4
+				sect2.pos3 equal 0
+			end
+			if ( rand_81 equal 5) do 
+				del_8 equal sect2.pos5
+				sect2.pos5 equal 0
+			end
+			if ( rand_81 equal 6)do 
+				del_8 equal sect2.pos6
+				sect2.pos6 equal 0
+			end
+		end
+		if (rand_8 equal 3) do 
+			if ( rand_81 equal 1)do 
+				del_8 equal sect3.pos1
+				sect3.pos1 equal 0 
+			end
+			if ( rand_81 equal 2)do 
+				del_8 equal sect3.pos2
+				sect3.pos2 equal 0 
+			end
+			if ( rand_81 equal 3) do 
+				del_8 equal sect3.pos3
+				sect3.pos3 equal 0
+			end
+			if ( rand_81 equal 4) do 
+				del_8 equal sect3.pos4 
+				sect3.pos4  equal 0
+			end
+			if ( rand_81 equal 5)do 
+				del_8 equal sect3.pos5
+				sect3.pos5 equal 0
+			end
+			if ( rand_81 equal 6) do 
+				del_8 equal sect3.pos6 
+				sect3.pos6  equal 0
+			end
+		end	
+		if (rand_8 equal 4) do 
+			if ( rand_81 equal 1)do 
+				del_8 equal sect4.pos1
+				sect4.pos1 equal 0 
+			end
+			if ( rand_81 equal 2)do 
+				del_8 equal sect4.pos2
+				sect4.pos2 equal 0 
+			end
+			if ( rand_81 equal 3) do 
+				del_8 equal sect4.pos3
+				sect4.pos3 equal 0
+			end
+			if ( rand_81 equal 4) do 
+				del_8 equal sect4.pos4 
+				sect4.pos4  equal 0
+			end
+			if ( rand_81 equal 5)do 
+				del_8 equal sect4.pos5
+				sect4.pos5 equal 0
+			end
+			if ( rand_81 equal 6) do 
+				del_8 equal sect4.pos6 
+				sect4.pos6  equal 0
+			end
+		end
+		if (rand_8 equal 5) do 
+			if ( rand_81 equal 1)do 
+				del_8 equal sect5.pos1
+				sect5.pos1 equal 0 
+			end
+			if ( rand_81 equal 2)do 
+				del_8 equal sect5.pos2
+				sect5.pos2 equal 0 
+			end
+			if ( rand_81 equal 3) do 
+				del_8 equal sect5.pos3
+				sect5.pos3 equal 0
+			end
+			if ( rand_81 equal 4) do 
+				del_8 equal sect5.pos4 
+				sect5.pos4  equal 0
+			end
+			if ( rand_81 equal 5)do 
+				del_8 equal sect5.pos5
+				sect5.pos5 equal 0
+			end
+		 ( rand_81 equal 6) do 
+				del_8 equal sect5.pos6 
+				sect5.pos6  equal 0
+			end
+		end
+		if (rand_8 equal 6) do 
+			if ( rand_81 equal 1)do 
+				del_8 equal sect6.pos1
+				sect6.pos1 equal 0 
+			end
+			if ( rand_81 equal 2)do 
+				del_8 equal sect6.pos2
+				sect6.pos2 equal 0 
+			end
+			if ( rand_81 equal 3) do 
+				del_8 equal sect6.pos3
+				sect6.pos3 equal 0
+			end
+			if ( rand_81 equal 4) do 
+				del_8 equal sect6.pos4 
+				sect6.pos4  equal 0
+			end
+			if ( rand_81 equal 5)do 
+				del_8 equal sect6.pos5
+				sect6.pos5 equal 0
+			end
+			if ( rand_81 equal 6) do 
+				del_8 equal sect6.pos6 
+				sect6.pos6  equal 0
+			end
+		end
+
+		if ( rand_9 equal 1)do 
+			if ( rand_91 equal 1)do 
+				del_ equal sect1.pos1
+				sect1.pos1 equal 0  
+			end
+			if ( rand_91 equal 2) do 
+				del_ equal sect1.pos2
+				sect1.pos2 equal 0  
+			end
+			if ( rand_91 equal 3) do 
+				del_ equal sect1.pos3
+				sect1.pos3 equal 0
+			end
+			if ( rand_91 equal 4) do 
+				del_ equal sect1.pos4
+				sect1.pos4 equal 0
+			end
+			if ( rand_91 equal 5) do 
+				del_ equal sect1.pos5
+				sect1.pos5 equal 0
+			end
+			if ( rand_91 equal 6) do  
+				del_ equal sect1.pos6
+				sect1.pos6 equal  0
+			end
+		end
+		if ( rand_9 equal 2) do 
+			if ( rand_91 equal 1) do 
+				del_ equal sect2.pos1
+				sect2.pos1 equal 0 
+			end
+			if ( rand_91 equal 2) do 
+				del_ equal sect2.pos2
+				sect2.pos2 equal 0 
+			end
+			if ( rand_91 equal 3) do 
+				del_ equal sect2.pos3
+				sect2.pos3 equal  0
+			end
+			if ( rand_91 equal 4) do 
+				del_ equal sect2.pos4
+				sect2.pos3 equal 0
+			end
+			if ( rand_91 equal 5) do 
+				del_ equal sect2.pos5
+				sect2.pos5 equal 0
+			end
+			if ( rand_91 equal 6)do 
+				del_ equal sect2.pos6
+				sect2.pos6 equal 0
+			end
+		end
+		if (rand_9 equal 3) do 
+			if ( rand_91 equal 1)do 
+				del_ equal sect3.pos1
+				sect3.pos1 equal 0 
+			end
+			if ( rand_91 equal 2)do 
+				del_ equal sect3.pos2
+				sect3.pos2 equal 0 
+			end
+			if ( rand_91 equal 3) do 
+				del_ equal sect3.pos3
+				sect3.pos3 equal 0
+			end
+			if ( rand_91 equal 4) do 
+				del_ equal sect3.pos4 
+				sect3.pos4  equal 0
+			end
+			if ( rand_91 equal 5)do 
+				del_ equal sect3.pos5
+				sect3.pos5 equal 0
+			end
+			if ( rand_91 equal 6) do 
+				del_ equal sect3.pos6 
+				sect3.pos6  equal 0
+			end
+		end	
+		if (rand_9 equal 4) do 
+			if ( rand_91 equal 1)do 
+				del_ equal sect4.pos1
+				sect4.pos1 equal 0 
+			end
+			if ( rand_91 equal 2)do 
+				del_ equal sect4.pos2
+				sect4.pos2 equal 0 
+			end
+			if ( rand_91 equal 3) do 
+				del_ equal sect4.pos3
+				sect4.pos3 equal 0
+			end
+			if ( rand_91 equal 4) do 
+				del_ equal sect4.pos4 
+				sect4.pos4  equal 0
+			end
+			if ( rand_91 equal 5)do 
+				del_ equal sect4.pos5
+				sect4.pos5 equal 0
+			end
+			if ( rand_91 equal 6) do 
+				del_ equal sect4.pos6 
+				sect4.pos6  equal 0
+			end
+		end
+		if (rand_9 equal 5) do 
+			if ( rand_91 equal 1)do 
+				del_ equal sect5.pos1
+				sect5.pos1 equal 0 
+			end
+			if ( rand_91 equal 2)do 
+				del_ equal sect5.pos2
+				sect5.pos2 equal 0 
+			end
+			if ( rand_91 equal 3) do 
+				del_ equal sect5.pos3
+				sect5.pos3 equal 0
+			end
+			if ( rand_91 equal 4) do 
+				del_ equal sect5.pos4 
+				sect5.pos4  equal 0
+			end
+			if ( rand_91 equal 5)do 
+				del_ equal sect5.pos5
+				sect5.pos5 equal 0
+			end
+		 ( rand_91 equal 6) do 
+				del_ equal sect5.pos6 
+				sect5.pos6  equal 0
+			end
+		end
+		if (rand_9 equal 6) do 
+			if ( rand_91 equal 1)do 
+				del_ equal sect6.pos1
+				sect6.pos1 equal 0 
+			end
+			if ( rand_91 equal 2)do 
+				del_ equal sect6.pos2
+				sect6.pos2 equal 0 
+			end
+			if ( rand_91 equal 3) do 
+				del_ equal sect6.pos3
+				sect6.pos3 equal 0
+			end
+			if ( rand_91 equal 4) do 
+				del_ equal sect6.pos4 
+				sect6.pos4  equal 0
+			end
+			if ( rand_91 equal 5)do 
+				del_ equal sect6.pos5
+				sect6.pos5 equal 0
+			end
+			if ( rand_91 equal 6) do 
+				del_ equal sect6.pos6 
+				sect6.pos6  equal 0
+			end
+		end
+
+		if ( rand_10 equal 1)do 
+			if ( rand_101 equal 1)do 
+				del_ equal sect1.pos1
+				sect1.pos1 equal 0  
+			end
+			if ( rand_101 equal 2) do 
+				del_ equal sect1.pos2
+				sect1.pos2 equal 0  
+			end
+			if ( rand_101 equal 3) do 
+				del_ equal sect1.pos3
+				sect1.pos3 equal 0
+			end
+			if ( rand_101 equal 4) do 
+				del_ equal sect1.pos4
+				sect1.pos4 equal 0
+			end
+			if ( rand_101 equal 5) do 
+				del_ equal sect1.pos5
+				sect1.pos5 equal 0
+			end
+			if ( rand_101 equal 6) do  
+				del_ equal sect1.pos6
+				sect1.pos6 equal  0
+			end
+		end		
+		if ( rand_10 equal 2) do 
+			if ( rand_101 equal 1) do 
+				del_ equal sect2.pos1
+				sect2.pos1 equal 0 
+			end
+			if ( rand_101 equal 2) do 
+				del_ equal sect2.pos2
+				sect2.pos2 equal 0 
+			end
+			if ( rand_101 equal 3) do 
+				del_ equal sect2.pos3
+				sect2.pos3 equal  0
+			end
+			if ( rand_101 equal 4) do 
+				del_ equal sect2.pos4
+				sect2.pos3 equal 0
+			end
+			if ( rand_101 equal 5) do 
+				del_ equal sect2.pos5
+				sect2.pos5 equal 0
+			end
+			if ( rand_101 equal 6)do 
+				del_ equal sect2.pos6
+				sect2.pos6 equal 0
+			end
+		end
+		if (rand_10 equal 3) do 
+			if ( rand_101 equal 1)do 
+				del_ equal sect3.pos1
+				sect3.pos1 equal 0 
+			end
+			if ( rand_101 equal 2)do 
+				del_ equal sect3.pos2
+				sect3.pos2 equal 0 
+			end
+			if ( rand_101 equal 3) do 
+				del_ equal sect3.pos3
+				sect3.pos3 equal 0
+			end
+			if ( rand_101 equal 4) do 
+				del_ equal sect3.pos4 
+				sect3.pos4  equal 0
+			end
+			if ( rand_101 equal 5)do 
+				del_ equal sect3.pos5
+				sect3.pos5 equal 0
+			end
+			if ( rand_101 equal 6) do 
+				del_ equal sect3.pos6 
+				sect3.pos6  equal 0
+			end
+		end	
+		if (rand_10 equal 4) do 
+			if ( rand_101 equal 1)do 
+				del_ equal sect4.pos1
+				sect4.pos1 equal 0 
+			end
+			if ( rand_101 equal 2)do 
+				del_ equal sect4.pos2
+				sect4.pos2 equal 0 
+			end
+			if ( rand_101 equal 3) do 
+				del_ equal sect4.pos3
+				sect4.pos3 equal 0
+			end
+			if ( rand_101 equal 4) do 
+				del_ equal sect4.pos4 
+				sect4.pos4  equal 0
+			end
+			if ( rand_101 equal 5)do 
+				del_ equal sect4.pos5
+				sect4.pos5 equal 0
+			end
+			if ( rand_101 equal 6) do 
+				del_ equal sect4.pos6 
+				sect4.pos6  equal 0
+			end
+		end
+		if (rand_10 equal 5) do 
+			if ( rand_101 equal 1)do 
+				del_ equal sect5.pos1
+				sect5.pos1 equal 0 
+			end
+			if ( rand_101 equal 2)do 
+				del_ equal sect5.pos2
+				sect5.pos2 equal 0 
+			end
+			if ( rand_101 equal 3) do 
+				del_ equal sect5.pos3
+				sect5.pos3 equal 0
+			end
+			if ( rand_101 equal 4) do 
+				del_ equal sect5.pos4 
+				sect5.pos4  equal 0
+			end
+			if ( rand_101 equal 5)do 
+				del_ equal sect5.pos5
+				sect5.pos5 equal 0
+			end
+		 ( rand_101 equal 6) do 
+				del_ equal sect5.pos6 
+				sect5.pos6  equal 0
+			end
+		end
+		if (rand_10 equal 6) do 
+			if ( rand_101 equal 1)do 
+				del_ equal sect6.pos1
+				sect6.pos1 equal 0 
+			end
+			if ( rand_101 equal 2)do 
+				del_ equal sect6.pos2
+				sect6.pos2 equal 0 
+			end
+			if ( rand_101 equal 3) do 
+				del_ equal sect6.pos3
+				sect6.pos3 equal 0
+			end
+			if ( rand_101 equal 4) do 
+				del_ equal sect6.pos4 
+				sect6.pos4  equal 0
+			end
+			if ( rand_101 equal 5)do 
+				del_ equal sect6.pos5
+				sect6.pos5 equal 0
+			end
+			if ( rand_101 equal 6) do 
+				del_ equal sect6.pos6 
+				sect6.pos6  equal 0
+			end
+		end
+
+		if ( rand_111 equal 1)do 
+			if ( rand_11_1 equal 1)do 
+				del_11 equal sect1.pos1
+				sect1.pos1 equal 0  
+			end
+			if ( rand_111 equal 2) do 
+				del_11 equal sect1.pos2
+				sect1.pos2 equal 0  
+			end
+			if ( rand_11_1 equal 3) do 
+				del_11 equal sect1.pos3
+				sect1.pos3 equal 0
+			end
+			if ( rand_11_1 equal 4) do 
+				del_11 equal sect1.pos4
+				sect1.pos4 equal 0
+			end
+			if ( rand_11_1 equal 5) do 
+				del_11 equal sect1.pos5
+				sect1.pos5 equal 0
+			end
+			if ( rand_11_1 equal 6) do  
+				del_11 equal sect1.pos6
+				sect1.pos6 equal  0
+			end
+		end
+		if ( rand_111 equal 2) do 
+			if ( rand_11_1 equal 1) do 
+				del_11 equal sect2.pos1
+				sect2.pos1 equal 0 
+			end
+			if ( rand_11_1 equal 2) do 
+				del_11 equal sect2.pos2
+				sect2.pos2 equal 0 
+			end
+			if ( rand_11_1 equal 3) do 
+				del_11 equal sect2.pos3
+				sect2.pos3 equal  0
+			end
+			if ( rand_11_1 equal 4) do 
+				del_11 equal sect2.pos4
+				sect2.pos3 equal 0
+			end
+			if ( rand_11_1 equal 5) do 
+				del_11 equal sect2.pos5
+				sect2.pos5 equal 0
+			end
+			if ( rand_11_1 equal 6)do 
+				del_11 equal sect2.pos6
+				sect2.pos6 equal 0
+			end
+		end
+		if (rand_111 equal 3) do 
+			if ( rand_11_1 equal 1)do 
+				del_11 equal sect3.pos1
+				sect3.pos1 equal 0 
+			end
+			if ( rand_11_1 equal 2)do 
+				del_11 equal sect3.pos2
+				sect3.pos2 equal 0 
+			end
+			if ( rand_11_1 equal 3) do 
+				del_11 equal sect3.pos3
+				sect3.pos3 equal 0
+			end
+			if ( rand_11_1 equal 4) do 
+				del_11 equal sect3.pos4 
+				sect3.pos4  equal 0
+			end
+			if ( rand_11_1 equal 5)do 
+				del_11 equal sect3.pos5
+				sect3.pos5 equal 0
+			end
+			if ( rand_11_1 equal 6) do 
+				del_11 equal sect3.pos6 
+				sect3.pos6  equal 0
+			end
+		end	
+		if (rand_111 equal 4) do 
+			if ( rand_11_1 equal 1)do 
+				del_11 equal sect4.pos1
+				sect4.pos1 equal 0 
+			end
+			if ( rand_11_1 equal 2)do 
+				del_11 equal sect4.pos2
+				sect4.pos2 equal 0 
+			end
+			if ( rand_11_1 equal 3) do 
+				del_11 equal sect4.pos3
+				sect4.pos3 equal 0
+			end
+			if ( rand_11_1 equal 4) do 
+				del_11 equal sect4.pos4 
+				sect4.pos4  equal 0
+			end
+			if ( rand_11_1 equal 5)do 
+				del_11 equal sect4.pos5
+				sect4.pos5 equal 0
+			end
+			if ( rand_11_1 equal 6) do 
+				del_11 equal sect4.pos6 
+				sect4.pos6  equal 0
+			end
+		end
+		if (rand_111 equal 5) do 
+			if ( rand_11 equal 1)do 
+				del_11 equal sect5.pos1
+				sect5.pos1 equal 0 
+			end
+			if ( rand_11 equal 2)do 
+				del_11 equal sect5.pos2
+				sect5.pos2 equal 0 
+			end
+			if ( rand_11 equal 3) do 
+				del_11 equal sect5.pos3
+				sect5.pos3 equal 0
+			end
+			if ( rand_11 equal 4) do 
+				del_11 equal sect5.pos4 
+				sect5.pos4  equal 0
+			end
+			if ( rand_11 equal 5)do 
+				del_11 equal sect5.pos5
+				sect5.pos5 equal 0
+			end
+			if ( rand_11 equal 6) do 
+				del_11 equal sect5.pos6 
+				sect5.pos6  equal 0
+			end
+		end
+		if (rand_111 equal 6) do 
+			if ( rand_11_1 equal 1)do 
+				del_11 equal sect6.pos1
+				sect6.pos1 equal 0 
+			end
+			if ( rand_11_1 equal 2)do 
+				del_11 equal sect6.pos2
+				sect6.pos2 equal 0 
+			end
+			if ( rand_11_1 equal 3) do 
+				del_11 equal sect6.pos3
+				sect6.pos3 equal 0
+			end
+			if ( rand_11_1 equal 4) do 
+				del_11 equal sect6.pos4 
+				sect6.pos4  equal 0
+			end
+			if ( rand_11_1 equal 5)do 
+				del_11 equal sect6.pos5
+				sect6.pos5 equal 0
+			end
+			if ( rand_11_1 equal 6) do 
+				del_11 equal sect6.pos6 
+				sect6.pos6  equal 0
+			end
+		end
+
+		if ( rand_121 equal 1)do 
+			if ( rand_12_1 equal 1)do 
+				del_12 equal sect1.pos1
+				sect1.pos1 equal 0  
+			end
+			if ( rand_12_1 equal 2) do 
+				del_12 equal sect1.pos2
+				sect1.pos2 equal 0  
+			end
+			if ( rand_12_1 equal 3) do 
+				del_12 equal sect1.pos3
+				sect1.pos3 equal 0
+			end
+			if ( rand_12_1 equal 4) do 
+				del_12 equal sect1.pos4
+				sect1.pos4 equal 0
+			end
+			if ( rand_12_1 equal 5) do 
+				del_12 equal sect1.pos5
+				sect1.pos5 equal 0
+			end
+			if ( rand_12_1 equal 6) do  
+				del_12 equal sect1.pos6
+				sect1.pos6 equal  0
+			end
+		end
+		if ( rand_121 equal 2) do 
+			if ( rand_12_1 equal 1) do 
+				del_12 equal sect2.pos1
+				sect2.pos1 equal 0 
+			end
+			if ( rand_12_1 equal 2) do 
+				del_12 equal sect2.pos2
+				sect2.pos2 equal 0 
+			end
+			if ( rand_12_1 equal 3) do 
+				del_12 equal sect2.pos3
+				sect2.pos3 equal  0
+			end
+			if ( rand_12_1 equal 4) do 
+				del_12 equal sect2.pos4
+				sect2.pos3 equal 0
+			end
+			if ( rand_12_1 equal 5) do 
+				del_12 equal sect2.pos5
+				sect2.pos5 equal 0
+			end
+			if ( rand_12_1 equal 6)do 
+				del_12 equal sect2.pos6
+				sect2.pos6 equal 0
+			end
+		end
+		if (rand_121 equal 3) do 
+			if ( rand_12_1 equal 1)do 
+				del_12 equal sect3.pos1
+				sect3.pos1 equal 0 
+			end
+			if ( rand_12_1 equal 2)do 
+				del_12 equal sect3.pos2
+				sect3.pos2 equal 0 
+			end
+			if ( rand_12_1 equal 3) do 
+				del_12 equal sect3.pos3
+				sect3.pos3 equal 0
+			end
+			if ( rand_12_1 equal 4) do 
+				del_12 equal sect3.pos4 
+				sect3.pos4  equal 0
+			end
+			if ( rand_12_1 equal 5)do 
+				del_12 equal sect3.pos5
+				sect3.pos5 equal 0
+			end
+			if ( rand_12_1 equal 6) do 
+				del_12 equal sect3.pos6 
+				sect3.pos6  equal 0
+			end
+		end	
+		if (rand_121 equal 4) do 
+			if ( rand_12_1 equal 1)do 
+				del_12 equal sect4.pos1
+				sect4.pos1 equal 0 
+			end
+			if ( rand_12_1 equal 2)do 
+				del_12 equal sect4.pos2
+				sect4.pos2 equal 0 
+			end
+			if ( rand_12_1 equal 3) do 
+				del_12 equal sect4.pos3
+				sect4.pos3 equal 0
+			end
+			if ( rand_12_1 equal 4) do 
+				del_12 equal sect4.pos4 
+				sect4.pos4  equal 0
+			end
+			if ( rand_12_1 equal 5)do 
+				del_12 equal sect4.pos5
+				sect4.pos5 equal 0
+			end
+			if ( rand_12_1 equal 6) do 
+				del_12 equal sect4.pos6 
+				sect4.pos6  equal 0
+			end
+		end
+		if (rand_121 equal 5) do 
+			if ( rand_12_1 equal 1)do 
+				del_12 equal sect5.pos1
+				sect5.pos1 equal 0 
+			end
+			if ( rand_12_1 equal 2)do 
+				del_12 equal sect5.pos2
+				sect5.pos2 equal 0 
+			end
+			if ( rand_12_1 equal 3) do 
+				del_12 equal sect5.pos3
+				sect5.pos3 equal 0
+			end
+			if ( rand_12_1 equal 4) do 
+				del_12 equal sect5.pos4 
+				sect5.pos4  equal 0
+			end
+			if ( rand_12_1 equal 5)do 
+				del_12 equal sect5.pos5
+				sect5.pos5 equal 0
+			end
+			if ( rand_12_1 equal 6) do 
+				del_12 equal sect5.pos6 
+				sect5.pos6  equal 0
+			end
+		end
+		if (rand_121 equal 6) do 
+			if ( rand_12_1 equal 1)do 
+				del_12 equal sect6.pos1
+				sect6.pos1 equal 0 
+			end
+			if ( rand_12_1 equal 2)do 
+				del_12 equal sect6.pos2
+				sect6.pos2 equal 0 
+			end
+			if ( rand_12_1 equal 3) do 
+				del_12 equal sect6.pos3
+				sect6.pos3 equal 0
+			end
+			if ( rand_12_1 equal 4) do 
+				del_12 equal sect6.pos4 
+				sect6.pos4  equal 0
+			end
+			if ( rand_12_1 equal 5)do 
+				del_12 equal sect6.pos5
+				sect6.pos5 equal 0
+			end
+			if ( rand_12_1 equal 6) do 
+				del_12 equal sect6.pos6 
+				sect6.pos6  equal 0
+			end
+		end
+
+		if ( rand_131 equal 1)do 
+			if ( rand_13_1 equal 1)do 
+				del_1 equal sect1.pos1
+				sect1.pos1 equal 0  
+			end
+			if ( rand_13_1 equal 2) do 
+				del_13 equal sect1.pos2
+				sect1.pos2 equal 0  
+			end
+			if ( rand_13_1 equal 3) do 
+				del_13 equal sect1.pos3
+				sect1.pos3 equal 0
+			end
+			if ( rand_13_1 equal 4) do 
+				del_13 equal sect1.pos4
+				sect1.pos4 equal 0
+			end
+			if ( rand_13_1 equal 5) do 
+				del_13 equal sect1.pos5
+				sect1.pos5 equal 0
+			end
+			if ( rand_13_1 equal 6) do  
+				del_13 equal sect1.pos6
+				sect1.pos6 equal  0
+			end
+		end
+		if ( rand_131 equal 2) do 
+			if ( rand_13_1 equal 1) do 
+				del_13 equal sect2.pos1
+				sect2.pos1 equal 0 
+			end
+			if ( rand_13_1 equal 2) do 
+				del_13 equal sect2.pos2
+				sect2.pos2 equal 0 
+			end
+			if ( rand_13_1 equal 3) do 
+				del_13 equal sect2.pos3
+				sect2.pos3 equal  0
+			end
+			if ( rand_13_1 equal 4) do 
+				del_13 equal sect2.pos4
+				sect2.pos3 equal 0
+			end
+			if ( rand_13_1 equal 5) do 
+				del_13 equal sect2.pos5
+				sect2.pos5 equal 0
+			end
+			if ( rand_13_1 equal 6)do 
+				del_13 equal sect2.pos6
+				sect2.pos6 equal 0
+			end
+		end
+		if (rand_131 equal 3) do 
+			if ( rand_3_11 equal 1)do 
+				del_13 equal sect3.pos1
+				sect3.pos1 equal 0 
+			end
+			if ( rand_3_11 equal 2)do 
+				del_31 equal sect3.pos2
+				sect3.pos2 equal 0 
+			end
+			if ( rand_3_11 equal 3) do 
+				del_31 equal sect3.pos3
+				sect3.pos3 equal 0
+			end
+			if ( rand_3_11 equal 4) do 
+				del_31 equal sect3.pos4 
+				sect3.pos4  equal 0
+			end
+			if ( rand_3_11 equal 5)do 
+				del_31 equal sect3.pos5
+				sect3.pos5 equal 0
+			end
+			if ( rand_3_11 equal 6) do 
+				del_31 equal sect3.pos6 
+				sect3.pos6  equal 0
+			end
+		end	
+		if (rand_131 equal 4) do 
+			if ( rand_13_1 equal 1)do 
+				del_13 equal sect4.pos1
+				sect4.pos1 equal 0 
+			end
+			if ( rand_13_1 equal 2)do 
+				del_13 equal sect4.pos2
+				sect4.pos2 equal 0 
+			end
+			if ( rand_13_1 equal 3) do 
+				del_13 equal sect4.pos3
+				sect4.pos3 equal 0
+			end
+			if ( rand_13_1 equal 4) do 
+				del_13 equal sect4.pos4 
+				sect4.pos4  equal 0
+			end
+			if ( rand_13_1 equal 5)do 
+				del_13 equal sect4.pos5
+				sect4.pos5 equal 0
+			end
+			if ( rand_13_1 equal 6) do 
+				del_13 equal sect4.pos6 
+				sect4.pos6  equal 0
+			end
+		end
+		if (rand_131 equal 5) do 
+			if ( rand_13_1 equal 1)do 
+				del_13 equal sect5.pos1
+				sect5.pos1 equal 0 
+			end
+			if ( rand_13_1 equal 2)do 
+				del_13 equal sect5.pos2
+				sect5.pos2 equal 0 
+			end
+			if ( rand_13_1 equal 3) do 
+				del_13 equal sect5.pos3
+				sect5.pos3 equal 0
+			end
+			if ( rand_13_1 equal 4) do 
+				del_13 equal sect5.pos4 
+				sect5.pos4  equal 0
+			end
+			if ( rand_13_1 equal 5)do 
+				del_13 equal sect5.pos5
+				sect5.pos5 equal 0
+			end
+			if ( rand_13_1 equal 6) do 
+				del_13 equal sect5.pos6 
+				sect5.pos6  equal 0
+			end
+		end
+		if (rand_131 equal 6) do 
+			if ( rand_13_1 equal 1)do 
+				del_13 equal sect6.pos1
+				sect6.pos1 equal 0 
+			end
+			if ( rand_13_1 equal 2)do 
+				del_13 equal sect6.pos2
+				sect6.pos2 equal 0 
+			end
+			if ( rand_13_1 equal 3) do 
+				del_13 equal sect6.pos3
+				sect6.pos3 equal 0
+			end
+			if ( rand_13_1 equal 4) do 
+				del_13 equal sect6.pos4 
+				sect6.pos4  equal 0
+			end
+			if ( rand_13_1 equal 5)do 
+				del_13 equal sect6.pos5
+				sect6.pos5 equal 0
+			end
+			if ( rand_13_1 equal 6) do 
+				del_13 equal sect6.pos6 
+				sect6.pos6  equal 0
+			end
+		end
+
+		if ( rand_141 equal 1)do 
+			if ( rand_14_1 equal 1)do 
+				del_14 equal sect1.pos1
+				sect1.pos1 equal 0  
+			end
+			if ( rand_14_1 equal 2) do 
+				del_14 equal sect1.pos2
+				sect1.pos2 equal 0  
+			end
+			if ( rand_14_1 equal 3) do 
+				del_14 equal sect1.pos3
+				sect1.pos3 equal 0
+			end
+			if ( rand_14_1 equal 4) do 
+				del_14 equal sect1.pos4
+				sect1.pos4 equal 0
+			end
+			if ( rand_14_1 equal 5) do 
+				del_14 equal sect1.pos5
+				sect1.pos5 equal 0
+			end
+			if ( rand_14_1 equal 6) do  
+				del_14 equal sect1.pos6
+				sect1.pos6 equal  0
+			end
+		end
+		if ( rand_141 equal 2) do 
+			if ( rand_14_1 equal 1) do 
+				del_14 equal sect2.pos1
+				sect2.pos1 equal 0 
+			end
+			if ( rand_14_1 equal 2) do 
+				del_14 equal sect2.pos2
+				sect2.pos2 equal 0 
+			end
+			if ( rand_14_1 equal 3) do 
+				del_14 equal sect2.pos3
+				sect2.pos3 equal  0
+			end
+			if ( rand_14_1 equal 4) do 
+				del_14 equal sect2.pos4
+				sect2.pos3 equal 0
+			end
+			if ( rand_14_1 equal 5) do 
+				del_14 equal sect2.pos5
+				sect2.pos5 equal 0
+			end
+			if ( rand_14_1 equal 6)do 
+				del_14 equal sect2.pos6
+				sect2.pos6 equal 0
+			end
+		end
+		if (rand_141 equal 3) do 
+			if ( rand_14_1 equal 1)do 
+				del_14 equal sect3.pos1
+				sect3.pos1 equal 0 
+			end
+			if ( rand_14_1 equal 2)do 
+				del_14 equal sect3.pos2
+				sect3.pos2 equal 0 
+			end
+			if ( rand_14_1 equal 3) do 
+				del_14 equal sect3.pos3
+				sect3.pos3 equal 0
+			end
+			if ( rand_14_1 equal 4) do 
+				del_14 equal sect3.pos4 
+				sect3.pos4  equal 0
+			end
+			if ( rand_14_1 equal 5)do 
+				del_14 equal sect3.pos5
+				sect3.pos5 equal 0
+			end
+			if ( rand_14_1 equal 6) do 
+				del_14 equal sect3.pos6 
+				sect3.pos6  equal 0
+			end
+		end	
+		if (rand_141 equal 4) do 
+			if ( rand_14_1 equal 1)do 
+				del_14 equal sect4.pos1
+				sect4.pos1 equal 0 
+			end
+			if ( rand_14_1 equal 2)do 
+				del_14 equal sect4.pos2
+				sect4.pos2 equal 0 
+			end
+			if ( rand_14_1 equal 3) do 
+				del_14 equal sect4.pos3
+				sect4.pos3 equal 0
+			end
+			if ( rand_14_1 equal 4) do 
+				del_14 equal sect4.pos4 
+				sect4.pos4  equal 0
+			end
+			if ( rand_14_1 equal 5)do 
+				del_14 equal sect4.pos5
+				sect4.pos5 equal 0
+			end
+			if ( rand_14_1 equal 6) do 
+				del_14 equal sect4.pos6 
+				sect4.pos6  equal 0
+			end
+		end
+		if (rand_141 equal 5) do 
+			if ( rand_14_1 equal 1)do 
+				del_14 equal sect5.pos1
+				sect5.pos1 equal 0 
+			end
+			if ( rand_14_1 equal 2)do 
+				del_14 equal sect5.pos2
+				sect5.pos2 equal 0 
+			end
+			if ( rand_14_1 equal 3) do 
+				del_14 equal sect5.pos3
+				sect5.pos3 equal 0
+			end
+			if ( rand_14_1 equal 4) do 
+				del_14 equal sect5.pos4 
+				sect5.pos4  equal 0
+			end
+			if ( rand_14_1 equal 5)do 
+				del_14 equal sect5.pos5
+				sect5.pos5 equal 0
+			end
+			if ( rand_14_1 equal 6) do 
+				del_14 equal sect5.pos6 
+				sect5.pos6  equal 0
+			end
+		end
+		if (rand_141 equal 6) do 
+			if ( rand_14_1 equal 1)do 
+				del_14 equal sect6.pos1
+				sect6.pos1 equal 0 
+			end
+			if ( rand_14_1 equal 2)do 
+				del_14 equal sect6.pos2
+				sect6.pos2 equal 0 
+			end
+			if ( rand_14_1 equal 3) do 
+				del_14 equal sect6.pos3
+				sect6.pos3 equal 0
+			end
+			if ( rand_14_1 equal 4) do 
+				del_14 equal sect6.pos4 
+				sect6.pos4  equal 0
+			end
+			if ( rand_14_1 equal 5)do 
+				del_14 equal sect6.pos5
+				sect6.pos5 equal 0
+			end
+			if ( rand_14_1 equal 6) do 
+				del_14 equal sect6.pos6 
+				sect6.pos6  equal 0
+			end
+		end
+
+		if ( rand_151 equal 1)do 
+			if ( rand_15_1 equal 1)do 
+				del_15 equal sect1.pos1
+				sect1.pos1 equal 0  
+			end
+			if ( rand_15_1 equal 2) do 
+				del_15 equal sect1.pos2
+				sect1.pos2 equal 0  
+			end
+			if ( rand_15_1 equal 3) do 
+				del_15 equal sect1.pos3
+				sect1.pos3 equal 0
+			end
+			if ( rand_15_1 equal 4) do 
+				del_15 equal sect1.pos4
+				sect1.pos4 equal 0
+			end
+			if ( rand_15_1 equal 5) do 
+				del_15 equal sect1.pos5
+				sect1.pos5 equal 0
+			end
+			if ( rand_15_1 equal 6) do  
+				del_15 equal sect1.pos6
+				sect1.pos6 equal  0
+			end
+		end
+		if ( rand_151 equal 2) do 
+			if ( rand_15_1 equal 1) do 
+				del_15 equal sect2.pos1
+				sect2.pos1 equal 0 
+			end
+			if ( rand_15_1 equal 2) do 
+				del_15 equal sect2.pos2
+				sect2.pos2 equal 0 
+			end
+			if ( rand_15_1 equal 3) do 
+				del_15 equal sect2.pos3
+				sect2.pos3 equal  0
+			end
+			if ( rand_15_1 equal 4) do 
+				del_15 equal sect2.pos4
+				sect2.pos3 equal 0
+			end
+			if ( rand_15_1 equal 5) do 
+				del_15 equal sect2.pos5
+				sect2.pos5 equal 0
+			end
+			if ( rand_15_1 equal 6)do 
+				del_15 equal sect2.pos6
+				sect2.pos6 equal 0
+			end
+		end
+		if (rand_151 equal 3) do 
+			if ( rand_15_1 equal 1)do 
+				del_15 equal sect3.pos1
+				sect3.pos1 equal 0 
+			end
+			if ( rand_15_1 equal 2)do 
+				del_15 equal sect3.pos2
+				sect3.pos2 equal 0 
+			end
+			if ( rand_15_1 equal 3) do 
+				del_15 equal sect3.pos3
+				sect3.pos3 equal 0
+			end
+			if ( rand_15_1 equal 4) do 
+				del_15 equal sect3.pos4 
+				sect3.pos4  equal 0
+			end
+			if ( rand_15_1 equal 5)do 
+				del_15 equal sect3.pos5
+				sect3.pos5 equal 0
+			end
+			if ( rand_15_1 equal 6) do 
+				del_15 equal sect3.pos6 
+				sect3.pos6  equal 0
+			end
+		end	
+		if (rand_151 equal 4) do 
+			if ( rand_15_1 equal 1)do 
+				del_15 equal sect4.pos1
+				sect4.pos1 equal 0 
+			end
+			if ( rand_15_1 equal 2)do 
+				del_15 equal sect4.pos2
+				sect4.pos2 equal 0 
+			end
+			if ( rand_15_1 equal 3) do 
+				del_15 equal sect4.pos3
+				sect4.pos3 equal 0
+			end
+			if ( rand_15_1 equal 4) do 
+				del_15 equal sect4.pos4 
+				sect4.pos4  equal 0
+			end
+			if ( rand_15_1 equal 5)do 
+				del_15 equal sect4.pos5
+				sect4.pos5 equal 0
+			end
+			if ( rand_15_1 equal 6) do 
+				del_15 equal sect4.pos6 
+				sect4.pos6  equal 0
+			end
+		end
+		if (rand_151 equal 5) do 
+			if ( rand_15_1 equal 1)do 
+				del_15 equal sect5.pos1
+				sect5.pos1 equal 0 
+			end
+			if ( rand_15_1 equal 2)do 
+				del_15 equal sect5.pos2
+				sect5.pos2 equal 0 
+			end
+			if ( rand_15_1 equal 3) do 
+				del_15 equal sect5.pos3
+				sect5.pos3 equal 0
+			end
+			if ( rand_15_1 equal 4) do 
+				del_15 equal sect5.pos4 
+				sect5.pos4  equal 0
+			end
+			if ( rand_15_1 equal 5)do 
+				del_15 equal sect5.pos5
+				sect5.pos5 equal 0
+			end
+			if ( rand_15_1 equal 6) do 
+				del_15 equal sect5.pos6 
+				sect5.pos6  equal 0
+			end
+		end
+		if (rand_151 equal 6) do 
+			if ( rand_15_1 equal 1)do 
+				del_15 equal sect6.pos1
+				sect6.pos1 equal 0 
+			end
+			if ( rand_15_1 equal 2)do 
+				del_15 equal sect6.pos2
+				sect6.pos2 equal 0 
+			end
+			if ( rand_15_1 equal 3) do 
+				del_15 equal sect6.pos3
+				sect6.pos3 equal 0
+			end
+			if ( rand_15_1 equal 4) do 
+				del_15 equal sect6.pos4 
+				sect6.pos4  equal 0
+			end
+			if ( rand_15_1 equal 5)do 
+				del_15 equal sect6.pos5
+				sect6.pos5 equal 0
+			end
+			if ( rand_15_1 equal 6) do 
+				del_15 equal sect6.pos6 
+				sect6.pos6  equal 0
+			end
+		end
+
+		
+		print sect1.pos1, sect1.pos2, sect1.pos3, sect1.pos4, sect1.pos5, sect1.pos6
+		print sect2.pos1, sect2.pos2, sect2.pos3, sect2.pos4, sect2.pos5, sect2.pos6
+		print sect3.pos1, sect3.pos2, sect3.pos3, sect3.pos4, sect3.pos5, sect3.pos6
+		print sect4.pos1, sect4.pos2, sect4.pos3, sect4.pos4, sect4.pos5, sect4.pos6
+		print sect5.pos1, sect5.pos2, sect5.pos3, sect5.pos4, sect5.pos5, sect5.pos6
+		print sect6.pos1, sect6.pos2, sect6.pos3, sect6.pos4, sect6.pos5, sect6.pos6
+
+		while ( completed == false) and (hint > 0) do
+			print "Do you want to continue? yes (y) or no (n)"
+			read continue
+			if ( continue == 'n') do 
+				print "Good Game!"
+			end
+			else if ( continue == 'y') do
+				print "Do you want a hint?"
+				read hints 
+				if ( hints== 'y')do 
+					hint = hint - 1
+					if (hint > 0) do 
+						score= score - (1 * pow(2,hints))
+						if (del_1 != 0) or (del_2 != 0) or (del_3 != 0) or (del_4 !=0 ) or (del_5 != 0) or (del_6 !=0) or (del_7 != 0) or (del_8 != 0) or (del_9 != 0) or (del_10 != 0) do 
+							i = generate random number 10 to 1
+							sect(n).pos(n) = del_(i) 
+							del_(i) = 0 
+							// where n is the correct location of the random number that was generated
+							print sect1.pos1, sect1.pos2, sect1.pos3, sect1.pos4, sect1.pos5, sect1.pos6
+							print sect2.pos1, sect2.pos2, sect2.pos3, sect2.pos4, sect2.pos5, sect2.pos6
+							print sect3.pos1, sect3.pos2, sect3.pos3, sect3.pos4, sect3.pos5, sect3.pos6
+							print sect4.pos1, sect4.pos2, sect4.pos3, sect4.pos4, sect4.pos5, sect4.pos6
+							print sect5.pos1, sect5.pos2, sect5.pos3, sect5.pos4, sect5.pos5, sect5.pos6
+							print sect6.pos1, sect6.pos2, sect6.pos3, sect6.pos4, sect6.pos5, sect6.pos6
+								
+						end
+					end
+					else if (hint <= 0 ) do 
+						print "Game over!"
+						completed == true
+					end
+				end
+				if (hints == 'n')do 
+					print "Enter a number"
+					read num
+					if ( (del_1 == num) or (del_2 == num) or (del_3 == num) or (del_4 == num) or ( del_5 == num) or (del_6 == num) or (del_7 == num) or (del_8 == num) or del_9 == num) do 
+						print "Good job"
+						sect(i).pos(j) = num
+						// where i and j are the location of the correct number
+						print sect1.pos1, sect1.pos2, sect1.pos3, sect1.pos4, sect1.pos5, sect1.pos6
+						print sect2.pos1, sect2.pos2, sect2.pos3, sect2.pos4, sect2.pos5, sect2.pos6
+						print sect3.pos1, sect3.pos2, sect3.pos3, sect3.pos4, sect3.pos5, sect3.pos6
+						print sect4.pos1, sect4.pos2, sect4.pos3, sect4.pos4, sect4.pos5, sect4.pos6
+						print sect5.pos1, sect5.pos2, sect5.pos3, sect5.pos4, sect5.pos5, sect5.pos6
+						print sect6.pos1, sect6.pos2, sect6.pos3, sect6.pos4, sect6.pos5, sect6.pos6
+					end
+				end
+			end
+			if (del_1 = ) and (del_2 = ) and (del_3 = ) and (del_4 = ) and (del_5 = ) and (del_6 = ) and (del_7 = ) and (del_8 = ) and (del_9 = ) and (del_10 =) and (del_11 = ) and (del_12 = ) and (del_13 = ) and(del_14 = ) and (del_15 = )  do 
+				completed == true
+			end
+			if (completed == true) do 
+				print "Congratulations"
+				print "Your Score is: ", score
+				print "Do you want to play again? yes (y) or no (n)"
+				read comp
+				if (comp == "y") do 
+					continue== false
+				end
+				else if (comp == "n") do 
+					continue== true
+				end
+			end
+		end
+		print "Thank you for playing!"
+
+end
+function Hard_Seed
+	begin
+		define del_1 as an integer
+		define del_2 as an integer
+		define del_3 as an integer
+		define del_4 as an integer
+		define del_5 as an integer
+		define del_6  as an integer
+		define del_7 as an integer
+		define del_8 as an integer
+		define del_9 as an integer
+		define del_10 as an integer
+		define del_11 as an integer
+		define del_12 as an integer
+		define del_13 as an integer
+		define del_14 as an integer
+		define del_15 as an integer
+		define rand_1 as an integer
+		define rand_11 as an integer
+		define rand_2 as an integer
+		define rand_21 as an integer
+		define rand_3 as an integer
+		define rand_31 as an integer
+		define rand_4 as an integer
+		define rand_41 as an integer
+		define rand_5 as an integer
+		define rand_51 as an integer
+		define rand_6 as an integer
+		define rand_61 as an integer
+		define rand_7 as an integer
+		define rand_71 as an integer
+		define rand_8 as an integer
+		define rand_81 as an integer
+		define rand_9 as an integer
+		define rand_91 as an integer
+		define rand_10 as an integer
+		define rand_101 as an integer
+		define rand_111 as an integer
+		define rand_11_1 as an integer
+		define rand_121 as an integer
+		define rand_12_1 as an integer
+		define rand_131 as an integer
+		define rand_13_1 as an integer
+		define rand_141 as an integer
+		define rand_14_1 as an integer
+		define rand_151 as an integer
+		define rand_15_1 as an integer
+		define rand_161 as an integer
+		define rand_16_1 as an integer
+		define rand_171 as an integer
+		define rand_17_1 as an integer
+		define rand_181 as an integer
+		define rand_18_1 as an integer
+		define rand_191 as an integer
+		define rand_19_1 as an integer
+		define rand_191 as	 an	 integer
+		define rand_20_1 as an integer
+		define rand_201 as an integer
+
+		rand_1 < - generate random number 6 to 1
+		rand_11 < - generate random number 6 to 1
+		rand_2 < - generate random number 6 to 1
+		rand_21 < - generate random number 6 to 1
+		rand_2 < - generate random number 6 to 1
+		rand_21 < - generate random number 6 to 1
+		rand_3 < - generate random number 6 to 1
+		rand_31 < - generate random number 6 to 1
+		rand_4 < - generate random number 6 to 1
+		rand_41 < - generate random number 6 to 1
+		rand_5 < - generate random number 6 to 1
+		rand_51 < - generate random number 6 to 1
+		rand_6 < - generate random number 6 to 1
+		rand_61 < - generate random number 6 to 1
+		rand_7 < - generate random number 6 to 1
+		rand_71 < - generate random number 6 to 1
+		rand_8 < - generate random number 6 to 1
+		rand_81 < - generate random number 6 to 1
+		rand_9 < - generate random number 6 to 1
+		rand_91 < - generate random number 6 to 1
+		rand_10 < - generate random number 6 to 1
+		rand_101 < - generate random number 6 to 1
+		rand_111 < - generate random number 6 to 1
+		rand_11_1 < - generate random number 6 to 1
+		rand_121 < - generate random number 6 to 1
+		rand_12_1 < - generate random number 6 to 1
+		rand_131 < - generate random number 6 to 1
+		rand_13_1 < - generate random number 6 to 1
+		rand_141 < - generate random number 6 to 1
+		rand_14_1 < - generate random number 6 to 1
+		rand_151 < - generate random number 6 to 1
+		rand_15_1 < - generate random number 6 to 1
+		rand_161 < - generate random number 6 to 1
+		rand_16_1<- generate random number 6 to 1
+		rand_171 < - generate random number 6 to 1
+		rand_17_1 < - generate random number 6 to 1
+		rand_181 < - generate random number 6 to 1
+		rand_18_1 < - generate	 random	 number 6 to 1
+		rand_191 < - generate random number 6 to 1
+		rand_19_1 < - generate random number 6 to 1
+		rand_201 < - generate random number 6 to 1
+		rand_20_1 < - generate random number 6 to 1
+
+		if ( rand_1 equal 1)do 
+			if ( rand_11 equal 1)do 
+				del_1 equal sect1.pos1
+				sect1.pos1 equal 0  
+			end
+			if ( rand_11 equal 2) do 
+				del_1 equal sect1.pos2
+				sect1.pos2 equal 0  
+			end
+			if ( rand_11 equal 3) do 
+				del_1 equal sect1.pos3
+				sect1.pos3 equal 0
+			end
+			if ( rand_11 equal 4) do 
+				del_1 equal sect1.pos4
+				sect1.pos4 equal 0
+			end
+			if ( rand_11 equal 5) do 
+				del_1 equal sect1.pos5
+				sect1.pos5 equal 0
+			end
+			if ( rand_11 equal 6) do  
+				del_1 equal sect1.pos6
+				sect1.pos6 equal  0
+			end
+		end
+		if ( rand_1 equal 2) do 
+			if ( rand_11 equal 1) do 
+				del_1 equal sect2.pos1
+				sect2.pos1 equal 0 
+			end
+			if ( rand_11 equal 2) do 
+				del_1 equal sect2.pos2
+				sect2.pos2 equal 0 
+			end
+			if ( rand_11 equal 3) do 
+				del_1 equal sect2.pos3
+				sect2.pos3 equal  0
+			end
+			if ( rand_11 equal 4) do 
+				del_1 equal sect2.pos4
+				sect2.pos3 equal 0
+			end
+			if ( rand_11 equal 5) do 
+				del_1 equal sect2.pos5
+				sect2.pos5 equal 0
+			end
+			if ( rand_11 equal 6)do 
+				del_1 equal sect2.pos6
+				sect2.pos6 equal 0
+			end
+		end
+		if (rand_1 equal 3) do 
+			if ( rand_11 equal 1)do 
+				del_1 equal sect3.pos1
+				sect3.pos1 equal 0 
+			end
+			if ( rand_11 equal 2)do 
+				del_1 equal sect3.pos2
+				sect3.pos2 equal 0 
+			end
+			if ( rand_11 equal 3) do 
+				del_1 equal sect3.pos3
+				sect3.pos3 equal 0
+			end
+			if ( rand_11 equal 4) do 
+				del_1 equal sect3.pos4 
+				sect3.pos4  equal 0
+			end
+			if ( rand_11 equal 5)do 
+				del_1 equal sect3.pos5
+				sect3.pos5 equal 0
+			end
+			if ( rand_11 equal 6) do 
+				del_1 equal sect3.pos6 
+				sect3.pos6  equal 0
+			end
+		end	
+		if (rand_1 equal 4) do 
+			if ( rand_11 equal 1)do 
+				del_1 equal sect4.pos1
+				sect4.pos1 equal 0 
+			end
+			if ( rand_11 equal 2)do 
+				del_1 equal sect4.pos2
+				sect4.pos2 equal 0 
+			end
+			if ( rand_11 equal 3) do 
+				del_1 equal sect4.pos3
+				sect4.pos3 equal 0
+			end
+			if ( rand_11 equal 4) do 
+				del_1 equal sect4.pos4 
+				sect4.pos4  equal 0
+			end
+			if ( rand_11 equal 5)do 
+				del_1 equal sect4.pos5
+				sect4.pos5 equal 0
+			end
+			if ( rand_11 equal 6) do 
+				del_1 equal sect4.pos6 
+				sect4.pos6  equal 0
+			end
+		end
+		if (rand_1 equal 5) do 
+			if ( rand_11 equal 1)do 
+				del_1 equal sect5.pos1
+				sect5.pos1 equal 0 
+			end
+			if ( rand_11 equal 2)do 
+				del_1 equal sect5.pos2
+				sect5.pos2 equal 0 
+			end
+			if ( rand_11 equal 3) do 
+				del_1 equal sect5.pos3
+				sect5.pos3 equal 0
+			end
+			if ( rand_11 equal 4) do 
+				del_1 equal sect5.pos4 
+				sect5.pos4  equal 0
+			end
+			if ( rand_11 equal 5)do 
+				del_1 equal sect5.pos5
+				sect5.pos5 equal 0
+			end
+			if ( rand_11 equal 6) do 
+				del_1 equal sect5.pos6 
+				sect5.pos6  equal 0
+			end
+		end
+		if (rand_1 equal 6) do 
+			if ( rand_11 equal 1)do 
+				del_1 equal sect6.pos1
+				sect6.pos1 equal 0 
+			end
+			if ( rand_11 equal 2)do 
+				del_1 equal sect6.pos2
+				sect6.pos2 equal 0 
+			end
+			if ( rand_11 equal 3) do 
+				del_1 equal sect6.pos3
+				sect6.pos3 equal 0
+			end
+			if ( rand_11 equal 4) do 
+				del_1 equal sect6.pos4 
+				sect6.pos4  equal 0
+			end
+			if ( rand_11 equal 5)do 
+				del_1 equal sect6.pos5
+				sect6.pos5 equal 0
+			end
+			if ( rand_11 equal 6) do 
+				del_1 equal sect6.pos6 
+				sect6.pos6  equal 0
+			end
+		end
+
+		if ( rand_2 equal 1)do 
+			if ( rand_21 equal 1)do 
+				del_2 equal sect1.pos1
+				sect1.pos1 equal 0  
+			end
+			if ( rand_21 equal 2) do 
+				del_2 equal sect1.pos2
+				sect1.pos2 equal 0  
+			end
+			if ( rand_21 equal 3) do 
+				del_2 equal sect1.pos3
+				sect1.pos3 equal 0
+			end
+			if ( rand_21 equal 4) do 
+				del_2 equal sect1.pos4
+				sect1.pos4 equal 0
+			end
+			if ( rand_21 equal 5) do 
+				del_2 equal sect1.pos5
+				sect1.pos5 equal 0
+			end
+			if ( rand_21 equal 6) do  
+				del_2 equal sect1.pos6
+				sect1.pos6 equal  0
+			end
+		end
+		if ( rand_2 equal 2) do 
+			if ( rand_21 equal 1) do 
+				del_2 equal sect2.pos1
+				sect2.pos1 equal 0 
+			end
+			if ( rand_21 equal 2) do 
+				del_2 equal sect2.pos2
+				sect2.pos2 equal 0 
+			end
+			if ( rand_21 equal 3) do 
+				del_2 equal sect2.pos3
+				sect2.pos3 equal  0
+			end
+			if ( rand_21 equal 4) do 
+				del_2 equal sect2.pos4
+				sect2.pos3 equal 0
+			end
+			if ( rand_21 equal 5) do 
+				del_2 equal sect2.pos5
+				sect2.pos5 equal 0
+			end
+			if ( rand_21 equal 6)do 
+				del_2 equal sect2.pos6
+				sect2.pos6 equal 0
+			end
+		end
+		if (rand_2 equal 3) do 
+			if ( rand_21 equal 1)do 
+				del_2 equal sect3.pos1
+				sect3.pos1 equal 0 
+			end
+			if ( rand_21 equal 2)do 
+				del_2 equal sect3.pos2
+				sect3.pos2 equal 0 
+			end
+			if ( rand_21 equal 3) do 
+				del_2 equal sect3.pos3
+				sect3.pos3 equal 0
+			end
+			if ( rand_21 equal 4) do 
+				del_2 equal sect3.pos4 
+				sect3.pos4  equal 0
+			end
+			if ( rand_21 equal 5)do 
+				del_2 equal sect3.pos5
+				sect3.pos5 equal 0
+			end
+			if ( rand_21 equal 6) do 
+				del_2 equal sect3.pos6 
+				sect3.pos6  equal 0
+			end
+		end	
+		if (rand_2 equal 4) do 
+			if ( rand_21 equal 1)do 
+				del_2 equal sect4.pos1
+				sect4.pos1 equal 0 
+			end
+			if ( rand_21 equal 2)do 
+				del_2 equal sect4.pos2
+				sect4.pos2 equal 0 
+			end
+			if ( rand_21 equal 3) do 
+				del_2 equal sect4.pos3
+				sect4.pos3 equal 0
+			end
+			if ( rand_21 equal 4) do 
+				del_2 equal sect4.pos4 
+				sect4.pos4  equal 0
+			end
+			if ( rand_21 equal 5)do 
+				del_2 equal sect4.pos5
+				sect4.pos5 equal 0
+			end
+			if ( rand_21 equal 6) do 
+				del_2 equal sect4.pos6 
+				sect4.pos6  equal 0
+			end
+		end
+		if (rand_2 equal 5) do 
+			if ( rand_21 equal 1)do 
+				del_2 equal sect5.pos1
+				sect5.pos1 equal 0 
+			end
+			if ( rand_21 equal 2)do 
+				del_2 equal sect5.pos2
+				sect5.pos2 equal 0 
+			end
+			if ( rand_21 equal 3) do 
+				del_2 equal sect5.pos3
+				sect5.pos3 equal 0
+			end
+			if ( rand_21 equal 4) do 
+				del_2 equal sect5.pos4 
+				sect5.pos4  equal 0
+			end
+			if ( rand_21 equal 5)do 
+				del_2 equal sect5.pos5
+				sect5.pos5 equal 0
+			end
+			if ( rand_21 equal 6) do 
+				del_2 equal sect5.pos6 
+				sect5.pos6  equal 0
+			end
+		end
+		if (rand_2 equal 6) do 
+			if ( rand_21 equal 1)do 
+				del_2 equal sect6.pos1
+				sect6.pos1 equal 0 
+			end
+			if ( rand_21 equal 2)do 
+				del_2 equal sect6.pos2
+				sect6.pos2 equal 0 
+			end
+			if ( rand_21 equal 3) do 
+				del_2 equal sect6.pos3
+				sect6.pos3 equal 0
+			end
+			if ( rand_21 equal 4) do 
+				del_2 equal sect6.pos4 
+				sect6.pos4  equal 0
+			end
+			if ( rand_21 equal 5)do 
+				del_2 equal sect6.pos5
+				sect6.pos5 equal 0
+			end
+			if ( rand_21 equal 6) do 
+				del_2 equal sect6.pos6 
+				sect6.pos6  equal 0
+			end
+		end
+
+		if ( rand_3 equal 1)do 
+			if ( rand_31 equal 1)do 
+				del_3 equal sect1.pos1
+				sect1.pos1 equal 0  
+			end
+			if ( rand_31 equal 2) do 
+				del_3 equal sect1.pos2
+				sect1.pos2 equal 0  
+			end
+			if ( rand_31 equal 3) do 
+				del_3 equal sect1.pos3
+				sect1.pos3 equal 0
+			end
+			if ( rand_31 equal 4) do 
+				del_3 equal sect1.pos4
+				sect1.pos4 equal 0
+			end
+			if ( rand_31 equal 5) do 
+				del_3 equal sect1.pos5
+				sect1.pos5 equal 0
+			end
+			if ( rand_31 equal 6) do  
+				del_3 equal sect1.pos6
+				sect1.pos6 equal  0
+			end
+		end
+		if ( rand_3 equal 2) do 
+			if ( rand_31 equal 1) do 
+				del_3 equal sect2.pos1
+				sect2.pos1 equal 0 
+			end
+			if ( rand_31 equal 2) do 
+				del_3 equal sect2.pos2
+				sect2.pos2 equal 0 
+			end
+			if ( rand_31 equal 3) do 
+				del_ equal sect2.pos3
+				sect2.pos3 equal  0
+			end
+			if ( rand_31 equal 4) do 
+				del_3 equal sect2.pos4
+				sect2.pos3 equal 0
+			end
+			if ( rand_31 equal 5) do 
+				del_3 equal sect2.pos5
+				sect2.pos5 equal 0
+			end
+			if ( rand_31 equal 6)do 
+				del_3 equal sect2.pos6
+				sect2.pos6 equal 0
+			end
+		end
+		if (rand_3 equal 3) do 
+			if ( rand_31 equal 1)do 
+				del_3 equal sect3.pos1
+				sect3.pos1 equal 0 
+			end
+			if ( rand_31 equal 2)do 
+				del_3 equal sect3.pos2
+				sect3.pos2 equal 0 
+			end
+			if ( rand_31 equal 3) do 
+				del_3 equal sect3.pos3
+				sect3.pos3 equal 0
+			end
+			if ( rand_31 equal 4) do 
+				del_3 equal sect3.pos4 
+				sect3.pos4  equal 0
+			end
+			if ( rand_31 equal 5)do 
+				del_3 equal sect3.pos5
+				sect3.pos5 equal 0
+			end
+			if ( rand_31 equal 6) do 
+				del_3 equal sect3.pos6 
+				sect3.pos6  equal 0
+			end
+		end	
+		if (rand_3 equal 4) do 
+			if ( rand_31 equal 1)do 
+				del_3 equal sect4.pos1
+				sect4.pos1 equal 0 
+			end
+			if ( rand_31 equal 2)do 
+				del_3 equal sect4.pos2
+				sect4.pos2 equal 0 
+			end
+			if ( rand_31 equal 3) do 
+				del_3 equal sect4.pos3
+				sect4.pos3 equal 0
+			end
+			if ( rand_31 equal 4) do 
+				del_3 equal sect4.pos4 
+				sect4.pos4  equal 0
+			end
+			if ( rand_31 equal 5)do 
+				del_3 equal sect4.pos5
+				sect4.pos5 equal 0
+			end
+			if ( rand_31 equal 6) do 
+				del_3 equal sect4.pos6 
+				sect4.pos6  equal 0
+			end
+		end
+		if (rand_3 equal 5) do 
+			if ( rand_31 equal 1)do 
+				del_3 equal sect5.pos1
+				sect5.pos1 equal 0 
+			end
+			if ( rand_31 equal 2)do 
+				del_3 equal sect5.pos2
+				sect5.pos2 equal 0 
+			end
+			if ( rand_31 equal 3) do 
+				del_3 equal sect5.pos3
+				sect5.pos3 equal 0
+			end
+			if ( rand_31 equal 4) do 
+				del_3 equal sect5.pos4 
+				sect5.pos4  equal 0
+			end
+			if ( rand_31 equal 5)do 
+				del_3 equal sect5.pos5
+				sect5.pos5 equal 0
+			end
+			if ( rand_31 equal 6) do 
+				del_3 equal sect5.pos6 
+				sect5.pos6  equal 0
+			end
+		end
+		if (rand_3 equal 6) do 
+			if ( rand_31 equal 1)do 
+				del_3 equal sect6.pos1
+				sect6.pos1 equal 0 
+			end
+			if ( rand_31 equal 2)do 
+				del_3 equal sect6.pos2
+				sect6.pos2 equal 0 
+			end
+			if ( rand_31 equal 3) do 
+				del_3 equal sect6.pos3
+				sect6.pos3 equal 0
+			end
+			if ( rand_31 equal 4) do 
+				del_3 equal sect6.pos4 
+				sect6.pos4  equal 0
+			end
+			if ( rand_31 equal 5)do 
+				del_3 equal sect6.pos5
+				sect6.pos5 equal 0
+			end
+			if ( rand_31 equal 6) do 
+				del_3 equal sect6.pos6 
+				sect6.pos6  equal 0
+			end
+		end
+
+		if ( rand_4 equal 1)do 
+
+			if ( rand_41 equal 1)do 
+				del_4 equal sect1.pos1
+				sect1.pos1 equal 0  
+			end
+			if ( rand_41 equal 2) do 
+				del_4 equal sect1.pos2
+				sect1.pos2 equal 0  
+			end
+			if ( rand_41 equal 3) do 
+				del_4 equal sect1.pos3
+				sect1.pos3 equal 0
+			end
+			if ( rand_41 equal 4) do 
+				del_4 equal sect1.pos4
+				sect1.pos4 equal 0
+			end
+			if ( rand_41 equal 5) do 
+				del_4 equal sect1.pos5
+				sect1.pos5 equal 0
+			end
+			if ( rand_41 equal 6) do  
+				del_4 equal sect1.pos6
+				sect1.pos6 equal  0
+			end
+		
+		end
+		if ( rand_4 equal 2) do 
+			if ( rand_41 equal 1) do 
+				del_4 equal sect2.pos1
+				sect2.pos1 equal 0 
+			end
+			if ( rand_41 equal 2) do 
+				del_4 equal sect2.pos2
+				sect2.pos2 equal 0 
+			end
+			if ( rand_41 equal 3) do 
+				del_4 equal sect2.pos3
+				sect2.pos3 equal  0
+			end
+			if ( rand_41 equal 4) do 
+				del_4 equal sect2.pos4
+				sect2.pos3 equal 0
+			end
+			if ( rand_41 equal 5) do 
+				del_4 equal sect2.pos5
+				sect2.pos5 equal 0
+			end
+			if ( rand_41 equal 6)do 
+				del_4 equal sect2.pos6
+				sect2.pos6 equal 0
+			end
+		end
+		if (rand_4 equal 3) do 
+			if ( rand_41 equal 1)do 
+				del_4 equal sect3.pos1
+				sect3.pos1 equal 0 
+			end
+			if ( rand_41 equal 2)do 
+				del_4 equal sect3.pos2
+				sect3.pos2 equal 0 
+			end
+			if ( rand_41 equal 3) do 
+				del_4 equal sect3.pos3
+				sect3.pos3 equal 0
+			end
+			if ( rand_41 equal 4) do 
+				del_4 equal sect3.pos4 
+				sect3.pos4  equal 0
+			end
+			if ( rand_41 equal 5)do 
+				del_4 equal sect3.pos5
+				sect3.pos5 equal 0
+			end
+			if ( rand_41 equal 6) do 
+				del_4 equal sect3.pos6 
+				sect3.pos6  equal 0
+			end
+		end	
+		if (rand_4 equal 4) do 
+			if ( rand_41 equal 1)do 
+				del_4 equal sect4.pos1
+				sect4.pos1 equal 0 
+			end
+			if ( rand_41 equal 2)do 
+				del_4 equal sect4.pos2
+				sect4.pos2 equal 0 
+			end
+			if ( rand_41 equal 3) do 
+				del_4 equal sect4.pos3
+				sect4.pos3 equal 0
+			end
+			if ( rand_41 equal 4) do 
+				del_4 equal sect4.pos4 
+				sect4.pos4  equal 0
+			end
+			if ( rand_41 equal 5)do 
+				del_4 equal sect4.pos5
+				sect4.pos5 equal 0
+			end
+			if ( rand_41 equal 6) do 
+				del_4 equal sect4.pos6 
+				sect4.pos6  equal 0
+			end
+		end
+		if (rand_4 equal 5) do 
+			if ( rand_41 equal 1)do 
+				del_4 equal sect5.pos1
+				sect5.pos1 equal 0 
+			end
+			if ( rand_41 equal 2)do 
+				del_4 equal sect5.pos2
+				sect5.pos2 equal 0 
+			end
+			if ( rand_41 equal 3) do 
+				del_4 equal sect5.pos3
+				sect5.pos3 equal 0
+			end
+			if ( rand_41 equal 4) do 
+				del_4 equal sect5.pos4 
+				sect5.pos4  equal 0
+			end
+			if ( rand_41 equal 5)do 
+				del_4 equal sect5.pos5
+				sect5.pos5 equal 0
+			end
+			if ( rand_41 equal 6) do 
+				del_4 equal sect5.pos6 
+				sect5.pos6  equal 0
+			end
+		end
+		if (rand_4 equal 6) do 
+			if ( rand_41 equal 1)do 
+				del_4 equal sect6.pos1
+				sect6.pos1 equal 0 
+			end
+			if ( rand_41 equal 2)do 
+				del_4 equal sect6.pos2
+				sect6.pos2 equal 0 
+			end
+			if ( rand_41 equal 3) do 
+				del_4 equal sect6.pos3
+				sect6.pos3 equal 0
+			end
+			if ( rand_41 equal 4) do 
+				del_4 equal sect6.pos4 
+				sect6.pos4  equal 0
+			end
+			if ( rand_41 equal 5)do 
+				del_4 equal sect6.pos5
+				sect6.pos5 equal 0
+			end
+			if ( rand_41 equal 6) do 
+				del_4 equal sect6.pos6 
+				sect6.pos6  equal 0
+			end
+		end
+
+		if ( rand_5 equal 1)do 
+			if ( rand_51 equal 1)do 
+				del_5 equal sect1.pos1
+				sect1.pos1 equal 0  
+			end
+			if ( rand_51 equal 2) do 
+				del_5 equal sect1.pos2
+				sect1.pos2 equal 0  
+			end
+			if ( rand_51 equal 3) do 
+				del_5 equal sect1.pos3
+				sect1.pos3 equal 0
+			end
+			if ( rand_51 equal 4) do 
+				del_5 equal sect1.pos4
+				sect1.pos4 equal 0
+			end
+			if ( rand_51 equal 5) do 
+				del_5 equal sect1.pos5
+				sect1.pos5 equal 0
+			end
+			if ( rand_51 equal 6) do  
+				del_5 equal sect1.pos6
+				sect1.pos6 equal  0
+			end
+		end
+		if ( rand_5 equal 2) do 
+			if ( rand_51 equal 1) do 
+				del_5 equal sect2.pos1
+				sect2.pos1 equal 0 
+			end
+			if ( rand_51 equal 2) do 
+				del_5 equal sect2.pos2
+				sect2.pos2 equal 0 
+			end
+			if ( rand_51 equal 3) do 
+				del_5 equal sect2.pos3
+				sect2.pos3 equal  0
+			end
+			if ( rand_51 equal 4) do 
+				del_5 equal sect2.pos4
+				sect2.pos3 equal 0
+			end
+			if ( rand_51 equal 5) do 
+				del_5 equal sect2.pos5
+				sect2.pos5 equal 0
+			end
+			if ( rand_51 equal 6)do 
+				del_5 equal sect2.pos6
+				sect2.pos6 equal 0
+			end
+		end
+		if (rand_5 equal 3) do 
+			if ( rand_51 equal 1)do 
+				del_5 equal sect3.pos1
+				sect3.pos1 equal 0 
+			end
+			if ( rand_51 equal 2)do 
+				del_5 equal sect3.pos2
+				sect3.pos2 equal 0 
+			end
+			if ( rand_51 equal 3) do 
+				del_5 equal sect3.pos3
+				sect3.pos3 equal 0
+			end
+			if ( rand_51 equal 4) do 
+				del_5 equal sect3.pos4 
+				sect3.pos4  equal 0
+			end
+			if ( rand_51 equal 5)do 
+				del_5 equal sect3.pos5
+				sect3.pos5 equal 0
+			end
+			if ( rand_51 equal 6) do 
+				del_5 equal sect3.pos6 
+				sect3.pos6  equal 0
+			end
+		end	
+		if (rand_5 equal 4) do 
+			if ( rand_51 equal 1)do 
+				del_5 equal sect4.pos1
+				sect4.pos1 equal 0 
+			end
+			if ( rand_51 equal 2)do 
+				del_5 equal sect4.pos2
+				sect4.pos2 equal 0 
+			end
+			if ( rand_51 equal 3) do 
+				del_5 equal sect4.pos3
+				sect4.pos3 equal 0
+			end
+			if ( rand_51 equal 4) do 
+				del_5 equal sect4.pos4 
+				sect4.pos4  equal 0
+			end
+			if ( rand_51 equal 5)do 
+				del_5 equal sect4.pos5
+				sect4.pos5 equal 0
+			end
+			if ( rand_51 equal 6) do 
+				del_5 equal sect4.pos6 
+				sect4.pos6  equal 0
+			end
+		end
+		if (rand_5 equal 5) do 
+			if ( rand_51 equal 1)do 
+				del_5 equal sect5.pos1
+				sect5.pos1 equal 0 
+			end
+			if ( rand_51 equal 2)do 
+				del_5 equal sect5.pos2
+				sect5.pos2 equal 0 
+			end
+			if ( rand_51 equal 3) do 
+				del_5 equal sect5.pos3
+				sect5.pos3 equal 0
+			end
+			if ( rand_51 equal 4) do 
+				del_5 equal sect5.pos4 
+				sect5.pos4  equal 0
+			end
+			if ( rand_51 equal 5)do 
+				del_5 equal sect5.pos5
+				sect5.pos5 equal 0
+			end
+			if ( rand_51 equal 6) do 
+				del_5 equal sect5.pos6 
+				sect5.pos6  equal 0
+			end
+		end
+		if (rand_5 equal 6) do 
+			if ( rand_51 equal 1)do 
+				del_5 equal sect6.pos1
+				sect6.pos1 equal 0 
+			end
+			if ( rand_51 equal 2)do 
+				del_5 equal sect6.pos2
+				sect6.pos2 equal 0 
+			end
+			if ( rand_51 equal 3) do 
+				del_5 equal sect6.pos3
+				sect6.pos3 equal 0
+			end
+			if ( rand_51 equal 4) do 
+				del_5 equal sect6.pos4 
+				sect6.pos4  equal 0
+			end
+			if ( rand_51 equal 5)do 
+				del_5 equal sect6.pos5
+				sect6.pos5 equal 0
+			end
+			if ( rand_51 equal 6) do 
+				del_5 equal sect6.pos6 
+				sect6.pos6  equal 0
+			end
+		end
+
+		if ( rand_6 equal 1)do 
+			if ( rand_61 equal 1)do 
+				del_6 equal sect1.pos1
+				sect1.pos1 equal 0  
+			end
+			if ( rand_61 equal 2) do 
+				del_6 equal sect1.pos2
+				sect1.pos2 equal 0  
+			end
+			if ( rand_61 equal 3) do 
+				del_6 equal sect1.pos3
+				sect1.pos3 equal 0
+			end
+			if ( rand_61 equal 4) do 
+				del_6 equal sect1.pos4
+				sect1.pos4 equal 0
+			end
+			if ( rand_61 equal 5) do 
+				del_6 equal sect1.pos5
+				sect1.pos5 equal 0
+			end
+			if ( rand_61 equal 6) do  
+				del_6 equal sect1.pos6
+				sect1.pos6 equal  0
+			end
+		end
+		if ( rand_6 equal 2) do 
+			if ( rand_61 equal 1) do 
+				del_6 equal sect2.pos1
+				sect2.pos1 equal 0 
+			end
+			if ( rand_61 equal 2) do 
+				del_6 equal sect2.pos2
+				sect2.pos2 equal 0 
+			end
+			if ( rand_61 equal 3) do 
+				del_6 equal sect2.pos3
+				sect2.pos3 equal  0
+			end
+			if ( rand_61 equal 4) do 
+				del_6 equal sect2.pos4
+				sect2.pos3 equal 0
+			end
+			if ( rand_61 equal 5) do 
+				del_6 equal sect2.pos5
+				sect2.pos5 equal 0
+			end
+			if ( rand_61 equal 6)do 
+				del_6 equal sect2.pos6
+				sect2.pos6 equal 0
+			end
+		end
+		if (rand_6 equal 3) do 
+			if ( rand_61 equal 1)do 
+				del_6 equal sect3.pos1
+				sect3.pos1 equal 0 
+			end
+			if ( rand_61 equal 2)do 
+				del_6 equal sect3.pos2
+				sect3.pos2 equal 0 
+			end
+			if ( rand_61 equal 3) do 
+				del_6 equal sect3.pos3
+				sect3.pos3 equal 0
+			end
+			if ( rand_61 equal 4) do 
+				del_6 equal sect3.pos4 
+				sect3.pos4  equal 0
+			end
+			if ( rand_61 equal 5)do 
+				del_6 equal sect3.pos5
+				sect3.pos5 equal 0
+			end
+			if ( rand_61 equal 6) do 
+				del_6 equal sect3.pos6 
+				sect3.pos6  equal 0
+			end
+		end	
+		if (rand_6 equal 4) do 
+			if ( rand_61 equal 1)do 
+				del_6 equal sect4.pos1
+				sect4.pos1 equal 0 
+			end
+			if ( rand_61 equal 2)do 
+				del_6 equal sect4.pos2
+				sect4.pos2 equal 0 
+			end
+			if ( rand_61 equal 3) do 
+				del_6 equal sect4.pos3
+				sect4.pos3 equal 0
+			end
+			if ( rand_61 equal 4) do 
+				del_6 equal sect4.pos4 
+				sect4.pos4  equal 0
+			end
+			if ( rand_61 equal 5)do 
+				del_6 equal sect4.pos5
+				sect4.pos5 equal 0
+			end
+			if ( rand_61 equal 6) do 
+				del_6 equal sect4.pos6 
+				sect4.pos6  equal 0
+			end
+		end
+		if (rand_6 equal 5) do 
+			if ( rand_61 equal 1)do 
+				del_6 equal sect5.pos1
+				sect5.pos1 equal 0 
+			end
+			if ( rand_61 equal 2)do 
+				del_6 equal sect5.pos2
+				sect5.pos2 equal 0 
+			end
+			if ( rand_61 equal 3) do 
+				del_6 equal sect5.pos3
+				sect5.pos3 equal 0
+			end
+			if ( rand_61 equal 4) do 
+				del_6 equal sect5.pos4 
+				sect5.pos4  equal 0
+			end
+			if ( rand_61 equal 5)do 
+				del_6 equal sect5.pos5
+				sect5.pos5 equal 0
+			end
+		 ( rand_61 equal 6) do 
+				del_6 equal sect5.pos6 
+				sect5.pos6  equal 0
+			end
+		end
+		if (rand_6 equal 6) do 
+			if ( rand_61 equal 1)do 
+				del_6 equal sect6.pos1
+				sect6.pos1 equal 0 
+			end
+			if ( rand_61 equal 2)do 
+				del_6 equal sect6.pos2
+				sect6.pos2 equal 0 
+			end
+			if ( rand_61 equal 3) do 
+				del_6 equal sect6.pos3
+				sect6.pos3 equal 0
+			end
+			if ( rand_61 equal 4) do 
+				del_6 equal sect6.pos4 
+				sect6.pos4  equal 0
+			end
+			if ( rand_61 equal 5)do 
+				del_6 equal sect6.pos5
+				sect6.pos5 equal 0
+			end
+			if ( rand_61 equal 6) do 
+				del_6 equal sect6.pos6 
+				sect6.pos6  equal 0
+			end
+		end
+
+		if ( rand_7 equal 1)do 
+			if ( rand_71 equal 1)do 
+				del_7 equal sect1.pos1
+				sect1.pos1 equal 0  
+			end
+			if ( rand_71 equal 2) do 
+				del_7 equal sect1.pos2
+				sect1.pos2 equal 0  
+			end
+			if ( rand_71 equal 3) do 
+				del_7 equal sect1.pos3
+				sect1.pos3 equal 0
+			end
+			if ( rand_71 equal 4) do 
+				del_7 equal sect1.pos4
+				sect1.pos4 equal 0
+			end
+			if ( rand_71 equal 5) do 
+				del_7 equal sect1.pos5
+				sect1.pos5 equal 0
+			end
+			if ( rand_71 equal 6) do  
+				del_7 equal sect1.pos6
+				sect1.pos6 equal  0
+			end
+		end
+		if ( rand_7 equal 2) do 
+			if ( rand_71 equal 1) do 
+				del_7 equal sect2.pos1
+				sect2.pos1 equal 0 
+			end
+			if ( rand_71 equal 2) do 
+				del_7 equal sect2.pos2
+				sect2.pos2 equal 0 
+			end
+			if ( rand_71 equal 3) do 
+				del_7 equal sect2.pos3
+				sect2.pos3 equal  0
+			end
+			if ( rand_71 equal 4) do 
+				del_7 equal sect2.pos4
+				sect2.pos3 equal 0
+			end
+			if ( rand_71 equal 5) do 
+				del_7 equal sect2.pos5
+				sect2.pos5 equal 0
+			end
+			if ( rand_71 equal 6)do 
+				del_7 equal sect2.pos6
+				sect2.pos6 equal 0
+			end
+		end
+		if (rand_7 equal 3) do 
+			if ( rand_71 equal 1)do 
+				del_7 equal sect3.pos1
+				sect3.pos1 equal 0 
+			end
+			if ( rand_71 equal 2)do 
+				del_7 equal sect3.pos2
+				sect3.pos2 equal 0 
+			end
+			if ( rand_71 equal 3) do 
+				del_7 equal sect3.pos3
+				sect3.pos3 equal 0
+			end
+			if ( rand_71 equal 4) do 
+				del_7 equal sect3.pos4 
+				sect3.pos4  equal 0
+			end
+			if ( rand_71 equal 5)do 
+				del_7 equal sect3.pos5
+				sect3.pos5 equal 0
+			end
+			if ( rand_71 equal 6) do 
+				del_7 equal sect3.pos6 
+				sect3.pos6  equal 0
+			end
+		end	
+		if (rand_7 equal 4) do 
+			if ( rand_71 equal 1)do 
+				del_7 equal sect4.pos1
+				sect4.pos1 equal 0 
+			end
+			if ( rand_71 equal 2)do 
+				del_7 equal sect4.pos2
+				sect4.pos2 equal 0 
+			end
+			if ( rand_71 equal 3) do 
+				del_7 equal sect4.pos3
+				sect4.pos3 equal 0
+			end
+			if ( rand_71 equal 4) do 
+				del_7 equal sect4.pos4 
+				sect4.pos4  equal 0
+			end
+			if ( rand_71 equal 5)do 
+				del_7 equal sect4.pos5
+				sect4.pos5 equal 0
+			end
+			if ( rand_71 equal 6) do 
+				del_7 equal sect4.pos6 
+				sect4.pos6  equal 0
+			end
+		end
+		if (rand_7 equal 5) do 
+			if ( rand_71 equal 1)do 
+				del_7 equal sect5.pos1
+				sect5.pos1 equal 0 
+			end
+			if ( rand_71 equal 2)do 
+				del_7 equal sect5.pos2
+				sect5.pos2 equal 0 
+			end
+			if ( rand_71 equal 3) do 
+				del_7 equal sect5.pos3
+				sect5.pos3 equal 0
+			end
+			if ( rand_71 equal 4) do 
+				del_7 equal sect5.pos4 
+				sect5.pos4  equal 0
+			end
+			if ( rand_71 equal 5)do 
+				del_7 equal sect5.pos5
+				sect5.pos5 equal 0
+			end
+		 ( rand_71 equal 6) do 
+				del_7 equal sect5.pos6 
+				sect5.pos6  equal 0
+			end
+		end
+		if (rand_7 equal 6) do 
+			if ( rand_71 equal 1)do 
+				del_7 equal sect6.pos1
+				sect6.pos1 equal 0 
+			end
+			if ( rand_71 equal 2)do 
+				del_7 equal sect6.pos2
+				sect6.pos2 equal 0 
+			end
+			if ( rand_71 equal 3) do 
+				del_7 equal sect6.pos3
+				sect6.pos3 equal 0
+			end
+			if ( rand_71 equal 4) do 
+				del_7 equal sect6.pos4 
+				sect6.pos4  equal 0
+			end
+			if ( rand_71 equal 5)do 
+				del_7 equal sect6.pos5
+				sect6.pos5 equal 0
+			end
+			if ( rand_71 equal 6) do 
+				del_7 equal sect6.pos6 
+				sect6.pos6  equal 0
+			end
+		end
+
+		if ( rand_8 equal 1)do 
+			if ( rand_81 equal 1)do 
+				del_8 equal sect1.pos1
+				sect1.pos1 equal 0  
+			end
+			if ( rand_81 equal 2) do 
+				del_8 equal sect1.pos2
+				sect1.pos2 equal 0  
+			end
+			if ( rand_81 equal 3) do 
+				del_8 equal sect1.pos3
+				sect1.pos3 equal 0
+			end
+			if ( rand_81 equal 4) do 
+				del_8 equal sect1.pos4
+				sect1.pos4 equal 0
+			end
+			if ( rand_81 equal 5) do 
+				del_8 equal sect1.pos5
+				sect1.pos5 equal 0
+			end
+			if ( rand_81 equal 6) do  
+				del_8 equal sect1.pos6
+				sect1.pos6 equal  0
+			end
+		end
+		if ( rand_8 equal 2) do 
+			if ( rand_81 equal 1) do 
+				del_8 equal sect2.pos1
+				sect2.pos1 equal 0 
+			end
+			if ( rand_81 equal 2) do 
+				del_8 equal sect2.pos2
+				sect2.pos2 equal 0 
+			end
+			if ( rand_81 equal 3) do 
+				del_8 equal sect2.pos3
+				sect2.pos3 equal  0
+			end
+			if ( rand_81 equal 4) do 
+				del_8 equal sect2.pos4
+				sect2.pos3 equal 0
+			end
+			if ( rand_81 equal 5) do 
+				del_8 equal sect2.pos5
+				sect2.pos5 equal 0
+			end
+			if ( rand_81 equal 6)do 
+				del_8 equal sect2.pos6
+				sect2.pos6 equal 0
+			end
+		end
+		if (rand_8 equal 3) do 
+			if ( rand_81 equal 1)do 
+				del_8 equal sect3.pos1
+				sect3.pos1 equal 0 
+			end
+			if ( rand_81 equal 2)do 
+				del_8 equal sect3.pos2
+				sect3.pos2 equal 0 
+			end
+			if ( rand_81 equal 3) do 
+				del_8 equal sect3.pos3
+				sect3.pos3 equal 0
+			end
+			if ( rand_81 equal 4) do 
+				del_8 equal sect3.pos4 
+				sect3.pos4  equal 0
+			end
+			if ( rand_81 equal 5)do 
+				del_8 equal sect3.pos5
+				sect3.pos5 equal 0
+			end
+			if ( rand_81 equal 6) do 
+				del_8 equal sect3.pos6 
+				sect3.pos6  equal 0
+			end
+		end	
+		if (rand_8 equal 4) do 
+			if ( rand_81 equal 1)do 
+				del_8 equal sect4.pos1
+				sect4.pos1 equal 0 
+			end
+			if ( rand_81 equal 2)do 
+				del_8 equal sect4.pos2
+				sect4.pos2 equal 0 
+			end
+			if ( rand_81 equal 3) do 
+				del_8 equal sect4.pos3
+				sect4.pos3 equal 0
+			end
+			if ( rand_81 equal 4) do 
+				del_8 equal sect4.pos4 
+				sect4.pos4  equal 0
+			end
+			if ( rand_81 equal 5)do 
+				del_8 equal sect4.pos5
+				sect4.pos5 equal 0
+			end
+			if ( rand_81 equal 6) do 
+				del_8 equal sect4.pos6 
+				sect4.pos6  equal 0
+			end
+		end
+		if (rand_8 equal 5) do 
+			if ( rand_81 equal 1)do 
+				del_8 equal sect5.pos1
+				sect5.pos1 equal 0 
+			end
+			if ( rand_81 equal 2)do 
+				del_8 equal sect5.pos2
+				sect5.pos2 equal 0 
+			end
+			if ( rand_81 equal 3) do 
+				del_8 equal sect5.pos3
+				sect5.pos3 equal 0
+			end
+			if ( rand_81 equal 4) do 
+				del_8 equal sect5.pos4 
+				sect5.pos4  equal 0
+			end
+			if ( rand_81 equal 5)do 
+				del_8 equal sect5.pos5
+				sect5.pos5 equal 0
+			end
+		 ( rand_81 equal 6) do 
+				del_8 equal sect5.pos6 
+				sect5.pos6  equal 0
+			end
+		end
+		if (rand_8 equal 6) do 
+			if ( rand_81 equal 1)do 
+				del_8 equal sect6.pos1
+				sect6.pos1 equal 0 
+			end
+			if ( rand_81 equal 2)do 
+				del_8 equal sect6.pos2
+				sect6.pos2 equal 0 
+			end
+			if ( rand_81 equal 3) do 
+				del_8 equal sect6.pos3
+				sect6.pos3 equal 0
+			end
+			if ( rand_81 equal 4) do 
+				del_8 equal sect6.pos4 
+				sect6.pos4  equal 0
+			end
+			if ( rand_81 equal 5)do 
+				del_8 equal sect6.pos5
+				sect6.pos5 equal 0
+			end
+			if ( rand_81 equal 6) do 
+				del_8 equal sect6.pos6 
+				sect6.pos6  equal 0
+			end
+		end
+
+		if ( rand_9 equal 1)do 
+			if ( rand_91 equal 1)do 
+				del_ equal sect1.pos1
+				sect1.pos1 equal 0  
+			end
+			if ( rand_91 equal 2) do 
+				del_ equal sect1.pos2
+				sect1.pos2 equal 0  
+			end
+			if ( rand_91 equal 3) do 
+				del_ equal sect1.pos3
+				sect1.pos3 equal 0
+			end
+			if ( rand_91 equal 4) do 
+				del_ equal sect1.pos4
+				sect1.pos4 equal 0
+			end
+			if ( rand_91 equal 5) do 
+				del_ equal sect1.pos5
+				sect1.pos5 equal 0
+			end
+			if ( rand_91 equal 6) do  
+				del_ equal sect1.pos6
+				sect1.pos6 equal  0
+			end
+		end
+		if ( rand_9 equal 2) do 
+			if ( rand_91 equal 1) do 
+				del_ equal sect2.pos1
+				sect2.pos1 equal 0 
+			end
+			if ( rand_91 equal 2) do 
+				del_ equal sect2.pos2
+				sect2.pos2 equal 0 
+			end
+			if ( rand_91 equal 3) do 
+				del_ equal sect2.pos3
+				sect2.pos3 equal  0
+			end
+			if ( rand_91 equal 4) do 
+				del_ equal sect2.pos4
+				sect2.pos3 equal 0
+			end
+			if ( rand_91 equal 5) do 
+				del_ equal sect2.pos5
+				sect2.pos5 equal 0
+			end
+			if ( rand_91 equal 6)do 
+				del_ equal sect2.pos6
+				sect2.pos6 equal 0
+			end
+		end
+		if (rand_9 equal 3) do 
+			if ( rand_91 equal 1)do 
+				del_ equal sect3.pos1
+				sect3.pos1 equal 0 
+			end
+			if ( rand_91 equal 2)do 
+				del_ equal sect3.pos2
+				sect3.pos2 equal 0 
+			end
+			if ( rand_91 equal 3) do 
+				del_ equal sect3.pos3
+				sect3.pos3 equal 0
+			end
+			if ( rand_91 equal 4) do 
+				del_ equal sect3.pos4 
+				sect3.pos4  equal 0
+			end
+			if ( rand_91 equal 5)do 
+				del_ equal sect3.pos5
+				sect3.pos5 equal 0
+			end
+			if ( rand_91 equal 6) do 
+				del_ equal sect3.pos6 
+				sect3.pos6  equal 0
+			end
+		end	
+		if (rand_9 equal 4) do 
+			if ( rand_91 equal 1)do 
+				del_ equal sect4.pos1
+				sect4.pos1 equal 0 
+			end
+			if ( rand_91 equal 2)do 
+				del_ equal sect4.pos2
+				sect4.pos2 equal 0 
+			end
+			if ( rand_91 equal 3) do 
+				del_ equal sect4.pos3
+				sect4.pos3 equal 0
+			end
+			if ( rand_91 equal 4) do 
+				del_ equal sect4.pos4 
+				sect4.pos4  equal 0
+			end
+			if ( rand_91 equal 5)do 
+				del_ equal sect4.pos5
+				sect4.pos5 equal 0
+			end
+			if ( rand_91 equal 6) do 
+				del_ equal sect4.pos6 
+				sect4.pos6  equal 0
+			end
+		end
+		if (rand_9 equal 5) do 
+			if ( rand_91 equal 1)do 
+				del_ equal sect5.pos1
+				sect5.pos1 equal 0 
+			end
+			if ( rand_91 equal 2)do 
+				del_ equal sect5.pos2
+				sect5.pos2 equal 0 
+			end
+			if ( rand_91 equal 3) do 
+				del_ equal sect5.pos3
+				sect5.pos3 equal 0
+			end
+			if ( rand_91 equal 4) do 
+				del_ equal sect5.pos4 
+				sect5.pos4  equal 0
+			end
+			if ( rand_91 equal 5)do 
+				del_ equal sect5.pos5
+				sect5.pos5 equal 0
+			end
+		 ( rand_91 equal 6) do 
+				del_ equal sect5.pos6 
+				sect5.pos6  equal 0
+			end
+		end
+		if (rand_9 equal 6) do 
+			if ( rand_91 equal 1)do 
+				del_ equal sect6.pos1
+				sect6.pos1 equal 0 
+			end
+			if ( rand_91 equal 2)do 
+				del_ equal sect6.pos2
+				sect6.pos2 equal 0 
+			end
+			if ( rand_91 equal 3) do 
+				del_ equal sect6.pos3
+				sect6.pos3 equal 0
+			end
+			if ( rand_91 equal 4) do 
+				del_ equal sect6.pos4 
+				sect6.pos4  equal 0
+			end
+			if ( rand_91 equal 5)do 
+				del_ equal sect6.pos5
+				sect6.pos5 equal 0
+			end
+			if ( rand_91 equal 6) do 
+				del_ equal sect6.pos6 
+				sect6.pos6  equal 0
+			end
+		end
+
+		if ( rand_10 equal 1)do 
+			if ( rand_101 equal 1)do 
+				del_ equal sect1.pos1
+				sect1.pos1 equal 0  
+			end
+			if ( rand_101 equal 2) do 
+				del_ equal sect1.pos2
+				sect1.pos2 equal 0  
+			end
+			if ( rand_101 equal 3) do 
+				del_ equal sect1.pos3
+				sect1.pos3 equal 0
+			end
+			if ( rand_101 equal 4) do 
+				del_ equal sect1.pos4
+				sect1.pos4 equal 0
+			end
+			if ( rand_101 equal 5) do 
+				del_ equal sect1.pos5
+				sect1.pos5 equal 0
+			end
+			if ( rand_101 equal 6) do  
+				del_ equal sect1.pos6
+				sect1.pos6 equal  0
+			end
+		end		
+		if ( rand_10 equal 2) do 
+			if ( rand_101 equal 1) do 
+				del_ equal sect2.pos1
+				sect2.pos1 equal 0 
+			end
+			if ( rand_101 equal 2) do 
+				del_ equal sect2.pos2
+				sect2.pos2 equal 0 
+			end
+			if ( rand_101 equal 3) do 
+				del_ equal sect2.pos3
+				sect2.pos3 equal  0
+			end
+			if ( rand_101 equal 4) do 
+				del_ equal sect2.pos4
+				sect2.pos3 equal 0
+			end
+			if ( rand_101 equal 5) do 
+				del_ equal sect2.pos5
+				sect2.pos5 equal 0
+			end
+			if ( rand_101 equal 6)do 
+				del_ equal sect2.pos6
+				sect2.pos6 equal 0
+			end
+		end
+		if (rand_10 equal 3) do 
+			if ( rand_101 equal 1)do 
+				del_ equal sect3.pos1
+				sect3.pos1 equal 0 
+			end
+			if ( rand_101 equal 2)do 
+				del_ equal sect3.pos2
+				sect3.pos2 equal 0 
+			end
+			if ( rand_101 equal 3) do 
+				del_ equal sect3.pos3
+				sect3.pos3 equal 0
+			end
+			if ( rand_101 equal 4) do 
+				del_ equal sect3.pos4 
+				sect3.pos4  equal 0
+			end
+			if ( rand_101 equal 5)do 
+				del_ equal sect3.pos5
+				sect3.pos5 equal 0
+			end
+			if ( rand_101 equal 6) do 
+				del_ equal sect3.pos6 
+				sect3.pos6  equal 0
+			end
+		end	
+		if (rand_10 equal 4) do 
+			if ( rand_101 equal 1)do 
+				del_ equal sect4.pos1
+				sect4.pos1 equal 0 
+			end
+			if ( rand_101 equal 2)do 
+				del_ equal sect4.pos2
+				sect4.pos2 equal 0 
+			end
+			if ( rand_101 equal 3) do 
+				del_ equal sect4.pos3
+				sect4.pos3 equal 0
+			end
+			if ( rand_101 equal 4) do 
+				del_ equal sect4.pos4 
+				sect4.pos4  equal 0
+			end
+			if ( rand_101 equal 5)do 
+				del_ equal sect4.pos5
+				sect4.pos5 equal 0
+			end
+			if ( rand_101 equal 6) do 
+				del_ equal sect4.pos6 
+				sect4.pos6  equal 0
+			end
+		end
+		if (rand_10 equal 5) do 
+			if ( rand_101 equal 1)do 
+				del_ equal sect5.pos1
+				sect5.pos1 equal 0 
+			end
+			if ( rand_101 equal 2)do 
+				del_ equal sect5.pos2
+				sect5.pos2 equal 0 
+			end
+			if ( rand_101 equal 3) do 
+				del_ equal sect5.pos3
+				sect5.pos3 equal 0
+			end
+			if ( rand_101 equal 4) do 
+				del_ equal sect5.pos4 
+				sect5.pos4  equal 0
+			end
+			if ( rand_101 equal 5)do 
+				del_ equal sect5.pos5
+				sect5.pos5 equal 0
+			end
+		 ( rand_101 equal 6) do 
+				del_ equal sect5.pos6 
+				sect5.pos6  equal 0
+			end
+		end
+		if (rand_10 equal 6) do 
+			if ( rand_101 equal 1)do 
+				del_ equal sect6.pos1
+				sect6.pos1 equal 0 
+			end
+			if ( rand_101 equal 2)do 
+				del_ equal sect6.pos2
+				sect6.pos2 equal 0 
+			end
+			if ( rand_101 equal 3) do 
+				del_ equal sect6.pos3
+				sect6.pos3 equal 0
+			end
+			if ( rand_101 equal 4) do 
+				del_ equal sect6.pos4 
+				sect6.pos4  equal 0
+			end
+			if ( rand_101 equal 5)do 
+				del_ equal sect6.pos5
+				sect6.pos5 equal 0
+			end
+			if ( rand_101 equal 6) do 
+				del_ equal sect6.pos6 
+				sect6.pos6  equal 0
+			end
+		end
+
+		if ( rand_111 equal 1)do 
+			if ( rand_11_1 equal 1)do 
+				del_11 equal sect1.pos1
+				sect1.pos1 equal 0  
+			end
+			if ( rand_111 equal 2) do 
+				del_11 equal sect1.pos2
+				sect1.pos2 equal 0  
+			end
+			if ( rand_11_1 equal 3) do 
+				del_11 equal sect1.pos3
+				sect1.pos3 equal 0
+			end
+			if ( rand_11_1 equal 4) do 
+				del_11 equal sect1.pos4
+				sect1.pos4 equal 0
+			end
+			if ( rand_11_1 equal 5) do 
+				del_11 equal sect1.pos5
+				sect1.pos5 equal 0
+			end
+			if ( rand_11_1 equal 6) do  
+				del_11 equal sect1.pos6
+				sect1.pos6 equal  0
+			end
+		end
+		if ( rand_111 equal 2) do 
+			if ( rand_11_1 equal 1) do 
+				del_11 equal sect2.pos1
+				sect2.pos1 equal 0 
+			end
+			if ( rand_11_1 equal 2) do 
+				del_11 equal sect2.pos2
+				sect2.pos2 equal 0 
+			end
+			if ( rand_11_1 equal 3) do 
+				del_11 equal sect2.pos3
+				sect2.pos3 equal  0
+			end
+			if ( rand_11_1 equal 4) do 
+				del_11 equal sect2.pos4
+				sect2.pos3 equal 0
+			end
+			if ( rand_11_1 equal 5) do 
+				del_11 equal sect2.pos5
+				sect2.pos5 equal 0
+			end
+			if ( rand_11_1 equal 6)do 
+				del_11 equal sect2.pos6
+				sect2.pos6 equal 0
+			end
+		end
+		if (rand_111 equal 3) do 
+			if ( rand_11_1 equal 1)do 
+				del_11 equal sect3.pos1
+				sect3.pos1 equal 0 
+			end
+			if ( rand_11_1 equal 2)do 
+				del_11 equal sect3.pos2
+				sect3.pos2 equal 0 
+			end
+			if ( rand_11_1 equal 3) do 
+				del_11 equal sect3.pos3
+				sect3.pos3 equal 0
+			end
+			if ( rand_11_1 equal 4) do 
+				del_11 equal sect3.pos4 
+				sect3.pos4  equal 0
+			end
+			if ( rand_11_1 equal 5)do 
+				del_11 equal sect3.pos5
+				sect3.pos5 equal 0
+			end
+			if ( rand_11_1 equal 6) do 
+				del_11 equal sect3.pos6 
+				sect3.pos6  equal 0
+			end
+		end	
+		if (rand_111 equal 4) do 
+			if ( rand_11_1 equal 1)do 
+				del_11 equal sect4.pos1
+				sect4.pos1 equal 0 
+			end
+			if ( rand_11_1 equal 2)do 
+				del_11 equal sect4.pos2
+				sect4.pos2 equal 0 
+			end
+			if ( rand_11_1 equal 3) do 
+				del_11 equal sect4.pos3
+				sect4.pos3 equal 0
+			end
+			if ( rand_11_1 equal 4) do 
+				del_11 equal sect4.pos4 
+				sect4.pos4  equal 0
+			end
+			if ( rand_11_1 equal 5)do 
+				del_11 equal sect4.pos5
+				sect4.pos5 equal 0
+			end
+			if ( rand_11_1 equal 6) do 
+				del_11 equal sect4.pos6 
+				sect4.pos6  equal 0
+			end
+		end
+		if (rand_111 equal 5) do 
+			if ( rand_11 equal 1)do 
+				del_11 equal sect5.pos1
+				sect5.pos1 equal 0 
+			end
+			if ( rand_11 equal 2)do 
+				del_11 equal sect5.pos2
+				sect5.pos2 equal 0 
+			end
+			if ( rand_11 equal 3) do 
+				del_11 equal sect5.pos3
+				sect5.pos3 equal 0
+			end
+			if ( rand_11 equal 4) do 
+				del_11 equal sect5.pos4 
+				sect5.pos4  equal 0
+			end
+			if ( rand_11 equal 5)do 
+				del_11 equal sect5.pos5
+				sect5.pos5 equal 0
+			end
+			if ( rand_11 equal 6) do 
+				del_11 equal sect5.pos6 
+				sect5.pos6  equal 0
+			end
+		end
+		if (rand_111 equal 6) do 
+			if ( rand_11_1 equal 1)do 
+				del_11 equal sect6.pos1
+				sect6.pos1 equal 0 
+			end
+			if ( rand_11_1 equal 2)do 
+				del_11 equal sect6.pos2
+				sect6.pos2 equal 0 
+			end
+			if ( rand_11_1 equal 3) do 
+				del_11 equal sect6.pos3
+				sect6.pos3 equal 0
+			end
+			if ( rand_11_1 equal 4) do 
+				del_11 equal sect6.pos4 
+				sect6.pos4  equal 0
+			end
+			if ( rand_11_1 equal 5)do 
+				del_11 equal sect6.pos5
+				sect6.pos5 equal 0
+			end
+			if ( rand_11_1 equal 6) do 
+				del_11 equal sect6.pos6 
+				sect6.pos6  equal 0
+			end
+		end
+
+		if ( rand_121 equal 1)do 
+			if ( rand_12_1 equal 1)do 
+				del_12 equal sect1.pos1
+				sect1.pos1 equal 0  
+			end
+			if ( rand_12_1 equal 2) do 
+				del_12 equal sect1.pos2
+				sect1.pos2 equal 0  
+			end
+			if ( rand_12_1 equal 3) do 
+				del_12 equal sect1.pos3
+				sect1.pos3 equal 0
+			end
+			if ( rand_12_1 equal 4) do 
+				del_12 equal sect1.pos4
+				sect1.pos4 equal 0
+			end
+			if ( rand_12_1 equal 5) do 
+				del_12 equal sect1.pos5
+				sect1.pos5 equal 0
+			end
+			if ( rand_12_1 equal 6) do  
+				del_12 equal sect1.pos6
+				sect1.pos6 equal  0
+			end
+		end
+		if ( rand_121 equal 2) do 
+			if ( rand_12_1 equal 1) do 
+				del_12 equal sect2.pos1
+				sect2.pos1 equal 0 
+			end
+			if ( rand_12_1 equal 2) do 
+				del_12 equal sect2.pos2
+				sect2.pos2 equal 0 
+			end
+			if ( rand_12_1 equal 3) do 
+				del_12 equal sect2.pos3
+				sect2.pos3 equal  0
+			end
+			if ( rand_12_1 equal 4) do 
+				del_12 equal sect2.pos4
+				sect2.pos3 equal 0
+			end
+			if ( rand_12_1 equal 5) do 
+				del_12 equal sect2.pos5
+				sect2.pos5 equal 0
+			end
+			if ( rand_12_1 equal 6)do 
+				del_12 equal sect2.pos6
+				sect2.pos6 equal 0
+			end
+		end
+		if (rand_121 equal 3) do 
+			if ( rand_12_1 equal 1)do 
+				del_12 equal sect3.pos1
+				sect3.pos1 equal 0 
+			end
+			if ( rand_12_1 equal 2)do 
+				del_12 equal sect3.pos2
+				sect3.pos2 equal 0 
+			end
+			if ( rand_12_1 equal 3) do 
+				del_12 equal sect3.pos3
+				sect3.pos3 equal 0
+			end
+			if ( rand_12_1 equal 4) do 
+				del_12 equal sect3.pos4 
+				sect3.pos4  equal 0
+			end
+			if ( rand_12_1 equal 5)do 
+				del_12 equal sect3.pos5
+				sect3.pos5 equal 0
+			end
+			if ( rand_12_1 equal 6) do 
+				del_12 equal sect3.pos6 
+				sect3.pos6  equal 0
+			end
+		end	
+		if (rand_121 equal 4) do 
+			if ( rand_12_1 equal 1)do 
+				del_12 equal sect4.pos1
+				sect4.pos1 equal 0 
+			end
+			if ( rand_12_1 equal 2)do 
+				del_12 equal sect4.pos2
+				sect4.pos2 equal 0 
+			end
+			if ( rand_12_1 equal 3) do 
+				del_12 equal sect4.pos3
+				sect4.pos3 equal 0
+			end
+			if ( rand_12_1 equal 4) do 
+				del_12 equal sect4.pos4 
+				sect4.pos4  equal 0
+			end
+			if ( rand_12_1 equal 5)do 
+				del_12 equal sect4.pos5
+				sect4.pos5 equal 0
+			end
+			if ( rand_12_1 equal 6) do 
+				del_12 equal sect4.pos6 
+				sect4.pos6  equal 0
+			end
+		end
+		if (rand_121 equal 5) do 
+			if ( rand_12_1 equal 1)do 
+				del_12 equal sect5.pos1
+				sect5.pos1 equal 0 
+			end
+			if ( rand_12_1 equal 2)do 
+				del_12 equal sect5.pos2
+				sect5.pos2 equal 0 
+			end
+			if ( rand_12_1 equal 3) do 
+				del_12 equal sect5.pos3
+				sect5.pos3 equal 0
+			end
+			if ( rand_12_1 equal 4) do 
+				del_12 equal sect5.pos4 
+				sect5.pos4  equal 0
+			end
+			if ( rand_12_1 equal 5)do 
+				del_12 equal sect5.pos5
+				sect5.pos5 equal 0
+			end
+			if ( rand_12_1 equal 6) do 
+				del_12 equal sect5.pos6 
+				sect5.pos6  equal 0
+			end
+		end
+		if (rand_121 equal 6) do 
+			if ( rand_12_1 equal 1)do 
+				del_12 equal sect6.pos1
+				sect6.pos1 equal 0 
+			end
+			if ( rand_12_1 equal 2)do 
+				del_12 equal sect6.pos2
+				sect6.pos2 equal 0 
+			end
+			if ( rand_12_1 equal 3) do 
+				del_12 equal sect6.pos3
+				sect6.pos3 equal 0
+			end
+			if ( rand_12_1 equal 4) do 
+				del_12 equal sect6.pos4 
+				sect6.pos4  equal 0
+			end
+			if ( rand_12_1 equal 5)do 
+				del_12 equal sect6.pos5
+				sect6.pos5 equal 0
+			end
+			if ( rand_12_1 equal 6) do 
+				del_12 equal sect6.pos6 
+				sect6.pos6  equal 0
+			end
+		end
+
+		if ( rand_131 equal 1)do 
+			if ( rand_13_1 equal 1)do 
+				del_1 equal sect1.pos1
+				sect1.pos1 equal 0  
+			end
+			if ( rand_13_1 equal 2) do 
+				del_13 equal sect1.pos2
+				sect1.pos2 equal 0  
+			end
+			if ( rand_13_1 equal 3) do 
+				del_13 equal sect1.pos3
+				sect1.pos3 equal 0
+			end
+			if ( rand_13_1 equal 4) do 
+				del_13 equal sect1.pos4
+				sect1.pos4 equal 0
+			end
+			if ( rand_13_1 equal 5) do 
+				del_13 equal sect1.pos5
+				sect1.pos5 equal 0
+			end
+			if ( rand_13_1 equal 6) do  
+				del_13 equal sect1.pos6
+				sect1.pos6 equal  0
+			end
+		end
+		if ( rand_131 equal 2) do 
+			if ( rand_13_1 equal 1) do 
+				del_13 equal sect2.pos1
+				sect2.pos1 equal 0 
+			end
+			if ( rand_13_1 equal 2) do 
+				del_13 equal sect2.pos2
+				sect2.pos2 equal 0 
+			end
+			if ( rand_13_1 equal 3) do 
+				del_13 equal sect2.pos3
+				sect2.pos3 equal  0
+			end
+			if ( rand_13_1 equal 4) do 
+				del_13 equal sect2.pos4
+				sect2.pos3 equal 0
+			end
+			if ( rand_13_1 equal 5) do 
+				del_13 equal sect2.pos5
+				sect2.pos5 equal 0
+			end
+			if ( rand_13_1 equal 6)do 
+				del_13 equal sect2.pos6
+				sect2.pos6 equal 0
+			end
+		end
+		if (rand_131 equal 3) do 
+			if ( rand_3_11 equal 1)do 
+				del_13 equal sect3.pos1
+				sect3.pos1 equal 0 
+			end
+			if ( rand_3_11 equal 2)do 
+				del_31 equal sect3.pos2
+				sect3.pos2 equal 0 
+			end
+			if ( rand_3_11 equal 3) do 
+				del_31 equal sect3.pos3
+				sect3.pos3 equal 0
+			end
+			if ( rand_3_11 equal 4) do 
+				del_31 equal sect3.pos4 
+				sect3.pos4  equal 0
+			end
+			if ( rand_3_11 equal 5)do 
+				del_31 equal sect3.pos5
+				sect3.pos5 equal 0
+			end
+			if ( rand_3_11 equal 6) do 
+				del_31 equal sect3.pos6 
+				sect3.pos6  equal 0
+			end
+		end	
+		if (rand_131 equal 4) do 
+			if ( rand_13_1 equal 1)do 
+				del_13 equal sect4.pos1
+				sect4.pos1 equal 0 
+			end
+			if ( rand_13_1 equal 2)do 
+				del_13 equal sect4.pos2
+				sect4.pos2 equal 0 
+			end
+			if ( rand_13_1 equal 3) do 
+				del_13 equal sect4.pos3
+				sect4.pos3 equal 0
+			end
+			if ( rand_13_1 equal 4) do 
+				del_13 equal sect4.pos4 
+				sect4.pos4  equal 0
+			end
+			if ( rand_13_1 equal 5)do 
+				del_13 equal sect4.pos5
+				sect4.pos5 equal 0
+			end
+			if ( rand_13_1 equal 6) do 
+				del_13 equal sect4.pos6 
+				sect4.pos6  equal 0
+			end
+		end
+		if (rand_131 equal 5) do 
+			if ( rand_13_1 equal 1)do 
+				del_13 equal sect5.pos1
+				sect5.pos1 equal 0 
+			end
+			if ( rand_13_1 equal 2)do 
+				del_13 equal sect5.pos2
+				sect5.pos2 equal 0 
+			end
+			if ( rand_13_1 equal 3) do 
+				del_13 equal sect5.pos3
+				sect5.pos3 equal 0
+			end
+			if ( rand_13_1 equal 4) do 
+				del_13 equal sect5.pos4 
+				sect5.pos4  equal 0
+			end
+			if ( rand_13_1 equal 5)do 
+				del_13 equal sect5.pos5
+				sect5.pos5 equal 0
+			end
+			if ( rand_13_1 equal 6) do 
+				del_13 equal sect5.pos6 
+				sect5.pos6  equal 0
+			end
+		end
+		if (rand_131 equal 6) do 
+			if ( rand_13_1 equal 1)do 
+				del_13 equal sect6.pos1
+				sect6.pos1 equal 0 
+			end
+			if ( rand_13_1 equal 2)do 
+				del_13 equal sect6.pos2
+				sect6.pos2 equal 0 
+			end
+			if ( rand_13_1 equal 3) do 
+				del_13 equal sect6.pos3
+				sect6.pos3 equal 0
+			end
+			if ( rand_13_1 equal 4) do 
+				del_13 equal sect6.pos4 
+				sect6.pos4  equal 0
+			end
+			if ( rand_13_1 equal 5)do 
+				del_13 equal sect6.pos5
+				sect6.pos5 equal 0
+			end
+			if ( rand_13_1 equal 6) do 
+				del_13 equal sect6.pos6 
+				sect6.pos6  equal 0
+			end
+		end
+
+		if ( rand_141 equal 1)do 
+			if ( rand_14_1 equal 1)do 
+				del_14 equal sect1.pos1
+				sect1.pos1 equal 0  
+			end
+			if ( rand_14_1 equal 2) do 
+				del_14 equal sect1.pos2
+				sect1.pos2 equal 0  
+			end
+			if ( rand_14_1 equal 3) do 
+				del_14 equal sect1.pos3
+				sect1.pos3 equal 0
+			end
+			if ( rand_14_1 equal 4) do 
+				del_14 equal sect1.pos4
+				sect1.pos4 equal 0
+			end
+			if ( rand_14_1 equal 5) do 
+				del_14 equal sect1.pos5
+				sect1.pos5 equal 0
+			end
+			if ( rand_14_1 equal 6) do  
+				del_14 equal sect1.pos6
+				sect1.pos6 equal  0
+			end
+		end
+		if ( rand_141 equal 2) do 
+			if ( rand_14_1 equal 1) do 
+				del_14 equal sect2.pos1
+				sect2.pos1 equal 0 
+			end
+			if ( rand_14_1 equal 2) do 
+				del_14 equal sect2.pos2
+				sect2.pos2 equal 0 
+			end
+			if ( rand_14_1 equal 3) do 
+				del_14 equal sect2.pos3
+				sect2.pos3 equal  0
+			end
+			if ( rand_14_1 equal 4) do 
+				del_14 equal sect2.pos4
+				sect2.pos3 equal 0
+			end
+			if ( rand_14_1 equal 5) do 
+				del_14 equal sect2.pos5
+				sect2.pos5 equal 0
+			end
+			if ( rand_14_1 equal 6)do 
+				del_14 equal sect2.pos6
+				sect2.pos6 equal 0
+			end
+		end
+		if (rand_141 equal 3) do 
+			if ( rand_14_1 equal 1)do 
+				del_14 equal sect3.pos1
+				sect3.pos1 equal 0 
+			end
+			if ( rand_14_1 equal 2)do 
+				del_14 equal sect3.pos2
+				sect3.pos2 equal 0 
+			end
+			if ( rand_14_1 equal 3) do 
+				del_14 equal sect3.pos3
+				sect3.pos3 equal 0
+			end
+			if ( rand_14_1 equal 4) do 
+				del_14 equal sect3.pos4 
+				sect3.pos4  equal 0
+			end
+			if ( rand_14_1 equal 5)do 
+				del_14 equal sect3.pos5
+				sect3.pos5 equal 0
+			end
+			if ( rand_14_1 equal 6) do 
+				del_14 equal sect3.pos6 
+				sect3.pos6  equal 0
+			end
+		end	
+		if (rand_141 equal 4) do 
+			if ( rand_14_1 equal 1)do 
+				del_14 equal sect4.pos1
+				sect4.pos1 equal 0 
+			end
+			if ( rand_14_1 equal 2)do 
+				del_14 equal sect4.pos2
+				sect4.pos2 equal 0 
+			end
+			if ( rand_14_1 equal 3) do 
+				del_14 equal sect4.pos3
+				sect4.pos3 equal 0
+			end
+			if ( rand_14_1 equal 4) do 
+				del_14 equal sect4.pos4 
+				sect4.pos4  equal 0
+			end
+			if ( rand_14_1 equal 5)do 
+				del_14 equal sect4.pos5
+				sect4.pos5 equal 0
+			end
+			if ( rand_14_1 equal 6) do 
+				del_14 equal sect4.pos6 
+				sect4.pos6  equal 0
+			end
+		end
+		if (rand_141 equal 5) do 
+			if ( rand_14_1 equal 1)do 
+				del_14 equal sect5.pos1
+				sect5.pos1 equal 0 
+			end
+			if ( rand_14_1 equal 2)do 
+				del_14 equal sect5.pos2
+				sect5.pos2 equal 0 
+			end
+			if ( rand_14_1 equal 3) do 
+				del_14 equal sect5.pos3
+				sect5.pos3 equal 0
+			end
+			if ( rand_14_1 equal 4) do 
+				del_14 equal sect5.pos4 
+				sect5.pos4  equal 0
+			end
+			if ( rand_14_1 equal 5)do 
+				del_14 equal sect5.pos5
+				sect5.pos5 equal 0
+			end
+			if ( rand_14_1 equal 6) do 
+				del_14 equal sect5.pos6 
+				sect5.pos6  equal 0
+			end
+		end
+		if (rand_141 equal 6) do 
+			if ( rand_14_1 equal 1)do 
+				del_14 equal sect6.pos1
+				sect6.pos1 equal 0 
+			end
+			if ( rand_14_1 equal 2)do 
+				del_14 equal sect6.pos2
+				sect6.pos2 equal 0 
+			end
+			if ( rand_14_1 equal 3) do 
+				del_14 equal sect6.pos3
+				sect6.pos3 equal 0
+			end
+			if ( rand_14_1 equal 4) do 
+				del_14 equal sect6.pos4 
+				sect6.pos4  equal 0
+			end
+			if ( rand_14_1 equal 5)do 
+				del_14 equal sect6.pos5
+				sect6.pos5 equal 0
+			end
+			if ( rand_14_1 equal 6) do 
+				del_14 equal sect6.pos6 
+				sect6.pos6  equal 0
+			end
+		end
+
+		if ( rand_151 equal 1)do 
+			if ( rand_15_1 equal 1)do 
+				del_15 equal sect1.pos1
+				sect1.pos1 equal 0  
+			end
+			if ( rand_15_1 equal 2) do 
+				del_15 equal sect1.pos2
+				sect1.pos2 equal 0  
+			end
+			if ( rand_15_1 equal 3) do 
+				del_15 equal sect1.pos3
+				sect1.pos3 equal 0
+			end
+			if ( rand_15_1 equal 4) do 
+				del_15 equal sect1.pos4
+				sect1.pos4 equal 0
+			end
+			if ( rand_15_1 equal 5) do 
+				del_15 equal sect1.pos5
+				sect1.pos5 equal 0
+			end
+			if ( rand_15_1 equal 6) do  
+				del_15 equal sect1.pos6
+				sect1.pos6 equal  0
+			end
+		end
+		if ( rand_151 equal 2) do 
+			if ( rand_15_1 equal 1) do 
+				del_15 equal sect2.pos1
+				sect2.pos1 equal 0 
+			end
+			if ( rand_15_1 equal 2) do 
+				del_15 equal sect2.pos2
+				sect2.pos2 equal 0 
+			end
+			if ( rand_15_1 equal 3) do 
+				del_15 equal sect2.pos3
+				sect2.pos3 equal  0
+			end
+			if ( rand_15_1 equal 4) do 
+				del_15 equal sect2.pos4
+				sect2.pos3 equal 0
+			end
+			if ( rand_15_1 equal 5) do 
+				del_15 equal sect2.pos5
+				sect2.pos5 equal 0
+			end
+			if ( rand_15_1 equal 6)do 
+				del_15 equal sect2.pos6
+				sect2.pos6 equal 0
+			end
+		end
+		if (rand_151 equal 3) do 
+			if ( rand_15_1 equal 1)do 
+				del_15 equal sect3.pos1
+				sect3.pos1 equal 0 
+			end
+			if ( rand_15_1 equal 2)do 
+				del_15 equal sect3.pos2
+				sect3.pos2 equal 0 
+			end
+			if ( rand_15_1 equal 3) do 
+				del_15 equal sect3.pos3
+				sect3.pos3 equal 0
+			end
+			if ( rand_15_1 equal 4) do 
+				del_15 equal sect3.pos4 
+				sect3.pos4  equal 0
+			end
+			if ( rand_15_1 equal 5)do 
+				del_15 equal sect3.pos5
+				sect3.pos5 equal 0
+			end
+			if ( rand_15_1 equal 6) do 
+				del_15 equal sect3.pos6 
+				sect3.pos6  equal 0
+			end
+		end	
+		if (rand_151 equal 4) do 
+			if ( rand_15_1 equal 1)do 
+				del_15 equal sect4.pos1
+				sect4.pos1 equal 0 
+			end
+			if ( rand_15_1 equal 2)do 
+				del_15 equal sect4.pos2
+				sect4.pos2 equal 0 
+			end
+			if ( rand_15_1 equal 3) do 
+				del_15 equal sect4.pos3
+				sect4.pos3 equal 0
+			end
+			if ( rand_15_1 equal 4) do 
+				del_15 equal sect4.pos4 
+				sect4.pos4  equal 0
+			end
+			if ( rand_15_1 equal 5)do 
+				del_15 equal sect4.pos5
+				sect4.pos5 equal 0
+			end
+			if ( rand_15_1 equal 6) do 
+				del_15 equal sect4.pos6 
+				sect4.pos6  equal 0
+			end
+		end
+		if (rand_151 equal 5) do 
+			if ( rand_15_1 equal 1)do 
+				del_15 equal sect5.pos1
+				sect5.pos1 equal 0 
+			end
+			if ( rand_15_1 equal 2)do 
+				del_15 equal sect5.pos2
+				sect5.pos2 equal 0 
+			end
+			if ( rand_15_1 equal 3) do 
+				del_15 equal sect5.pos3
+				sect5.pos3 equal 0
+			end
+			if ( rand_15_1 equal 4) do 
+				del_15 equal sect5.pos4 
+				sect5.pos4  equal 0
+			end
+			if ( rand_15_1 equal 5)do 
+				del_15 equal sect5.pos5
+				sect5.pos5 equal 0
+			end
+			if ( rand_15_1 equal 6) do 
+				del_15 equal sect5.pos6 
+				sect5.pos6  equal 0
+			end
+		end
+		if (rand_151 equal 6) do 
+			if ( rand_15_1 equal 1)do 
+				del_15 equal sect6.pos1
+				sect6.pos1 equal 0 
+			end
+			if ( rand_15_1 equal 2)do 
+				del_15 equal sect6.pos2
+				sect6.pos2 equal 0 
+			end
+			if ( rand_15_1 equal 3) do 
+				del_15 equal sect6.pos3
+				sect6.pos3 equal 0
+			end
+			if ( rand_15_1 equal 4) do 
+				del_15 equal sect6.pos4 
+				sect6.pos4  equal 0
+			end
+			if ( rand_15_1 equal 5)do 
+				del_15 equal sect6.pos5
+				sect6.pos5 equal 0
+			end
+			if ( rand_15_1 equal 6) do 
+				del_15 equal sect6.pos6 
+				sect6.pos6  equal 0
+			end
+		end
+
+		if ( rand_161 equal 1)do 
+			if ( rand_16_1 equal 1)do 
+				del_16 equal sect1.pos1
+				sect1.pos1 equal 0  
+			end
+			if ( rand_16_1 equal 2) do 
+				del_16 equal sect1.pos2
+				sect1.pos2 equal 0  
+			end
+			if ( rand_16_1 equal 3) do 
+				del_16 equal sect1.pos3
+				sect1.pos3 equal 0
+			end
+			if ( rand_16_1 equal 4) do 
+				del_16 equal sect1.pos4
+				sect1.pos4 equal 0
+			end
+			if ( rand_16_1 equal 5) do 
+				del_16 equal sect1.pos5
+				sect1.pos5 equal 0
+			end
+			if ( rand_16_1 equal 6) do  
+				del_16 equal sect1.pos6
+				sect1.pos6 equal  0
+			end
+		end
+		if ( rand_161 equal 2) do 
+			if ( rand_16_1 equal 1) do 
+				del_16 equal sect2.pos1
+				sect2.pos1 equal 0 
+			end
+			if ( rand_16_1 equal 2) do 
+				del_16 equal sect2.pos2
+				sect2.pos2 equal 0 
+			end
+			if ( rand_16_1 equal 3) do 
+				del_16 equal sect2.pos3
+				sect2.pos3 equal  0
+			end
+			if ( rand_16_1 equal 4) do 
+				del_16 equal sect2.pos4
+				sect2.pos3 equal 0
+			end
+			if ( rand_16_1 equal 5) do 
+				del_16 equal sect2.pos5
+				sect2.pos5 equal 0
+			end
+			if ( rand_16_1 equal 6)do 
+				del_16 equal sect2.pos6
+				sect2.pos6 equal 0
+			end
+		end
+		if (rand_161 equal 3) do 
+			if ( rand_16_1 equal 1)do 
+				del_16 equal sect3.pos1
+				sect3.pos1 equal 0 
+			end
+			if ( rand_16_1 equal 2)do 
+				del_16 equal sect3.pos2
+				sect3.pos2 equal 0 
+			end
+			if ( rand_16_1 equal 3) do 
+				del_16 equal sect3.pos3
+				sect3.pos3 equal 0
+			end
+			if ( rand_16_1 equal 4) do 
+				del_16 equal sect3.pos4 
+				sect3.pos4  equal 0
+			end
+			if ( rand_16_1 equal 5)do 
+				del_16 equal sect3.pos5
+				sect3.pos5 equal 0
+			end
+			if ( rand_16_1 equal 6) do 
+				del_16 equal sect3.pos6 
+				sect3.pos6  equal 0
+			end
+		end	
+		if (rand_161 equal 4) do 
+			if ( rand_16_1 equal 1)do 
+				del_16 equal sect4.pos1
+				sect4.pos1 equal 0 
+			end
+			if ( rand_16_1 equal 2)do 
+				del_16 equal sect4.pos2
+				sect4.pos2 equal 0 
+			end
+			if ( rand_16_1 equal 3) do 
+				del_16 equal sect4.pos3
+				sect4.pos3 equal 0
+			end
+			if ( rand_16_1 equal 4) do 
+				del_16 equal sect4.pos4 
+				sect4.pos4  equal 0
+			end
+			if ( rand_16_1 equal 5)do 
+				del_16 equal sect4.pos5
+				sect4.pos5 equal 0
+			end
+			if ( rand_16_1 equal 6) do 
+				del_16 equal sect4.pos6 
+				sect4.pos6  equal 0
+			end
+		end
+		if (rand_161 equal 5) do 
+			if ( rand_16_1 equal 1)do 
+				del_16 equal sect5.pos1
+				sect5.pos1 equal 0 
+			end
+			if ( rand_16_1 equal 2)do 
+				del_16 equal sect5.pos2
+				sect5.pos2 equal 0 
+			end
+			if ( rand_16_1 equal 3) do 
+				del_16 equal sect5.pos3
+				sect5.pos3 equal 0
+			end
+			if ( rand_16_1 equal 4) do 
+				del_16 equal sect5.pos4 
+				sect5.pos4  equal 0
+			end
+			if ( rand_16_1 equal 5)do 
+				del_16 equal sect5.pos5
+				sect5.pos5 equal 0
+			end
+			if ( rand_16_1 equal 6) do 
+				del_16 equal sect5.pos6 
+				sect5.pos6  equal 0
+			end
+		end
+		if (rand_161 equal 6) do 
+			if ( rand_16_1 equal 1)do 
+				del_16 equal sect6.pos1
+				sect6.pos1 equal 0 
+			end
+			if ( rand_16_1 equal 2)do 
+				del_16 equal sect6.pos2
+				sect6.pos2 equal 0 
+			end
+			if ( rand_16_1 equal 3) do 
+				del_16 equal sect6.pos3
+				sect6.pos3 equal 0
+			end
+			if ( rand_16_1 equal 4) do 
+				del_16 equal sect6.pos4 
+				sect6.pos4  equal 0
+			end
+			if ( rand_16_1 equal 5)do 
+				del_16 equal sect6.pos5
+				sect6.pos5 equal 0
+			end
+			if ( rand_16_1 equal 6) do 
+				del_16 equal sect6.pos6 
+				sect6.pos6  equal 0
+			end
+		end	
+
+		if ( rand_171 equal 1)do 
+			if ( rand_17_1 equal 1)do 
+				del_17 equal sect1.pos1
+				sect1.pos1 equal 0  
+			end
+			if ( rand_17_1 equal 2) do 
+				del_17 equal sect1.pos2
+				sect1.pos2 equal 0  
+			end
+			if ( rand_17_1 equal 3) do 
+				del_17 equal sect1.pos3
+				sect1.pos3 equal 0
+			end
+			if ( rand_17_1 equal 4) do 
+				del_17 equal sect1.pos4
+				sect1.pos4 equal 0
+			end
+			if ( rand_17_1 equal 5) do 
+				del_17 equal sect1.pos5
+				sect1.pos5 equal 0
+			end
+			if ( rand_17_1 equal 6) do  
+				del_17 equal sect1.pos6
+				sect1.pos6 equal  0
+			end
+		end
+		if ( rand_171 equal 2) do 
+			if ( rand_17_1 equal 1) do 
+				del_17 equal sect2.pos1
+				sect2.pos1 equal 0 
+			end
+			if ( rand_17_1 equal 2) do 
+				del_17 equal sect2.pos2
+				sect2.pos2 equal 0 
+			end
+			if ( rand_17_1 equal 3) do 
+				del_17 equal sect2.pos3
+				sect2.pos3 equal  0
+			end
+			if ( rand_17_1 equal 4) do 
+				del_17 equal sect2.pos4
+				sect2.pos3 equal 0
+			end
+			if ( rand_17_1 equal 5) do 
+				del_17 equal sect2.pos5
+				sect2.pos5 equal 0
+			end
+			if ( rand_17_1 equal 6)do 
+				del_17 equal sect2.pos6
+				sect2.pos6 equal 0
+			end
+		end
+		if (rand_171 equal 3) do 
+			if ( rand_17_1 equal 1)do 
+				del_17 equal sect3.pos1
+				sect3.pos1 equal 0 
+			end
+			if ( rand_17_1 equal 2)do 
+				del_17 equal sect3.pos2
+				sect3.pos2 equal 0 
+			end
+			if ( rand_17_1 equal 3) do 
+				del_17 equal sect3.pos3
+				sect3.pos3 equal 0
+			end
+			if ( rand_17_1 equal 4) do 
+				del_17 equal sect3.pos4 
+				sect3.pos4  equal 0
+			end
+			if ( rand_17_1 equal 5)do 
+				del_17 equal sect3.pos5
+				sect3.pos5 equal 0
+			end
+			if ( rand_17_1 equal 6) do 
+				del_17 equal sect3.pos6 
+				sect3.pos6  equal 0
+			end
+		end	
+		if (rand_171 equal 4) do 
+			if ( rand_17_1 equal 1)do 
+				del_17 equal sect4.pos1
+				sect4.pos1 equal 0 
+			end
+			if ( rand_17_1 equal 2)do 
+				del_17 equal sect4.pos2
+				sect4.pos2 equal 0 
+			end
+			if ( rand_17_1 equal 3) do 
+				del_17 equal sect4.pos3
+				sect4.pos3 equal 0
+			end
+			if ( rand_17_1 equal 4) do 
+				del_17 equal sect4.pos4 
+				sect4.pos4  equal 0
+			end
+			if ( rand_17_1 equal 5)do 
+				del_17 equal sect4.pos5
+				sect4.pos5 equal 0
+			end
+			if ( rand_17_1 equal 6) do 
+				del_17 equal sect4.pos6 
+				sect4.pos6  equal 0
+			end
+		end
+		if (rand_171 equal 5) do 
+			if ( rand_17_1 equal 1)do 
+				del_17 equal sect5.pos1
+				sect5.pos1 equal 0 
+			end
+			if ( rand_17_1 equal 2)do 
+				del_17 equal sect5.pos2
+				sect5.pos2 equal 0 
+			end
+			if ( rand_17_1 equal 3) do 
+				del_17 equal sect5.pos3
+				sect5.pos3 equal 0
+			end
+			if ( rand_17_1 equal 4) do 
+				del_17 equal sect5.pos4 
+				sect5.pos4  equal 0
+			end
+			if ( rand_17_1 equal 5)do 
+				del_17 equal sect5.pos5
+				sect5.pos5 equal 0
+			end
+			if ( rand_17_1 equal 6) do 
+				del_17 equal sect5.pos6 
+				sect5.pos6  equal 0
+			end
+		end
+		if (rand_171 equal 6) do 
+			if ( rand_17_1 equal 1)do 
+				del_17 equal sect6.pos1
+				sect6.pos1 equal 0 
+			end
+			if ( rand_17_1 equal 2)do 
+				del_17 equal sect6.pos2
+				sect6.pos2 equal 0 
+			end
+			if ( rand_17_1 equal 3) do 
+				del_17 equal sect6.pos3
+				sect6.pos3 equal 0
+			end
+			if ( rand_17_1 equal 4) do 
+				del_17 equal sect6.pos4 
+				sect6.pos4  equal 0
+			end
+			if ( rand_17_1 equal 5)do 
+				del_17 equal sect6.pos5
+				sect6.pos5 equal 0
+			end
+			if ( rand_17_1 equal 6) do 
+				del_17 equal sect6.pos6 
+				sect6.pos6  equal 0
+			end
+		end	
+
+
+		if ( rand_181 equal 1)do 
+			if ( rand_18_1 equal 1)do 
+				del_18 equal sect1.pos1
+				sect1.pos1 equal 0  
+			end
+			if ( rand_18_1 equal 2) do 
+				del_18 equal sect1.pos2
+				sect1.pos2 equal 0  
+			end
+			if ( rand_18_1 equal 3) do 
+				del_18 equal sect1.pos3
+				sect1.pos3 equal 0
+			end
+			if ( rand_18_1 equal 4) do 
+				del_18 equal sect1.pos4
+				sect1.pos4 equal 0
+			end
+			if ( rand_18_1 equal 5) do 
+				del_18 equal sect1.pos5
+				sect1.pos5 equal 0
+			end
+			if ( rand_18_1 equal 6) do  
+				del_18 equal sect1.pos6
+				sect1.pos6 equal  0
+			end
+		end
+		if ( rand_181 equal 2) do 
+			if ( rand_18_1 equal 1) do 
+				del_18 equal sect2.pos1
+				sect2.pos1 equal 0 
+			end
+			if ( rand_18_1 equal 2) do 
+				del_18 equal sect2.pos2
+				sect2.pos2 equal 0 
+			end
+			if ( rand_18_1 equal 3) do 
+				del_18 equal sect2.pos3
+				sect2.pos3 equal  0
+			end
+			if ( rand_18_1 equal 4) do 
+				del_18 equal sect2.pos4
+				sect2.pos3 equal 0
+			end
+			if ( rand_18_1 equal 5) do 
+				del_18 equal sect2.pos5
+				sect2.pos5 equal 0
+			end
+			if ( rand_18_1 equal 6)do 
+				del_18 equal sect2.pos6
+				sect2.pos6 equal 0
+			end
+		end
+		if (rand_181 equal 3) do 
+			if ( rand_18_1 equal 1)do 
+				del_18 equal sect3.pos1
+				sect3.pos1 equal 0 
+			end
+			if ( rand_18_1 equal 2)do 
+				del_18 equal sect3.pos2
+				sect3.pos2 equal 0 
+			end
+			if ( rand_18_1 equal 3) do 
+				del_18 equal sect3.pos3
+				sect3.pos3 equal 0
+			end
+			if ( rand_18_1 equal 4) do 
+				del_18 equal sect3.pos4 
+				sect3.pos4  equal 0
+			end
+			if ( rand_18_1 equal 5)do 
+				del_18 equal sect3.pos5
+				sect3.pos5 equal 0
+			end
+			if ( rand_18_1 equal 6) do 
+				del_18 equal sect3.pos6 
+				sect3.pos6  equal 0
+			end
+		end	
+		if (rand_181 equal 4) do 
+			if ( rand_18_1 equal 1)do 
+				del_18 equal sect4.pos1
+				sect4.pos1 equal 0 
+			end
+			if ( rand_18_1 equal 2)do 
+				del_18 equal sect4.pos2
+				sect4.pos2 equal 0 
+			end
+			if ( rand_18_1 equal 3) do 
+				del_18 equal sect4.pos3
+				sect4.pos3 equal 0
+			end
+			if ( rand_18_1 equal 4) do 
+				del_18 equal sect4.pos4 
+				sect4.pos4  equal 0
+			end
+			if ( rand_18_1 equal 5)do 
+				del_18 equal sect4.pos5
+				sect4.pos5 equal 0
+			end
+			if ( rand_18_1 equal 6) do 
+				del_18 equal sect4.pos6 
+				sect4.pos6  equal 0
+			end
+		end
+		if (rand_181 equal 5) do 
+			if ( rand_18_1 equal 1)do 
+				del_18 equal sect5.pos1
+				sect5.pos1 equal 0 
+			end
+			if ( rand_18_1 equal 2)do 
+				del_18 equal sect5.pos2
+				sect5.pos2 equal 0 
+			end
+			if ( rand_18_1 equal 3) do 
+				del_18 equal sect5.pos3
+				sect5.pos3 equal 0
+			end
+			if ( rand_18_1 equal 4) do 
+				del_18 equal sect5.pos4 
+				sect5.pos4  equal 0
+			end
+			if ( rand_18_1 equal 5)do 
+				del_18 equal sect5.pos5
+				sect5.pos5 equal 0
+			end
+			if ( rand_18_1 equal 6) do 
+				del_18 equal sect5.pos6 
+				sect5.pos6  equal 0
+			end
+		end
+		if (rand_181 equal 6) do 
+			if ( rand_18_1 equal 1)do 
+				del_18 equal sect6.pos1
+				sect6.pos1 equal 0 
+			end
+			if ( rand_18_1 equal 2)do 
+				del_18 equal sect6.pos2
+				sect6.pos2 equal 0 
+			end
+			if ( rand_18_1 equal 3) do 
+				del_18 equal sect6.pos3
+				sect6.pos3 equal 0
+			end
+			if ( rand_18_1 equal 4) do 
+				del_18 equal sect6.pos4 
+				sect6.pos4  equal 0
+			end
+			if ( rand_18_1 equal 5)do 
+				del_18 equal sect6.pos5
+				sect6.pos5 equal 0
+			end
+			if ( rand_18_1 equal 6) do 
+				del_18 equal sect6.pos6 
+				sect6.pos6  equal 0
+			end
+		end	
+
+
+		if ( rand_191 equal 1)do 
+			if ( rand_19_1 equal 1)do 
+				del_19 equal sect1.pos1
+				sect1.pos1 equal 0  
+			end
+			if ( rand_19_1 equal 2) do 
+				del_19 equal sect1.pos2
+				sect1.pos2 equal 0  
+			end
+			if ( rand_19_1 equal 3) do 
+				del_19 equal sect1.pos3
+				sect1.pos3 equal 0
+			end
+			if ( rand_19_1 equal 4) do 
+				del_19 equal sect1.pos4
+				sect1.pos4 equal 0
+			end
+			if ( rand_19_1 equal 5) do 
+				del_19 equal sect1.pos5
+				sect1.pos5 equal 0
+			end
+			if ( rand_19_1 equal 6) do  
+				del_19 equal sect1.pos6
+				sect1.pos6 equal  0
+			end
+		end
+		if ( rand_191 equal 2) do 
+			if ( rand_19_1 equal 1) do 
+				del_19 equal sect2.pos1
+				sect2.pos1 equal 0 
+			end
+			if ( rand_19_1 equal 2) do 
+				del_19 equal sect2.pos2
+				sect2.pos2 equal 0 
+			end
+			if ( rand_19_1 equal 3) do 
+				del_19 equal sect2.pos3
+				sect2.pos3 equal  0
+			end
+			if ( rand_19_1 equal 4) do 
+				del_19 equal sect2.pos4
+				sect2.pos3 equal 0
+			end
+			if ( rand_19_1 equal 5) do 
+				del_19 equal sect2.pos5
+				sect2.pos5 equal 0
+			end
+			if ( rand_19_1 equal 6)do 
+				del_19 equal sect2.pos6
+				sect2.pos6 equal 0
+			end
+		end
+		if (rand_191 equal 3) do 
+			if ( rand_19_1 equal 1)do 
+				del_19 equal sect3.pos1
+				sect3.pos1 equal 0 
+			end
+			if ( rand_19_1 equal 2)do 
+				del_19 equal sect3.pos2
+				sect3.pos2 equal 0 
+			end
+			if ( rand_19_1 equal 3) do 
+				del_19 equal sect3.pos3
+				sect3.pos3 equal 0
+			end
+			if ( rand_19_1 equal 4) do 
+				del_19 equal sect3.pos4 
+				sect3.pos4  equal 0
+			end
+			if ( rand_19_1 equal 5)do 
+				del_19 equal sect3.pos5
+				sect3.pos5 equal 0
+			end
+			if ( rand_19_1 equal 6) do 
+				del_19 equal sect3.pos6 
+				sect3.pos6  equal 0
+			end
+		end	
+		if (rand_191 equal 4) do 
+			if ( rand_19_1 equal 1)do 
+				del_19 equal sect4.pos1
+				sect4.pos1 equal 0 
+			end
+			if ( rand_19_1 equal 2)do 
+				del_19 equal sect4.pos2
+				sect4.pos2 equal 0 
+			end
+			if ( rand_19_1 equal 3) do 
+				del_19 equal sect4.pos3
+				sect4.pos3 equal 0
+			end
+			if ( rand_19_1 equal 4) do 
+				del_19 equal sect4.pos4 
+				sect4.pos4  equal 0
+			end
+			if ( rand_19_1 equal 5)do 
+				del_19 equal sect4.pos5
+				sect4.pos5 equal 0
+			end
+			if ( rand_19_1 equal 6) do 
+				del_19 equal sect4.pos6 
+				sect4.pos6  equal 0
+			end
+		end
+		if (rand_191 equal 5) do 
+			if ( rand_19_1 equal 1)do 
+				del_19 equal sect5.pos1
+				sect5.pos1 equal 0 
+			end
+			if ( rand_19_1 equal 2)do 
+				del_19 equal sect5.pos2
+				sect5.pos2 equal 0 
+			end
+			if ( rand_19_1 equal 3) do 
+				del_19 equal sect5.pos3
+				sect5.pos3 equal 0
+			end
+			if ( rand_19_1 equal 4) do 
+				del_19 equal sect5.pos4 
+				sect5.pos4  equal 0
+			end
+			if ( rand_19_1 equal 5)do 
+				del_19 equal sect5.pos5
+				sect5.pos5 equal 0
+			end
+			if ( rand_19_1 equal 6) do 
+				del_19 equal sect5.pos6 
+				sect5.pos6  equal 0
+			end
+		end
+		if (rand_191 equal 6) do 
+			if ( rand_19_1 equal 1)do 
+				del_19 equal sect6.pos1
+				sect6.pos1 equal 0 
+			end
+			if ( rand_19_1 equal 2)do 
+				del_19 equal sect6.pos2
+				sect6.pos2 equal 0 
+			end
+			if ( rand_19_1 equal 3) do 
+				del_19 equal sect6.pos3
+				sect6.pos3 equal 0
+			end
+			if ( rand_19_1 equal 4) do 
+				del_19 equal sect6.pos4 
+				sect6.pos4  equal 0
+			end
+			if ( rand_19_1 equal 5)do 
+				del_19 equal sect6.pos5
+				sect6.pos5 equal 0
+			end
+			if ( rand_19_1 equal 6) do 
+				del_19 equal sect6.pos6 
+				sect6.pos6  equal 0
+			end
+		end	
+
+		if ( rand_201 equal 1)do 
+			if ( rand_20_1 equal 1)do 
+				del_20 equal sect1.pos1
+				sect1.pos1 equal 0  
+			end
+			if ( rand_20_1 equal 2) do 
+				del_20 equal sect1.pos2
+				sect1.pos2 equal 0  
+			end
+			if ( rand_20_1 equal 3) do 
+				del_20 equal sect1.pos3
+				sect1.pos3 equal 0
+			end
+			if ( rand_20_1 equal 4) do 
+				del_20 equal sect1.pos4
+				sect1.pos4 equal 0
+			end
+			if ( rand_20_1 equal 5) do 
+				del_20 equal sect1.pos5
+				sect1.pos5 equal 0
+			end
+			if ( rand_20_1 equal 6) do  
+				del_20 equal sect1.pos6
+				sect1.pos6 equal  0
+			end
+		end
+		if ( rand_201 equal 2) do 
+			if ( rand_20_1 equal 1) do 
+				del_20 equal sect2.pos1
+				sect2.pos1 equal 0 
+			end
+			if ( rand_20_1 equal 2) do 
+				del_20 equal sect2.pos2
+				sect2.pos2 equal 0 
+			end
+			if ( rand_20_1 equal 3) do 
+				del_20 equal sect2.pos3
+				sect2.pos3 equal  0
+			end
+			if ( rand_20_1 equal 4) do 
+				del_20 equal sect2.pos4
+				sect2.pos3 equal 0
+			end
+			if ( rand_20_1 equal 5) do 
+				del_20 equal sect2.pos5
+				sect2.pos5 equal 0
+			end
+			if ( rand_20_1 equal 6)do 
+				del_20 equal sect2.pos6
+				sect2.pos6 equal 0
+			end
+		end
+		if (rand_201 equal 3) do 
+			if ( rand_20_1 equal 1)do 
+				del_20 equal sect3.pos1
+				sect3.pos1 equal 0 
+			end
+			if ( rand_20_1 equal 2)do 
+				del_20 equal sect3.pos2
+				sect3.pos2 equal 0 
+			end
+			if ( rand_20_1 equal 3) do 
+				del_20 equal sect3.pos3
+				sect3.pos3 equal 0
+			end
+			if ( rand_20_1 equal 4) do 
+				del_20 equal sect3.pos4 
+				sect3.pos4  equal 0
+			end
+			if ( rand_20_1 equal 5)do 
+				del_20 equal sect3.pos5
+				sect3.pos5 equal 0
+			end
+			if ( rand_20_1 equal 6) do 
+				del_20 equal sect3.pos6 
+				sect3.pos6  equal 0
+			end
+		end	
+		if (rand_201 equal 4) do 
+			if ( rand_20_1 equal 1)do 
+				del_20 equal sect4.pos1
+				sect4.pos1 equal 0 
+			end
+			if ( rand_20_1 equal 2)do 
+				del_20 equal sect4.pos2
+				sect4.pos2 equal 0 
+			end
+			if ( rand_20_1 equal 3) do 
+				del_20 equal sect4.pos3
+				sect4.pos3 equal 0
+			end
+			if ( rand_20_1 equal 4) do 
+				del_20 equal sect4.pos4 
+				sect4.pos4  equal 0
+			end
+			if ( rand_20_1 equal 5)do 
+				del_20 equal sect4.pos5
+				sect4.pos5 equal 0
+			end
+			if ( rand_20_1 equal 6) do 
+				del_20 equal sect4.pos6 
+				sect4.pos6  equal 0
+			end
+		end
+		if (rand_201 equal 5) do 
+			if ( rand_20_1 equal 1)do 
+				del_20 equal sect5.pos1
+				sect5.pos1 equal 0 
+			end
+			if ( rand_20_1 equal 2)do 
+				del_20 equal sect5.pos2
+				sect5.pos2 equal 0 
+			end
+			if ( rand_20_1 equal 3) do 
+				del_20 equal sect5.pos3
+				sect5.pos3 equal 0
+			end
+			if ( rand_20_1 equal 4) do 
+				del_20 equal sect5.pos4 
+				sect5.pos4  equal 0
+			end
+			if ( rand_20_1 equal 5)do 
+				del_20 equal sect5.pos5
+				sect5.pos5 equal 0
+			end
+			if ( rand_20_1 equal 6) do 
+				del_20 equal sect5.pos6 
+				sect5.pos6  equal 0
+			end
+		end
+		if (rand_201 equal 6) do 
+			if ( rand_20_1 equal 1)do 
+				del_20 equal sect6.pos1
+				sect6.pos1 equal 0 
+			end
+			if ( rand_20_1 equal 2)do 
+				del_20 equal sect6.pos2
+				sect6.pos2 equal 0 
+			end
+			if ( rand_20_1 equal 3) do 
+				del_20 equal sect6.pos3
+				sect6.pos3 equal 0
+			end
+			if ( rand_20_1 equal 4) do 
+				del_20 equal sect6.pos4 
+				sect6.pos4  equal 
+			end
+			if ( rand_20_1 equal 50)do 
+				del_20 equal sect6.pos5
+				sect6.pos5 equal 
+			end
+			if ( rand_20_1 equal 6)0 do 
+				del_20 equal sect6.pos6 
+				sect6.pos6  equal 
+			end
+		end	0
+
+		print sect1.pos1, sect1.pos2, sect1.pos3, sect1.pos4, sect1.pos5, sect1.pos6
+		print sect2.pos1, sect2.pos2, sect2.pos3, sect2.pos4, sect2.pos5, sect2.pos6
+		print sect3.pos1, sect3.pos2, sect3.pos3, sect3.pos4, sect3.pos5, sect3.pos6
+		print sect4.pos1, sect4.pos2, sect4.pos3, sect4.pos4, sect4.pos5, sect4.pos6
+		print sect5.pos1, sect5.pos2, sect5.pos3, sect5.pos4, sect5.pos5, sect5.pos6
+		print sect6.pos1, sect6.pos2, sect6.pos3, sect6.pos4, sect6.pos5, sect6.pos6
+
+		while ( completed == false) and (hint > 0) do
+			print "Do you want to continue? yes (y) or no (n)"
+			read continue
+			if ( continue == 'n') do 
+				print "Good Game!"
+			end
+			else if ( continue == 'y') do
+				print "Do you want a hint?"
+				read hints 
+				if ( hints== 'y')do 
+					hint = hint - 1
+					if (hint > 0) do 
+						score= score - (1 * pow(2,hints))
+						if (del_1 != 0) or (del_2 != 0) or (del_3 != 0) or (del_4 !=0 ) or (del_5 != 0) or (del_6 !=0) or (del_7 != 0) or (del_8 != 0) or (del_9 != 0) or (del_10 != 0) or (del_11 != ) or (del_12 != ) or (del_14 != ) or (del_15 != ) do 
+							i = generate random number 10 to 1
+							sect(n).pos(n) = del_(i) 
+							del_(i) = 0 
+							// where n is the correct location of the random number that was generated
+							print sect1.pos1, sect1.pos2, sect1.pos3, sect1.pos4, sect1.pos5, sect1.pos6
+							print sect2.pos1, sect2.pos2, sect2.pos3, sect2.pos4, sect2.pos5, sect2.pos6
+							print sect3.pos1, sect3.pos2, sect3.pos3, sect3.pos4, sect3.pos5, sect3.pos6
+							print sect4.pos1, sect4.pos2, sect4.pos3, sect4.pos4, sect4.pos5, sect4.pos6
+							print sect5.pos1, sect5.pos2, sect5.pos3, sect5.pos4, sect5.pos5, sect5.pos6
+							print sect6.pos1, sect6.pos2, sect6.pos3, sect6.pos4, sect6.pos5, sect6.pos6
+								
+						end
+					end
+					else if (hint <= 0 ) do 
+						print "Game over!"
+						completed == true
+					end
+				end
+				if (hints == 'n')do 
+					print "Enter a number"
+					read num
+					if ( (del_1 == num) or (del_2 == num) or (del_3 == num) or (del_4 == num) or ( del_5 == num) or (del_6 == num) or (del_7 == num) or (del_8 == num) or del_9 == num) do 
+						print "Good job"
+						sect(i).pos(j) = num
+						// where i and j are the location of the correct number
+						print sect1.pos1, sect1.pos2, sect1.pos3, sect1.pos4, sect1.pos5, sect1.pos6
+						print sect2.pos1, sect2.pos2, sect2.pos3, sect2.pos4, sect2.pos5, sect2.pos6
+						print sect3.pos1, sect3.pos2, sect3.pos3, sect3.pos4, sect3.pos5, sect3.pos6
+						print sect4.pos1, sect4.pos2, sect4.pos3, sect4.pos4, sect4.pos5, sect4.pos6
+						print sect5.pos1, sect5.pos2, sect5.pos3, sect5.pos4, sect5.pos5, sect5.pos6
+							print sect6.pos1, sect6.pos2, sect6.pos3, sect6.pos4, sect6.pos5, sect6.pos6
+					end
+				end
+			end
+			if (del_1 = 0) and (del_2 =0 ) and (del_3 =0 ) and (del_4 = 0) and (del_5 =0 ) and (del_6 = 0) and (del_7 =0 ) and (del_8 =0 ) and (del_9 =0 ) and (del_10 = 0) and (del_11 =0 ) and (del_12 =0 ) and (del_13 = 0) and(del_14 =0 ) and (del_15 = 0) and (de_16 = 0)and (del_17=0) and (del_18) and (del_18) and (del_19=0) and (del_20=0)  do 
+				completed == true
+			end
+			if (completed == true) do 
+				print "Congratulations"
+				print "Your Score is: ", score
+				print "Do you want to play again? yes (y) or no (n)"
+				read comp
+				if (comp == "y") do 
+					continue== false
+				end
+				else if (comp == "n") do 
+					continue== true
+				end
+			end
+		end
+		print "Thank you for playing!"
+end
+char function row1
+	begin 
+		sect1.pos1 < - 	generate random number 6 to 1
+
+			sect1.pos2 < - generate random number 6  to 1
+			time_t start < - time(NULL)
+			//This starts counting the time passed1
+			while (sect1.pos1 ==sect1.pos2) do
+				sect1.pos1 < - generate random number 6 to
+				time stop < - time(NULL)
+				if ((start - stop) > 30 ) do 
+					passed1 == false
+					return passed1 
+				else 
+					passed1 == true
+					return passed1
+				end
+			end
+			sect1.pos1 < - generate random number 6  to 1
+			time_t start < - time(NULL)
+			//This starts counting the time passed1
+			while((sect1.pos1 ==sect1.pos1) or ( sect1.pos2 ==sect1.pos1)) do 
+				sect1.pos1 < - generate random number 6 to 1
+				time stop < - time(NULL)
+				if ((start - stop) > 30 ) do 
+					passed1 == false
+					return passed1 
+				else 
+					passed1 == true
+					return passed1
+				end
+			end
+			sect1.pos1 < - generate random number 6  to 1
+			time_t start < - time(NULL)
+			//This starts counting the time passed1
+			while ((sect1.pos1 ==sect1.pos1) or ( sect1.pos2 ==sect1.pos1) or (sect1.pos3 ==sect1.pos1)) do 
+				sect1.pos1 < - generate random number 6 to 1
+				time stop < - time(NULL)
+				if ((start - stop) > 30 ) do 
+					passed1 == false
+					return passed1 
+				else 
+					passed1 == true
+					return passed1
+				end
+			end
+			sect1.pos1 < - generate random number 6  to 1
+			time_t start < - time(NULL)
+			//This starts counting the time passed1
+			while ((sect1.pos1 ==sect1.pos1) or ( sect1.pos2 ==sect1.pos1) or (sect1.pos3 ==sect1.pos1) or (sect1.pos4 ==sect1.pos1))  do 
+				sect1.pos1 < - generate random number 6 to 1
+				time stop < - time(NULL)
+				if ((start - stop) > 30 ) do 
+					passed1 == false
+					return passed1 
+				else 
+					passed1 == true
+					return passed1
+				end
+			end
+			sect1.pos6 < - generate random number 6  to 1
+			time_t start < - time(NULL)
+			//This starts counting the time passed1
+			while ((sect1.pos1 ==sect1.pos6) or ( sect1.pos2 ==sect1.pos6) or (sect1.pos3 ==sect1.pos6) or (sect2.pos1  equal  ==sect2.pos  equal ) or (sect2.pos5
+			sect2.pos  equal  ==sect2.pos1
+			sect2.pos  equal ) ) do 
+				sect1.pos1 < - generate random number 6 to 1
+				time stop < - time(NULL)
+				if ((start - stop) > 30 ) do 
+					passed1 == false
+					return passed1 
+				else 
+					passed1 == true 	
+					return passed1
+				end	
+			end	
+	end 
+
+char function row2
+	begin 
+		sect2.pos1
+		sect2.pos  equal < - generate random number 6 to 1
+		time_t start < - time(NULL) 
+		//This starts counting the time passed2
+		while (sect1.pos1 ==sect2.pos1) do
+			sect2.pos  equal  < - generate random number 6 to 1
+			time stop < - time(NULL)
+			if ((start - stop) > 30 ) do 
+				passed2 == false
+				return passed2  
+			else 
+				passed2 == true
+				return passed2
+
+			end
+		end
+		sect2.pos2  equal < - generate random number 6 to 1
+		time_t start < - time(NULL)
+		//This starts counting the time passed2
+		while  ((sect2.pos1 == sect2.pos2) or (sect1.pos2 == sect2.pos2))
+			sect2.pos2  equal  < - generate random number 6 to 1
+			time stop < - time(NULL)
+			if ((start - stop) > 30 ) do 
+				passed2 == false
+				return passed2  
+			else 
+				passed2 == true
+				return passed2 
+			end
+			
+		end		
+		sect2.pos3 < - generate random number 6 to 1
+		time_t start < - time(NULL)
+		//This starts counting the time passed2
+		while ((sect2.pos2 == sect2.pos3) or (sect2.pos1 == sect2.pos3) or (sect1.pos3 == sect2.pos3)) do 
+			sect2.pos3  equal  < - generate random number 6 to 1
+			time stop < - time(NULL)
+			if ((start - stop) > 30 ) do 
+				passed2 == false
+				return passed2  
+			else 
+				passed2 == true
+				return passed2
+
+			end
+		end
+		sect2.pos4  equal < - generate random number 6 to 1
+		time_t start < - time(NULL)
+		//This starts counting the time passed2
+		while ((sect2.pos1 == sect2.pos4) or (sect2.pos2 == sect2.pos4) or (sect2.pos3 == sect2.pos4) or (sect2.pos4 == sect1.pos4)) do
+			sect2.pos4  equal  < -  generate random number 6 to 1
+			time stop < - time(NULL)
+			if ((start - stop) > 30 ) do 
+				passed2 == false
+				return passed2  
+			else 
+				passed2 == true
+				return passed2
+
+			end
+		end
+		sect2.pos5  equal < - generate random number 6 to 1
+		time_t start < - time(NULL)
+		//This starts counting the time passed2
+		while  ((sect2.pos1 == sect2.pos4) or (sect2.pos2 == sect2.pos4) or (sect2.pos3 == sect2.pos4) or (sect2.pos4 == sect1.pos4)) do
+			sect2.pos5  < - generate random number 6 to 1
+			time stop < - time(NULL)
+			if ((start - stop) > 30 ) do 
+				passed2 == false
+				return passed2  
+			else 
+				passed2 == true
+				return passed2
+
+			end
+		end
+		sect2.pos6 < - generate random number 6 to 1
+		time_t start < - time(NULL)
+		//This starts counting the time passed2
+		while  ((sect2.pos1 == sect2.pos5) or (sect2.pos2 == sect2.pos5) or (sect2.pos3 == sect2.pos5) or (sect2.pos4 == sect2.pos5) or (sect1.pos5 == sect2.pos5)) do
+			sect2.pos6 < - generate random number 6 to 1
+			time stop < - time(NULL)
+			if ((start - stop) > 30 ) do 
+				passed2 == false
+				return passed2  
+			else 
+				passed2 == true
+				return passed2
+			end
+		end
+	end
+
+char function row3
+	begin 
+	sect3.pos1 < - generate random number 6 to 1
+	time_t start < - time(NULL)
+	//This starts counting the time passed3
+	while ((sect2.pos1 == sect2.pos5) or (sect2.pos2 == sect2.pos5) or (sect2.pos3 == sect2.pos5) or (sect2.pos4 == sect2.pos5) or (sect1.pos5 == sect2.pos5)) do
+		sect3.pos1  < - generate random number 6 to 1
+		time stop < - time(NULL)
+		if ((start - stop) > 30 ) do 
+			passed3 == false
+			return passed3 
+		else 
+			passed3 == true
+			return passed3
+
+		end
+	end
+	
+	sect3.pos2 < - generate random number 6 to 1
+	time_t start < - time(NULL)
+	//This starts counting the time passed3
+	while   ((sect3.pos1 == sect3.pos2) or (sect1.pos2 == sect3.pos2) or (sect2.pos2 == sect3.pos2)) do
+		sect3.pos2 < - generate random number 6 to 1
+		time stop < - time(NULL)
+		if ((start - stop) > 30 ) do 
+			passed3 == false
+			return passed3 
+		else 
+			passed3 == true
+			return passed3
+
+		end
+	end
+	
+	sect3.pos3 < - generate random number 6 to 1
+	time_t start < - time(NULL)
+	//This starts counting the time passed3
+	while ((sect3.pos2 == sect3.pos3) || (sect3.pos1 == sect3.pos3) || (sect1.pos3 == sect3.pos3) || (sect2.pos3 == sect3.pos3)) do
+		sect3.pos3 < - generate random number 6 to 1
+		time stop < - time(NULL)
+		if ((start - stop) > 30 ) do 
+			passed3 == false
+			return passed3 
+		else 
+			passed3 == true
+			return passed3
+
+		end
+	end
+	
+	sect3.pos4 < - generate random number 6 to 1
+	time_t start < - time(NULL)
+	//This starts counting the time passed3
+	while ((sect3.pos1 == sect3.pos4) || (sect3.pos2 == sect3.pos4) || (sect3.pos3 == sect3.pos4) || (sect3.pos4 == sect1.pos4) || (sect3.pos4 == sect2.pos4)) do
+		sect3.pos4 < - generate random number 6 to 1
+		time stop < - time(NULL)
+		if ((start - stop) > 30 ) do 
+			passed3 == false
+			return passed3 
+		else 
+			passed3 == true
+			return passed3
+
+		end
+	end
+	
+	sect3.pos5 < - generate random number 6 to 1
+	time_t start < - time(NULL)
+	//This starts counting the time passed3
+	while ((sect3.pos1 == sect3.pos5) || (sect3.pos2 == sect3.pos5) || (sect3.pos3 == sect3.pos5) || (sect3.pos4 == sect3.pos5) || (sect3.pos5 == sect2.pos5) || (sect3.pos5 == sect1.pos5)) do
+		sect3.pos5 < - generate random number 6 to 1
+		time stop < - time(NULL)
+		if ((start - stop) > 30 ) do 
+			passed3 == false
+			return passed3 
+		else 
+			passed3 == true
+			return passed3
+
+		end
+	end
+	
+	sect3.pos6 < - generate random number 6 to 1
+	time_t start < - time(NULL)
+	//This starts counting the time passed3
+	while	  do
+		sect3.pos6 < - generate random number 6 to 1
+		time stop < - time(NULL)
+		if ((start - stop) > 30 ) do 
+			passed3 == false
+			return passed3 
+		else 
+			passed3 == true
+			return passed3
+
+		end
+	end
+	
+	
+	end
+
+char function row4
+	begin
+	sect4.pos1 < - generate random equal  6
+	time_t start < - time(NULL)
+	//This starts counting the time passed4
+	while ((sect1.pos1 == sect4.pos1) or (sect2.pos1 == sect4.pos1) or (sect3.pos1 == sect4.pos1)) do
+		sect4.pos1 < - generate random equal  6
+		time stop < - time(NULL)
+		if ((start - stop) > 30 ) do 
+			passed4 == false
+			return 
+		else 
+			passed4 == true
+
+		end
+	end
+	
+	sect4.pos2
+	sect4.pos  equal 0 < - generate random equal  6
+	time_t start < - time(NULL)
+	//This starts counting the time passed4
+	while (sect4.pos1 == sect4.pos2) or (sect1.pos2 == sect4.pos2) or (sect2.pos2 == sect4.pos2) or (sect3.pos2 == sect4.pos2))  do
+		sect4.pos2 < - generate random equal  6
+		time stop < - time(NULL)
+		if ((start - stop) > 30 ) do 
+			passed4 == false
+			return 
+		else 
+			passed4 == true
+
+		end
+	end
+	
+	sect4.pos3
+	sect4.pos  equal 0 < - generate random equal  6
+	time_t start < - time(NULL)
+	//This starts counting the time passed4
+	while ((sect4.pos1 == sect4.pos3) or (sect4.pos2 == sect4.pos3) or (sect1.pos3 == sect4.pos3) or (sect2.pos3 == sect4.pos3) or (sect3.pos3 == sect4.pos3)) do
+		sect4.pos3 < - generate random equal  6
+		time stop < - time(NULL)
+		if ((start - stop) > 30 ) do 
+			passed4 == false
+			return 
+		else 
+			passed4 == true
+
+		end
+	end
+	
+	sect4.pos4
+	sect4.pos  equal 0 < - generate random equal  6
+	time_t start < - time(NULL)
+	//This starts counting the time passed4
+	while ((sect4.pos1 == sect4.pos4) or (sect4.pos2 == sect4.pos4) or (sect4.pos3 == sect4.pos4) or (sect4.pos4 == sect1.pos4) or (sect4.pos4 == sect2.pos4) or (sect4.pos4 == sect3.pos4)) do
+		sect4.pos4 < - generate random equal  6
+		time stop < - time(NULL)
+		if ((start - stop) > 30 ) do 
+			passed4 == false
+			return 
+		else 
+			passed4 == true
+
+		end
+	end
+	
+	sect4.pos5 < - generate random equal  6
+	time_t start < - time(NULL)
+	//This starts counting the time passed4
+	while ((sect4.pos1 == sect4.pos5) or (sect4.pos2 == sect4.pos5) or (sect4.pos3 == sect4.pos5) or (sect4.pos4 == sect4.pos5) or (sect4.pos5 == sect1.pos5) or (sect4.pos5 == sect2.pos5) or (sect3.pos5 == sect4.pos5)) do
+		sect4.pos5 < - generate random equal  6
+		time stop < - time(NULL)
+		if ((start - stop) > 30 ) do 
+			passed4 == false
+			return 
+		else 
+			passed4 == true
+
+		end
+	end
+	
+	sect4.pos6
+	sect4.pos  equal 0 < - generate random equal  6
+	time_t start < - time(NULL)
+	//This starts counting the time passed4
+	while ((sect4.pos1 == sect4.pos6) or (sect4.pos2 == sect4.pos6) or (sect4.pos3 == sect4.pos6) or (sect4.pos4 == sect4.pos6) or (sect4.pos5 == sect4.pos6) or (sect4.pos6 == sect2.pos6) or (sect3.pos6 == sect1.pos6) or (sect4.pos6 == sect3.pos6)) do
+		sect4.pos6 < - generate random equal  6
+		time stop < - time(NULL)
+		if ((start - stop) > 30 ) do 
+			passed4 == false
+			return 
+		else 
+			passed4 == true
+
+		end
+	end
+
+
+
+
+char function row5
+
+	begin
+		sect5.pos1 < -generate random number 6 to 1
+		time_t start < - time(NULL)
+		//This starts counting the time passed5
+		while ((sect1.pos1 == sect5.pos1) or (sect2.pos1 == sect5.pos1) or (sect3.pos1 == sect5.pos1) or (sect4.pos1 == sect5.pos1)) do
+			sect5.pos1 < -generate random number 6 to 1
+			time stop < - time(NULL)
+			if ((start - stop) > 30 ) do 
+				passed5 == false
+				return 
+			else 
+				passed5 == true
+
+			end
+		end
+
+			sect5.pos equal 0sect5.pos2 
+		< -generate random number 6 to 1
+		time_t start < - time(NULL)
+		//This starts counting the time passed5
+			while ((sect5.pos1 == sect5.pos2) or (sect1.pos2 == sect5.pos2) or (sect2.pos2 == sect5.pos2) or (sect3.pos2 == sect5.pos2) or (sect4.pos2 == sect5.pos2)) do 
+				sect5.pos < -generate random number 6 to 1
+			time stop < - time(NULL)
+			if ((start - stop) > 30 ) do 
+				passed5 == false
+				return 
+			else 
+				passed5 == true
+
+			end
+		end
+
+		sect5.pos3 < -generate random number 6 to 1
+		time_t start < - time(NULL)
+		//This starts counting the time passed5
+		while ((sect5.pos1 == sect5.pos3) or (sect5.pos2 == sect5.pos3) or (sect1.pos3 == sect5.pos3) or (sect2.pos3 == sect5.pos3) or (sect3.pos3 == sect5.pos3) or (sect4.pos3 == sect5.pos3)) do
+			sect4.pos5 < -generate random number 6 to 1
+			time stop < - time(NULL)
+			if ((start - stop) > 30 ) do 
+				passed5 == false
+				return 
+			else 
+				passed5 == true
+
+			end
+		end
+
+			sect5.pos4 < -generate random number 6 to 1
+		time_t start < - time(NULL)
+		//This starts counting the time passed5
+		while  ((sect5.pos1 == sect5.pos4) or (sect5.pos2 == sect5.pos4) or (sect5.pos3 == sect5.pos4) or (sect5.pos4 == sect1.pos4) or (sect5.pos4 == sect2.pos4) or (sect5.pos4 == sect3.pos4) or (sect5.pos4 == sect4.pos4)) do
+			sect5.pos4 < -generate random number 6 to 1
+			time stop < - time(NULL)
+			if ((start - stop) > 30 ) do 
+				passed5 == false
+				return 
+			else 
+				passed5 == true
+
+			end
+		end
+
+			sect5.pos5 < -generate random number 6 to 1
+		time_t start < - time(NULL)
+		//This starts counting the time passed5
+			while ((sect5.pos1 == sect5.pos5) or (sect5.pos2 == sect5.pos5) or (sect5.pos3 == sect5.pos5) or (sect5.pos4 == sect5.pos5) or (sect5.pos5 == sect1.pos5) or (sect5.pos5 == sect2.pos5) or (sect5.pos5 == sect3.pos5) or (sect5.pos5 == sect4.pos5)) do
+				sect5.pos5 < -generate random number 6 to 1
+			time stop < - time(NULL)
+			if ((start - stop) > 30 ) do 
+				passed5 == false
+				return 
+			else 
+				passed5 == true
+
+			end
+		end
+
+		sect5.pos6 < -generate random number 6 to 1
+		time_t start < - time(NULL)
+		//This starts counting the time passed5
+			while ((sect5.pos1 == sect5.pos6) or (sect5.pos2 == sect5.pos6) or (sect5.pos3 == sect5.pos6) or (sect5.pos4 == sect5.pos6) or (sect5.pos5 == sect5.pos6) or (sect5.pos6 == sect2.pos6) or (sect5.pos6 == sect1.pos6) or (sect5.pos6 == sect3.pos6) or (sect5.pos6 == sect4.pos6)) do
+			sect5.pos6 < -generate random number 6 to 1
+			time stop < - time(NULL)
+			if ((start - stop) > 30 ) do 
+				passed5 == false
+				return 
+			else 
+				passed5 == true
+
+			end
+		end
+
+
+char function row6
+		begin
+				sect5.pos1 < - generate  random number 6 to 1
+			time_t start < - time(NULL)
+			//This starts counting the time passed6
+				while ((sect1.pos1 == sect6.pos1) or (sect2.pos1 == sect6.pos1) or (sect3.pos1 == sect6.pos1) or (sect4.pos1 == sect6.pos1) or (sect5.pos1 == sect6.pos1)) do
+					sect6.pos1 < - generate  random number 6 to 1
+				time stop < - time(NULL)
+				if ((start - stop) > 30 ) do 
+					passed6 == false
+					return 
+				else 
+					passed6 == true
+
+				end
+			end
+			
+			
+			time_t start < - time(NULL)
+			//This starts counting the time passed6
+			while ((sect6.pos1 == sect6.pos2) or (sect1.pos2 == sect6.pos2) or (sect2.pos2 == sect6.pos2) or (sect3.pos2 == sect6.pos2) or (sect4.pos2 == sect6.pos2) or (sect6.pos2 == sect5.pos2)) do
+				sect6.pos2  < - generate  random number 6 to 1
+				time stop < - time(NULL)
+				if ((start - stop) > 30 ) do 
+					passed6 == false
+					return 
+				else 
+					passed6 == true
+
+				end
+			end
+			
+			sect6.pos3  < - generate  random number 6 to 1
+			time_t start < - time(NULL)
+			//This starts counting the time passed6
+			while ((sect6.pos1 == sect6.pos3) or (sect6.pos2 == sect6.pos3) or (sect1.pos3 == sect6.pos3) or (sect2.pos3 == sect6.pos3) or (sect3.pos3 == sect6.pos3) or (sect4.pos3 == sect6.pos3) or (sect6.pos3 == sect5.pos3))  do
+				sect4.pos5
+				sect4.pos  equal 0  < - generate  random number 6 to 1
+				time stop < - time(NULL)
+				if ((start - stop) > 30 ) do 
+					passed6 == false
+					return 
+				else 
+					passed6 == true
+
+				end
+			end
+			
+				sect6.pos4 < - generate  random number 6 to 1
+			time_t start < - time(NULL)
+			//This starts counting the time passed6
+			while ((sect6.pos1 == sect6.pos4) or (sect6.pos2 == sect6.pos4) or (sect6.pos3 == sect6.pos4) or (sect6.pos4 == sect1.pos4) or (sect6.pos4 == sect2.pos4) or (sect6.pos4 == sect3.pos4) or (sect6.pos4 == sect4.pos4) or (sect6.pos3 == sect5.pos3)) do
+				sect6.pos4 < - generate  random number 6 to 1
+				time stop < - time(NULL)
+				if ((start - stop) > 30 ) do 
+					passed6 == false
+					return 
+				else 
+					passed6 == true
+
+				end
+			end
+			
+			sect6.pos5 < - generate  random number 6 to 1
+			time_t start < - time(NULL)
+			//This starts counting the time passed6
+			while ((sect6.pos1 == sect6.pos5) or (sect6.pos2 == sect6.pos5) or (sect6.pos3 == sect6.pos5) or (sect6.pos4 == sect6.pos5) or (sect6.pos5 == sect1.pos5) or (sect6.pos5 == sect2.pos5) or (sect6.pos5 == sect3.pos5) or (sect6.pos5 == sect4.pos5) or (sect5.pos5 == sect6.pos6)) do
+				sect6.pos5  < - generate  random number 6 to 1
+				time stop < - time(NULL)
+				if ((start - stop) > 30 ) do 
+					passed6 == false
+					return 
+				else 
+					passed6 == true
+
+				end
+			end
+			
+			sect6.pos6 < - generate  random number 6 to 1
+			time_t start < - time(NULL)
+			//This starts counting the time passed6
+			while (sect6.pos1 == sect6.pos6) or (sect6.pos2 == sect6.pos6) or (sect6.pos3 == sect6.pos6) or (sect6.pos4 == sect6.pos6) or (sect6.pos5 == sect6.pos6) or (sect6.pos6 == sect2.pos6) or (sect6.pos6 == sect1.pos6) or (sect6.pos6 == sect3.pos6) or (sect6.pos6 == sect4.pos6) or (sect6.pos6 == sect5.pos6)) do
+					sect5.pos6 < - generate  random number 6 to 1
+				time stop < - time(NULL)
+				if ((start - stop) > 30 ) do 
+					passed6 == false
+					return 
+				else 
+					passed6 == true
+
+				end
+			end
+		end
+
+function def_grid (int, int, int, int, int, int)
+	// this does the entire generation of the grid, if there is an error within the generation of any of the rows passed(n) will return false and the entire row will reloop until 
+	// the rows are unique
+	begin
+		while (passed1 == false) do 
+			call function row1
+			if (passed1 == true) do
+				call function row2	
+				while (passed2 == false) do
+					call function row2
+					if (passed2 == true) do
+						call function row3 
+							while (passed3 == false) do
+								call function row3
+								if (passed3 == true) do
+									call function row4 
+									while(passed4 == false) do
+										call function row4
+										if (passed4 == true) do
+											call function row5 
+											while (passed5 == false) do
+												call function row5
+												if (passed5 == true) do
+													call function row6
+													while (passed6 == false) do
+														call function row6
+														if (passed6 == true) do
+															print "Completed the generation of the grid."
+														end
+													end
+												end 
+											end
+										end
+									end
+								end
+							end
+						end
+					end
+				end
+			end	
+	end
+	
+	

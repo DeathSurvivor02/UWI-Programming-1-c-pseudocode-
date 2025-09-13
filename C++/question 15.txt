@@ -1,0 +1,5 @@
+#!/bin /csh -Fif ($#argv != 3) then
+	echo "This needs 3 parameters to work properly"
+	exit 3
+endif
+if  (-e $3 &&  )

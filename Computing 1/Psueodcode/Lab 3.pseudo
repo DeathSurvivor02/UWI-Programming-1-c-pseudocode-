@@ -1,0 +1,9 @@
+begin
+	int a = 0
+	int i = 0
+	print "Please enter a value "
+	read a
+	for int = 0 to a do
+		print a 
+	end 
+end

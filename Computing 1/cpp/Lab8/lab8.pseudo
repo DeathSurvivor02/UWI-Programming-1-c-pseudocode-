@@ -1,0 +1,75 @@
+/* You are required to design a solution for COMP1205 with a
+structure that holds student name, id number, test1 grade, test2
+grade and test3 grade and an average. In the main algorithm
+create the necessary variables accept the data for three
+students. Pass each structure to a function and pass back an
+average for each student. You are only required to write
+pseudocode to solve this problem */
+
+struct student{
+	define name as string
+	define id as integer
+	define test1 as integer
+	define test2 as integer
+	define test3 as integer
+	define average as float
+}
+
+define student1 as a struct 
+define student2 as a struct
+define student3 as a struct
+
+
+define Student1 as a function
+define Student2 as a function
+define Student3 as a function
+
+function Student1
+begin
+	print " Please enter the name of the student"
+	read  Student1.name
+	print "Please enter your ID"
+	read Student1.id
+	print "Please enter the test 1 grade"
+	read Student1.test1
+	print "Please enter the test 2 grade"
+	read Student1.test2
+	print "Please enter the test 3 grade"
+	read Student1.test3
+	Student1.average = (Student1.test1 + Student1.test2 + Student1.test3)/ 3
+	return Student1.average
+end
+
+function Student2
+begin
+	print " Please enter the name of the student"
+	read Student2.name
+	print "Please enter your ID" 
+	read Student2.id 
+	print "Please enter the test 1 grade"
+	read Student2.test1 
+	print "Please enter the test 2 grade" 
+	read Student2.test2 
+	print "Please enter the test 3 grade" 
+	read Student2.test3 
+	Student2.average = ( Student2.test1 + Student2.test2 + Student2.test3)/ 3
+	return Student2.average
+end
+
+function Student3
+begin
+	print " Please enter the name of the student" 
+	read Student3.name
+	print "Please enter your ID"
+	read Student3.id 
+	print "Please enter the test 1"
+	read Student3.test1
+	print "Please enter the test 2"
+	read Student3.test2
+	print "Please enter the test 3"
+	read Student3.test3
+	Student3.average = ( Student3.test1 + Student3.test2 + Student3.test3)/ 3
+	return Student3.average
+end
+
+student[0].test3

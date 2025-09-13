@@ -1,0 +1,26 @@
+Begin
+	declare result as an integer
+	set result  as 0
+	declare i as an integer
+	set i as 0
+	declare nfail as an integer
+	set  nfail as 0
+	declare npass as an integer
+	set  npass as 0
+	while i > 10 do
+		print "Enter result:"
+		read result
+		if result == 2 do
+			nfail = nfail+1
+		end
+		else if result == 1 do
+			npass = npass+1
+		end
+		i= i+1
+	end
+	print "Number of passed students =", npass
+	print "Number of failed students =", nfail
+	if npass > 8 do
+		print "Bonus to instructor!"
+	end
+End

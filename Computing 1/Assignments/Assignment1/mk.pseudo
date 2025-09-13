@@ -1,0 +1,42 @@
+if (i = 0)
+            {
+                while (grid[i][j] == grid[1][j])
+                {
+                    grid[i][j] = rand()% 6 + 1;
+                }
+            }
+            if (i = 2)
+            {
+                while (grid[i][j] == grid[3][j])
+                {
+                    grid[i][j] = rand()% 6 + 1;
+                }
+            }
+            if (i = 3)
+            {
+                while (grid[i][j] == grid[4][j])
+                {
+                    grid[i][j] = rand()% 6 + 1;
+                }
+            }
+            if (i = 4)
+            {
+                while (grid[i][j] == grid[5][j])
+                {
+                    grid[i][j] = rand()% 6 + 1;
+                }
+            }
+            if (i = 5)
+            {
+                while (grid[i][j] == grid[6][j])
+                {
+                    grid[i][j] = rand()% 6 + 1;
+                }
+            }
+            if (i = 6)
+            {
+                while (grid[i][j] == grid[0][j])
+                {
+                    grid[i][j] = rand()% 6 + 1;
+                }
+            }
